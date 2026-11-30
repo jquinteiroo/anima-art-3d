@@ -2,7 +2,8 @@ import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {MeshoptDecoder} from './vendor/meshopt_decoder.mjs';
-import {PresentationClock,TrackedArtwork} from './presentation.mjs';
+import {PresentationClock,TrackedArtwork,paintingEnvelope,nativePoseEnvelope} from './presentation.mjs';
+import {createArtwork} from '../estudos/art-scene.mjs';
 
 export function disposeObject(object) {
   const geometry=new Set(),materials=new Set(),textures=new Set();
@@ -16,10 +17,26 @@ export function disposeObject(object) {
   geometry.forEach(g=>g.dispose());textures.forEach(t=>{t.source?.data?.close?.();t.dispose();});materials.forEach(m=>m.dispose());
 }
 
+async function createPainting(work) {
+  const painting=await createArtwork({id:work.model.fieldId,file:work.model.fieldId+'.jpg'},{segments:120});
+  const group=new THREE.Group();painting.group.position.y=painting.height*.5;group.add(painting.group);
+  const clock=new PresentationClock({duration:16,motion:'none'});
+  let disposed=false;
+  function apply(){const amount=paintingEnvelope(clock.time,clock.duration);painting.update(clock.time,{motion:.8*amount,depth:amount,original:amount===0});}
+  const art={group,height:painting.height,depth:.1,clock,
+    reset(playing=false){clock.reset(playing);apply();},
+    setPlaying(value){clock.playing=value;},
+    update(delta){if(disposed)return;clock.update(delta);apply();},
+    dispose(){if(disposed)return;disposed=true;painting.dispose();group.removeFromParent();}
+  };
+  art.reset(false);return art;
+}
+
 export async function createModel(work) {
+  if(work.model.renderer==='painting')return createPainting(work);
   const loader=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
   const gltf=await loader.loadAsync(work.model.localPath);
-  const source=gltf.scene;source.updateMatrixWorld(true);
+  const source=gltf.scene;source.traverse(node=>{if(node.isSkinnedMesh)node.frustumCulled=false;});source.updateMatrixWorld(true);
   const box=new THREE.Box3().setFromObject(source),dim=box.getSize(new THREE.Vector3());
   const extent=Math.max(dim.x,dim.y,dim.z);
   if(!Number.isFinite(extent)||extent<=0){disposeObject(source);throw new Error('Dimensões inválidas no modelo.');}
@@ -29,30 +46,32 @@ export async function createModel(work) {
   const group=new THREE.Group();group.add(normalized);
   group.rotation.y=work.model.initialYaw||0;
   const initialYaw=group.rotation.y;
-  const clock=new PresentationClock({motion:work.model.motion||'sway',duration:12});
+  const clips=work.model.clip?gltf.animations.filter(clip=>clip.name===work.model.clip):gltf.animations;
+  const clock=new PresentationClock({motion:clips.length?'none':work.model.motion||'sway',duration:clips.length?Math.max(...clips.map(clip=>clip.duration)):12});
   const mixer=gltf.animations.length?new THREE.AnimationMixer(source):null;
-  const actions=gltf.animations.map(clip=>mixer.clipAction(clip).setLoop(THREE.LoopRepeat,Infinity));
+  const actions=clips.map(clip=>mixer.clipAction(clip).setLoop(THREE.LoopRepeat,Infinity));
   let disposed=false;
   function apply(){group.rotation.y=initialYaw+clock.sample().yaw;}
+  function applyNativePose(){if(!mixer)return;const weight=work.model.fadeNativePose?nativePoseEnvelope(clock.time,clock.duration):1;actions.forEach(a=>a.setEffectiveWeight(weight));mixer.setTime(clock.time);mixer.update(0);}
   const art={group,height:dim.y*scale,depth:dim.z*scale,clock,
     reset(playing=false){
       clock.reset(playing);
-      if(mixer){actions.forEach(a=>a.reset().play());mixer.setTime(0);mixer.update(0);}
+      if(mixer){actions.forEach(a=>a.reset().play());applyNativePose();}
       apply();
     },
     setPlaying(value){clock.playing=value;},
-    update(delta){if(disposed)return;clock.update(delta);if(clock.playing)mixer?.update(delta);apply();},
+    update(delta){if(disposed)return;clock.update(delta);if(clock.playing)applyNativePose();apply();},
     dispose(){if(disposed)return;disposed=true;mixer?.stopAllAction();mixer?.uncacheRoot(source);disposeObject(source);group.removeFromParent();}
   };
   art.reset(false);return art;
 }
 
 function lights(scene,shadows=false) {
-  scene.add(new THREE.HemisphereLight(0xfff8e6,0x58655d,shadows?.65:2.2));
+  scene.add(new THREE.HemisphereLight(0xfff8e6,0x58655d,shadows ? .65 : 2.2));
   const sun=new THREE.DirectionalLight(0xfff5de,2.4);sun.position.set(-2,4,3);
   if(shadows){sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);Object.assign(sun.shadow.camera,{left:-1,right:1,top:1,bottom:-1,near:.1,far:10});sun.shadow.normalBias=.002;sun.shadow.bias=-.00002;}
   scene.add(sun);
-  const fill=new THREE.DirectionalLight(0xc8e0ef,shadows?.2:.8);fill.position.set(3,1,-1);scene.add(fill);
+  const fill=new THREE.DirectionalLight(0xc8e0ef,shadows ? .2 : .8);fill.position.set(3,1,-1);scene.add(fill);
 }
 
 export async function createViewer(container,work) {

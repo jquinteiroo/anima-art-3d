@@ -1,10 +1,456 @@
 {
-  "version": 1,
+  "version": 2,
   "title": "Museu Aurora — Arte em outra dimensão",
   "checkedOn": "2026-11-30",
   "targetPath": "./acervo/assets/acervo.mind",
   "animationPolicy": "Começar e terminar na pose original; reiniciar a cada reconhecimento.",
   "artworks": [
+    {
+      "id": "campo",
+      "titles": {
+        "pt-BR": "Campo de Trigo com Ciprestes",
+        "en-US": "Wheat Field with Cypresses"
+      },
+      "artist": "Vincent van Gogh",
+      "date": "1889",
+      "shortDate": "1889",
+      "technique": {
+        "pt-BR": "Óleo sobre tela",
+        "en-US": "Oil on canvas"
+      },
+      "dimensions": {
+        "heightCm": 73.2,
+        "widthCm": 93.4,
+        "source": "The Met, 1993.132"
+      },
+      "collection": "The Metropolitan Museum of Art, Nova York",
+      "inventory": "1993.132",
+      "referenceVersion": "Versão do Metropolitan Museum, realizada em 1889. Não confundir com a versão posterior da National Gallery de Londres.",
+      "category": {
+        "pt-BR": "Pintura",
+        "en-US": "Painting"
+      },
+      "shortDescription": {
+        "pt-BR": "Trigo, ciprestes e nuvens se articulam em pinceladas vigorosas numa paisagem de Saint-Rémy.",
+        "en-US": "Wheat, cypresses and clouds come together through vigorous brushwork in a landscape of Saint-Rémy."
+      },
+      "context": {
+        "pt-BR": "Van Gogh pintou esta paisagem em Saint-Rémy em 1889, quando os ciprestes se tornaram um de seus temas recorrentes. A versão do Metropolitan Museum foi realizada diante da paisagem e apresenta camadas espessas de tinta, ou impasto. O artista retomou depois a composição em outras telas; por isso, identificar a versão faz parte da leitura da obra. Nesta imagem, as árvores escuras oferecem uma direção vertical, enquanto o campo e as nuvens conduzem o olhar pela largura da tela. Observe como as marcas de pincel mudam entre céu, montanhas e vegetação. O movimento sugerido nasce da organização dessas marcas, mesmo quando a pintura permanece imóvel. No aplicativo, o relevo e o vento animado são interpretações visuais dessa energia, não uma reconstrução física da paisagem.",
+        "en-US": "Van Gogh painted this landscape in Saint-Rémy in 1889, as cypresses became a recurring subject in his work. The Metropolitan Museum version was painted before the landscape and contains thick layers of paint, known as impasto. He later returned to the composition in other canvases, so identifying the version is part of understanding the work. Here the dark trees establish a vertical direction, while the field and clouds lead the eye across the canvas. Notice how brushmarks change between sky, mountains and vegetation. Suggested movement comes from the arrangement of those marks even when the painting itself is still. In the app, relief and animated wind interpret that visual energy rather than physically reconstructing the landscape."
+      },
+      "curiosities": [
+        {
+          "pt-BR": "O Met conserva a versão de 1889, registrada como 1993.132.",
+          "en-US": "The Met holds the 1889 version, catalogued as 1993.132."
+        },
+        {
+          "pt-BR": "Van Gogh voltou à composição em outras duas telas feitas no ateliê.",
+          "en-US": "Van Gogh returned to the composition in two additional studio canvases."
+        },
+        {
+          "pt-BR": "Impasto é a aplicação de tinta espessa, que deixa a superfície marcada.",
+          "en-US": "Impasto is thickly applied paint that leaves a visibly textured surface."
+        }
+      ],
+      "education": [
+        {
+          "questionPt": "Onde seu olhar percebe movimento primeiro?",
+          "questionEn": "Where does your eye first sense movement?",
+          "guidancePt": "Compare as direções das pinceladas no trigo, nas nuvens e nas árvores. Há várias leituras possíveis.",
+          "guidanceEn": "Compare brushmark directions in the wheat, clouds and trees. More than one reading is possible."
+        },
+        {
+          "questionPt": "Como os ciprestes equilibram a largura da paisagem?",
+          "questionEn": "How do the cypresses balance the wide landscape?",
+          "guidancePt": "Observe o contraste entre as formas verticais escuras e as faixas horizontais do campo e das montanhas.",
+          "guidanceEn": "Look at the contrast between dark vertical forms and the horizontal bands of field and mountains."
+        }
+      ],
+      "sources": [
+        {
+          "institution": "The Metropolitan Museum of Art",
+          "title": "Wheat Field with Cypresses — ficha da obra",
+          "url": "https://www.metmuseum.org/art/collection/search/436535",
+          "supports": "Data, técnica, medidas, versão e realização diante da paisagem."
+        },
+        {
+          "institution": "The Metropolitan Museum of Art",
+          "title": "Van Gogh’s Materials and Process",
+          "url": "https://www.metmuseum.org/perspectives/van-goghs-materials-and-process",
+          "supports": "Contexto de investigação dos materiais e do processo do artista."
+        },
+        {
+          "institution": "National Gallery, London",
+          "title": "A Wheatfield, with Cypresses",
+          "url": "https://www.nationalgallery.org.uk/paintings/vincent-van-gogh-a-wheatfield-with-cypresses",
+          "supports": "Distinção entre a primeira versão do Met e a tela posterior de Londres."
+        }
+      ],
+      "targetIndex": 0,
+      "collectionId": "pinturas",
+      "image": {
+        "path": "./estudos/assets/campo.jpg",
+        "sourcePage": "https://www.metmuseum.org/art/collection/search/436535",
+        "credit": "Vincent van Gogh; The Metropolitan Museum of Art, Nova York.",
+        "license": "The Met Open Access · CC0",
+        "alt": {
+          "pt-BR": "Campo de Trigo com Ciprestes, de Vincent van Gogh",
+          "en-US": "Wheat Field with Cypresses, Vincent van Gogh"
+        }
+      },
+      "model": {
+        "renderer": "painting",
+        "fieldId": "campo",
+        "localPath": null,
+        "localStatus": "ready",
+        "bytes": null,
+        "credit": "Anima Art 3D · efeito de relevo e movimento",
+        "source": "https://github.com/jquinteiroo/anima-art-3d/tree/feature/acervo-3d/frontend/poc-mindar/estudos",
+        "license": "Efeito do projeto",
+        "licenseUrl": "https://github.com/jquinteiroo/anima-art-3d/tree/feature/acervo-3d",
+        "motion": "none",
+        "limitedView": true,
+        "camera": [
+          0,
+          0.19585987261146498,
+          1.8
+        ],
+        "note": {
+          "pt-BR": "Projeção animada da galeria original, com relevo e movimento em áreas da imagem. Começa e termina na pintura original.",
+          "en-US": "Animated projection from the original gallery, with depth and movement in selected image areas. It starts and ends with the original painting."
+        }
+      }
+    },
+    {
+      "id": "onda",
+      "titles": {
+        "pt-BR": "A Grande Onda de Kanagawa",
+        "en-US": "The Great Wave off Kanagawa"
+      },
+      "artist": "Katsushika Hokusai",
+      "date": "c. 1830–32",
+      "shortDate": "c. 1830–32",
+      "technique": {
+        "pt-BR": "Xilogravura; tinta e cor sobre papel",
+        "en-US": "Woodblock print; ink and color on paper"
+      },
+      "dimensions": {
+        "heightCm": 25.4,
+        "widthCm": 38.1,
+        "source": "The Met, JP2569"
+      },
+      "collection": "The Metropolitan Museum of Art, Nova York",
+      "inventory": "JP2569",
+      "referenceVersion": "Impressão JP2569, da série Trinta e Seis Vistas do Monte Fuji. Existem outras impressões da mesma matriz, inclusive no próprio Met.",
+      "category": {
+        "pt-BR": "Gravura",
+        "en-US": "Print"
+      },
+      "shortDescription": {
+        "pt-BR": "Uma onda monumental se curva sobre as embarcações, enquanto o monte Fuji aparece pequeno ao fundo.",
+        "en-US": "A monumental wave curls above boats while Mount Fuji appears small in the distance."
+      },
+      "context": {
+        "pt-BR": "Hokusai criou A Grande Onda para a série Trinta e Seis Vistas do Monte Fuji, por volta de 1830–32. Trata-se de uma gravura impressa com matrizes de madeira, não de uma pintura a óleo. O exemplar de referência pertence ao Metropolitan Museum. A perspectiva faz o monte Fuji, tão importante para a série, parecer uma pequena forma triangular sob a curva da onda. A análise científica de impressões da obra mostrou o uso de índigo e azul da Prússia em combinações e camadas de impressão. Observe o ritmo das pontas de espuma, as curvas dos barcos e a distância entre as figuras e a montanha. O contraste entre grandes e pequenas formas permite refletir sobre escala, trabalho humano e força da natureza sem impor uma interpretação única.",
+        "en-US": "Hokusai created The Great Wave for the series Thirty-six Views of Mount Fuji around 1830–32. It is a print made using carved wooden blocks, rather than an oil painting. This collection uses an impression held by the Metropolitan Museum. Perspective makes Mount Fuji, so important to the series, appear as a small triangular form beneath the wave’s curve. Scientific examination of impressions has revealed the use of indigo and Prussian blue in mixtures and successive printing layers. Follow the rhythm of the foam tips, the boats’ curves and the distance between people and mountain. The contrast between large and small forms opens questions about scale, human labour and natural forces without requiring one fixed interpretation."
+      },
+      "curiosities": [
+        {
+          "pt-BR": "A imagem integra a série Trinta e Seis Vistas do Monte Fuji.",
+          "en-US": "The image belongs to the series Thirty-six Views of Mount Fuji."
+        },
+        {
+          "pt-BR": "O azul envolve tanto escolhas de desenho quanto o trabalho especializado dos impressores.",
+          "en-US": "The blues reflect both design decisions and the specialist work of printers."
+        },
+        {
+          "pt-BR": "Há várias impressões da composição; a referência aqui é a JP2569 do Met.",
+          "en-US": "Several impressions of the composition survive; this collection references the Met’s JP2569."
+        }
+      ],
+      "education": [
+        {
+          "questionPt": "O monte Fuji parece pequeno por ser menos importante?",
+          "questionEn": "Does Mount Fuji appear small because it matters less?",
+          "guidancePt": "Compare escala visual e importância do tema. A montanha dá nome à série, mesmo estando distante.",
+          "guidanceEn": "Compare visual scale with thematic importance. The mountain names the series even though it is distant."
+        },
+        {
+          "questionPt": "Como as curvas aproximam a onda dos barcos?",
+          "questionEn": "How do curves connect the wave and the boats?",
+          "guidancePt": "Acompanhe as linhas com o olhar e observe semelhanças, tensões e diferenças de direção.",
+          "guidanceEn": "Follow the lines with your eyes and notice similarities, tensions and changes of direction."
+        }
+      ],
+      "sources": [
+        {
+          "institution": "The Metropolitan Museum of Art",
+          "title": "Under the Wave off Kanagawa — JP2569",
+          "url": "https://www.metmuseum.org/art/collection/search/39799",
+          "supports": "Data, técnica, medidas, série e perspectiva desta impressão."
+        },
+        {
+          "institution": "The Metropolitan Museum of Art",
+          "title": "The Great Wave: Anatomy of an Icon",
+          "url": "https://www.metmuseum.org/essays/hokusai-great-wave",
+          "supports": "Análise de pigmentos e processo de impressão; discute impressões da composição, sem atribuir todas as características materiais à JP2569."
+        }
+      ],
+      "targetIndex": 1,
+      "collectionId": "pinturas",
+      "image": {
+        "path": "./estudos/assets/onda.jpg",
+        "sourcePage": "https://www.metmuseum.org/art/collection/search/39799",
+        "credit": "Katsushika Hokusai; The Metropolitan Museum of Art, Nova York.",
+        "license": "The Met Open Access · CC0",
+        "alt": {
+          "pt-BR": "A Grande Onda de Kanagawa, de Katsushika Hokusai",
+          "en-US": "The Great Wave off Kanagawa, Katsushika Hokusai"
+        }
+      },
+      "model": {
+        "renderer": "painting",
+        "fieldId": "onda",
+        "localPath": null,
+        "localStatus": "ready",
+        "bytes": null,
+        "credit": "Anima Art 3D · efeito de relevo e movimento",
+        "source": "https://github.com/jquinteiroo/anima-art-3d/tree/feature/acervo-3d/frontend/poc-mindar/estudos",
+        "license": "Efeito do projeto",
+        "licenseUrl": "https://github.com/jquinteiroo/anima-art-3d/tree/feature/acervo-3d",
+        "motion": "none",
+        "limitedView": true,
+        "camera": [
+          0,
+          0.1780821917808219,
+          1.8
+        ],
+        "note": {
+          "pt-BR": "Projeção animada da galeria original, com relevo e movimento em áreas da imagem. Começa e termina na pintura original.",
+          "en-US": "Animated projection from the original gallery, with depth and movement in selected image areas. It starts and ends with the original painting."
+        }
+      }
+    },
+    {
+      "id": "iris",
+      "titles": {
+        "pt-BR": "Íris",
+        "en-US": "Irises"
+      },
+      "artist": "Vincent van Gogh",
+      "date": "1890",
+      "shortDate": "1890",
+      "technique": {
+        "pt-BR": "Óleo sobre tela",
+        "en-US": "Oil on canvas"
+      },
+      "dimensions": {
+        "heightCm": 73.7,
+        "widthCm": 92.1,
+        "source": "The Met, 58.187"
+      },
+      "collection": "The Metropolitan Museum of Art, Nova York",
+      "inventory": "58.187",
+      "referenceVersion": "Natureza-morta com íris em um vaso, de 1890, pertencente ao Met. Não é a composição de íris no jardim de 1889 conservada no Getty.",
+      "category": {
+        "pt-BR": "Pintura",
+        "en-US": "Painting"
+      },
+      "shortDescription": {
+        "pt-BR": "Um buquê de íris transforma flores e vaso em um estudo de cor, ritmo e superfície pintada.",
+        "en-US": "A bouquet of irises turns flowers and vase into a study of colour, rhythm and painted surface."
+      },
+      "context": {
+        "pt-BR": "Em maio de 1890, antes de deixar Saint-Rémy, Van Gogh pintou quatro grandes buquês: dois de íris e dois de rosas. Nesta tela, hoje no Metropolitan Museum, ele organizou as flores e o fundo em relações de cor cuidadosamente pensadas. Alguns pigmentos vermelhos eram sensíveis à luz e perderam intensidade; a aparência atual, portanto, não reproduz integralmente as cores que o artista viu ao terminar. O Met investigou essas mudanças em estudos de conservação e numa exposição dedicada ao conjunto. Ao olhar a pintura, compare a agitação das pétalas e hastes com a estabilidade do vaso. Também é possível perceber contrastes entre áreas densas e espaços vazios. A animação do aplicativo propõe uma brisa discreta, sem substituir a imagem de referência por uma suposta restauração cromática.",
+        "en-US": "In May 1890, shortly before leaving Saint-Rémy, Van Gogh painted four large bouquets: two of irises and two of roses. In this canvas, now at the Metropolitan Museum, he arranged flowers and background through carefully considered colour relationships. Some red pigments were sensitive to light and lost intensity, so the present appearance does not fully reproduce the colours he saw when the painting was completed. The Met investigated these changes through conservation studies and an exhibition devoted to the group. Compare the activity of petals and stems with the steadiness of the vase. Contrasts also emerge between densely painted areas and open spaces. The app suggests a gentle breeze without replacing the reference image with a supposedly restored colour scheme."
+      },
+      "curiosities": [
+        {
+          "pt-BR": "O buquê faz parte de um grupo de quatro naturezas-mortas florais de maio de 1890.",
+          "en-US": "The bouquet belongs to a group of four floral still lifes from May 1890."
+        },
+        {
+          "pt-BR": "O desbotamento de pigmentos vermelhos modificou relações entre violetas, rosas e azuis.",
+          "en-US": "Fading red pigments changed relationships between violets, pinks and blues."
+        },
+        {
+          "pt-BR": "Esta é uma pintura de flores em vaso; outras obras de Van Gogh também se chamam Íris.",
+          "en-US": "This painting shows cut flowers in a vase; other works by Van Gogh are also titled Irises."
+        }
+      ],
+      "education": [
+        {
+          "questionPt": "Que partes parecem mais agitadas e quais parecem estáveis?",
+          "questionEn": "Which parts seem active and which seem stable?",
+          "guidancePt": "Compare hastes e pétalas com o volume e o apoio do vaso. Use a observação para justificar sua leitura.",
+          "guidanceEn": "Compare stems and petals with the vase’s volume and support. Ground your reading in observation."
+        },
+        {
+          "questionPt": "Uma pintura pode mudar de aparência sem ser repintada?",
+          "questionEn": "Can a painting change appearance without being repainted?",
+          "guidancePt": "Relacione a pergunta ao envelhecimento dos pigmentos e à diferença entre a cor atual e a intenção do artista.",
+          "guidanceEn": "Connect the question with pigment ageing and the difference between present colour and the artist’s intention."
+        }
+      ],
+      "sources": [
+        {
+          "institution": "The Metropolitan Museum of Art",
+          "title": "Irises — ficha da obra",
+          "url": "https://www.metmuseum.org/art/collection/search/436528",
+          "supports": "Data, técnica, medidas, série de buquês e intenção cromática."
+        },
+        {
+          "institution": "The Metropolitan Museum of Art",
+          "title": "Van Gogh: Irises and Roses",
+          "url": "https://www.metmuseum.org/exhibitions/listings/2015/van-gogh",
+          "supports": "Estudo do conjunto e do desbotamento de pigmentos vermelhos."
+        }
+      ],
+      "targetIndex": 2,
+      "collectionId": "pinturas",
+      "image": {
+        "path": "./estudos/assets/iris.jpg",
+        "sourcePage": "https://www.metmuseum.org/art/collection/search/436528",
+        "credit": "Vincent van Gogh; The Metropolitan Museum of Art, Nova York.",
+        "license": "The Met Open Access · CC0",
+        "alt": {
+          "pt-BR": "Íris, de Vincent van Gogh",
+          "en-US": "Irises, Vincent van Gogh"
+        }
+      },
+      "model": {
+        "renderer": "painting",
+        "fieldId": "iris",
+        "localPath": null,
+        "localStatus": "ready",
+        "bytes": null,
+        "credit": "Anima Art 3D · efeito de relevo e movimento",
+        "source": "https://github.com/jquinteiroo/anima-art-3d/tree/feature/acervo-3d/frontend/poc-mindar/estudos",
+        "license": "Efeito do projeto",
+        "licenseUrl": "https://github.com/jquinteiroo/anima-art-3d/tree/feature/acervo-3d",
+        "motion": "none",
+        "limitedView": true,
+        "camera": [
+          0,
+          0.19833948339483395,
+          1.8
+        ],
+        "note": {
+          "pt-BR": "Projeção animada da galeria original, com relevo e movimento em áreas da imagem. Começa e termina na pintura original.",
+          "en-US": "Animated projection from the original gallery, with depth and movement in selected image areas. It starts and ends with the original painting."
+        }
+      }
+    },
+    {
+      "id": "danca",
+      "titles": {
+        "pt-BR": "A Aula de Dança",
+        "en-US": "The Dance Class"
+      },
+      "artist": "Edgar Degas",
+      "date": "1874",
+      "shortDate": "1874",
+      "technique": {
+        "pt-BR": "Óleo sobre tela",
+        "en-US": "Oil on canvas"
+      },
+      "dimensions": {
+        "heightCm": 83.5,
+        "widthCm": 77.2,
+        "source": "The Met, 1987.47.1"
+      },
+      "collection": "The Metropolitan Museum of Art, Nova York",
+      "inventory": "1987.47.1",
+      "referenceVersion": "Versão do Metropolitan Museum, de 1874. Não confundir com a composição semelhante do Musée d’Orsay, trabalhada entre 1873 e 1875–76.",
+      "category": {
+        "pt-BR": "Pintura",
+        "en-US": "Painting"
+      },
+      "shortDescription": {
+        "pt-BR": "Entre uma avaliação e a espera, Degas observa o trabalho cotidiano e os pequenos gestos do balé.",
+        "en-US": "Between examination and waiting, Degas observes the daily work and small gestures of ballet."
+      },
+      "context": {
+        "pt-BR": "Degas apresenta bailarinas e suas mães enquanto uma aluna é avaliada pelo mestre Jules Perrot. A versão de 1874 do Metropolitan Museum faz parte de uma investigação do artista sobre o balé; uma composição semelhante está no Musée d’Orsay. A sala representada é imaginária e remete à antiga Ópera de Paris, já destruída por um incêndio. Em vez de mostrar apenas um espetáculo, a pintura distribui a atenção entre preparação, disciplina, espera e gestos cotidianos. Observe a inclinação do piso e o percurso das figuras do fundo até o primeiro plano. Algumas se concentram na avaliação, outras parecem ocupadas consigo mesmas. Esses contrastes permitem pensar na diferença entre uma performance vista pelo público e o trabalho necessário para construí-la.",
+        "en-US": "Degas shows dancers and their mothers while a student is examined by the ballet master Jules Perrot. The Metropolitan Museum’s 1874 version belongs to the artist’s sustained study of ballet; a related composition is held by the Musée d’Orsay. The imagined rehearsal room recalls the old Paris Opéra, which had already been destroyed by fire. Rather than depicting only a public performance, the painting spreads attention across preparation, discipline, waiting and everyday gestures. Notice the tilted floor and the route of figures from background to foreground. Some concentrate on the examination while others appear absorbed in their own actions. These contrasts invite reflection on the difference between a performance seen by an audience and the work needed to create it."
+      },
+      "curiosities": [
+        {
+          "pt-BR": "O mestre de balé representado é Jules Perrot.",
+          "en-US": "The ballet master depicted is Jules Perrot."
+        },
+        {
+          "pt-BR": "A sala é uma composição imaginada, não o registro de uma aula específica.",
+          "en-US": "The room is an imagined composition rather than a record of one particular class."
+        },
+        {
+          "pt-BR": "A versão do Met é de 1874; existe uma composição próxima no Musée d’Orsay.",
+          "en-US": "The Met version dates to 1874; a closely related composition is at the Musée d’Orsay."
+        }
+      ],
+      "education": [
+        {
+          "questionPt": "Quem participa da cena sem olhar para a avaliação?",
+          "questionEn": "Who takes part in the scene without watching the examination?",
+          "guidancePt": "Observe posturas, mãos e direções do olhar. A espera também faz parte da narrativa.",
+          "guidanceEn": "Look at postures, hands and directions of gaze. Waiting is part of the story too."
+        },
+        {
+          "questionPt": "Como o piso conduz seu olhar para dentro da sala?",
+          "questionEn": "How does the floor guide your eye into the room?",
+          "guidancePt": "Acompanhe as linhas do chão e a mudança de escala das figuras entre o fundo e a frente.",
+          "guidanceEn": "Follow floor lines and the changing scale of figures between background and foreground."
+        }
+      ],
+      "sources": [
+        {
+          "institution": "The Metropolitan Museum of Art",
+          "title": "The Dance Class — ficha e áudio curatorial",
+          "url": "https://www.metmuseum.org/art/collection/search/438817",
+          "supports": "Data, técnica, medidas, Jules Perrot, cena imaginária e perspectiva."
+        },
+        {
+          "institution": "The Fitzwilliam Museum, University of Cambridge",
+          "title": "Portrait of the dancer Jules Perrot",
+          "url": "https://french-impressionists.fitzmuseum.cam.ac.uk/artists/degas/portrait-of-the-dancer-jules-perrot",
+          "supports": "Identificação de Perrot e distinção entre as composições do Met e do Musée d’Orsay."
+        }
+      ],
+      "targetIndex": 3,
+      "collectionId": "pinturas",
+      "image": {
+        "path": "./estudos/assets/danca.jpg",
+        "sourcePage": "https://www.metmuseum.org/art/collection/search/438817",
+        "credit": "Edgar Degas; The Metropolitan Museum of Art, Nova York.",
+        "license": "The Met Open Access · CC0",
+        "alt": {
+          "pt-BR": "A Aula de Dança, de Edgar Degas",
+          "en-US": "The Dance Class, Edgar Degas"
+        }
+      },
+      "model": {
+        "renderer": "painting",
+        "fieldId": "danca",
+        "localPath": null,
+        "localStatus": "ready",
+        "bytes": null,
+        "credit": "Anima Art 3D · efeito de relevo e movimento",
+        "source": "https://github.com/jquinteiroo/anima-art-3d/tree/feature/acervo-3d/frontend/poc-mindar/estudos",
+        "license": "Efeito do projeto",
+        "licenseUrl": "https://github.com/jquinteiroo/anima-art-3d/tree/feature/acervo-3d",
+        "motion": "none",
+        "limitedView": true,
+        "camera": [
+          0,
+          0.25,
+          1.8
+        ],
+        "note": {
+          "pt-BR": "Projeção animada da galeria original, com relevo e movimento em áreas da imagem. Começa e termina na pintura original.",
+          "en-US": "Animated projection from the original gallery, with depth and movement in selected image areas. It starts and ends with the original painting."
+        }
+      }
+    },
     {
       "id": "babel",
       "catalogAlias": "torre-de-babel",
@@ -97,7 +543,7 @@
         }
       },
       "modelNote": "O modelo Tower of Babel de AlvaroL é uma interpretação arquitetônica do tema. Não afirmar que reproduz exatamente a geometria ou os detalhes do painel de 1563.",
-      "targetIndex": 0,
+      "targetIndex": 4,
       "shortDate": "1563",
       "category": {
         "pt-BR": "Arquitetura em 3D",
@@ -127,157 +573,8 @@
         "triangles": 306800,
         "previewShadows": true,
         "colorTreatment": "Pedra, ocre e terracota; cores de apresentação adicionadas ao modelo"
-      }
-    },
-    {
-      "id": "quarto",
-      "catalogAlias": "quarto-em-arles",
-      "titles": {
-        "pt-BR": "O Quarto em Arles",
-        "en-US": "The Bedroom"
       },
-      "artist": "Vincent van Gogh",
-      "date": "1889 — segunda versão, pintada em Saint-Rémy",
-      "technique": {
-        "pt-BR": "Óleo sobre tela",
-        "en-US": "Oil on canvas"
-      },
-      "dimensions": {
-        "heightCm": 73.6,
-        "widthCm": 92.3,
-        "source": "Art Institute of Chicago, cronologia da exposição Van Gogh's Bedrooms"
-      },
-      "collection": "Art Institute of Chicago, Chicago, Estados Unidos",
-      "inventory": "1926.417 / AIC artwork28560",
-      "referenceVersion": "A referência padrão desta ficha é a segunda versão, Chicago 1889, para uso com a reprodução AIC/CC0. A cena representa o quarto de Arles, mas esta tela foi pintada em Saint-Rémy.",
-      "otherVersions": [
-        {
-          "year": 1888,
-          "collection": "Van Gogh Museum, Amsterdam",
-          "dimensionsCm": [
-            72.4,
-            91.3
-          ],
-          "note": "Original, Arles, outubro 1888",
-          "source": "https://www.vangoghmuseum.nl/en/collection/s0047V1962"
-        },
-        {
-          "year": 1889,
-          "collection": "Musée d'Orsay, Paris",
-          "dimensionsCm": [
-            57.5,
-            74
-          ],
-          "note": "Terceira versão, menor, feita para a mãe e a irmã do artista",
-          "source": "https://archive.artic.edu/van-gogh-bedrooms/timeline"
-        }
-      ],
-      "shortDescription": {
-        "pt-BR": "Um quarto simples se torna uma imagem de abrigo, intimidade e desejo de descanso. A referência do acervo é a versão de Chicago, de 1889.",
-        "en-US": "A simple bedroom becomes an image of shelter, intimacy and the wish for rest. This collection uses the Chicago version of 1889."
-      },
-      "context": {
-        "pt-BR": "Van Gogh pintou seu quarto na Casa Amarela, em Arles, pela primeira vez em outubro de 1888. Depois de uma inundação danificar essa tela, retomou a composição em Saint-Rémy e produziu a segunda versão em setembro de 1889, hoje no Art Institute of Chicago. Uma terceira tela, menor, foi destinada à mãe e à irmã. A cena reúne poucos objetos: cama, cadeiras, mesa, janela e imagens nas paredes. Na concepção do tema, o artista buscava comunicar descanso por meio das cores e da simplificação do espaço. A perspectiva deliberadamente achatada permite uma experiência diferente da reprodução fotográfica de um quarto. Para observar a obra, acompanhe as linhas da cama e do piso e compare seus encontros com a parede. As diferenças entre as três telas também mostram que repetir uma composição pode ser uma forma de repensá-la. O diorama digital do aplicativo é uma interpretação do ambiente, sem pretensão de reconstrução documental exata.",
-        "en-US": "Van Gogh first painted his bedroom in the Yellow House at Arles in October 1888. After flooding damaged that canvas, he returned to the composition in Saint-Rémy and painted the second version in September 1889, now at the Art Institute of Chicago. A third, smaller canvas was intended for his mother and sister. The scene brings together a few everyday objects: a bed, chairs, a table, a window and pictures on the walls. In developing the subject, the artist sought to convey rest through colour and simplified space. Its deliberately flattened perspective offers an experience different from a photographic record of a bedroom. Follow the lines of the bed and floor and compare how they meet the wall. Differences between the three canvases also show that repeating a composition can become a way of reconsidering it. The app's digital diorama interprets the interior rather than claiming an exact documentary reconstruction."
-      },
-      "curiosities": [
-        {
-          "pt-BR": "Existem três versões pintadas por Van Gogh: uma de 1888 e duas de 1889.",
-          "en-US": "Van Gogh painted three versions: one in 1888 and two in 1889."
-        },
-        {
-          "pt-BR": "A versão de Chicago foi realizada em Saint-Rémy, embora o quarto representado ficasse em Arles.",
-          "en-US": "The Chicago version was painted in Saint-Rémy, although the room it depicts was in Arles."
-        },
-        {
-          "pt-BR": "O original de 1888 sofreu danos de água numa inundação da Casa Amarela.",
-          "en-US": "The 1888 original suffered water damage during flooding at the Yellow House."
-        }
-      ],
-      "education": [
-        {
-          "questionPt": "As linhas do quarto parecem estáveis ou inclinadas? Que efeito isso cria?",
-          "questionEn": "Do the room's lines appear stable or tilted? What effect does that create?",
-          "guidancePt": "Observar cama, cadeiras, piso e paredes; distinguir descrição visual de interpretação emocional.",
-          "guidanceEn": "Observe the bed, chairs, floor and walls; distinguish visual description from emotional interpretation."
-        },
-        {
-          "questionPt": "Quais objetos fazem esse ambiente parecer pessoal?",
-          "questionEn": "Which objects make this room feel personal?",
-          "guidancePt": "Relacionar os poucos móveis, objetos cotidianos e imagens nas paredes à ideia de habitar um lugar.",
-          "guidanceEn": "Connect the simple furniture, everyday objects and wall pictures with the experience of inhabiting a place."
-        }
-      ],
-      "sources": [
-        {
-          "institution": "Art Institute of Chicago",
-          "title": "Van Gogh's Bedrooms",
-          "url": "https://archive.artic.edu/van-gogh-bedrooms/",
-          "supports": "Três versões, Casa Amarela, inundação, tema de lar"
-        },
-        {
-          "institution": "Art Institute of Chicago",
-          "title": "Van Gogh's Nomadic Life Timeline",
-          "url": "https://archive.artic.edu/van-gogh-bedrooms/timeline",
-          "supports": "Segunda versão em setembro 1889, local de execução, dimensões e inventário"
-        },
-        {
-          "institution": "Art Institute of Chicago",
-          "title": "The Bedroom",
-          "url": "https://www.artic.edu/artworks/28560/the-bedroom",
-          "supports": "Página da obra correspondente à reprodução; consulta direta retornou403 neste ambiente"
-        },
-        {
-          "institution": "Van Gogh Museum",
-          "title": "The Bedroom — versão 1888",
-          "url": "https://www.vangoghmuseum.nl/en/collection/s0047V1962",
-          "supports": "Intenção de repouso e simplificação espacial na concepção original; ficha do original de Amsterdam"
-        }
-      ],
-      "image": {
-        "officialImageId": "6644829f-f292-c5c4-a73c-0356a6fdbf0d",
-        "reusableUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Vincent_van_Gogh_-_The_Bedroom_-_Google_Art_Project.jpg/1280px-Vincent_van_Gogh_-_The_Bedroom_-_Google_Art_Project.jpg",
-        "sourcePage": "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_The_Bedroom_-_Google_Art_Project.jpg",
-        "license": "Reprodução de obra bidimensional em domínio público; PD-Art/PDM 1.0 na ficha Commons",
-        "licenseSource": "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_The_Bedroom_-_Google_Art_Project.jpg",
-        "credit": "Vincent van Gogh, The Bedroom, 1889. Art Institute of Chicago, Helen Birch Bartlett Memorial Collection, 1926.417. Reprodução Google Arts & Culture via Wikimedia Commons.",
-        "downloadStatus": "Arquivo local preparado a partir da reprodução licenciada",
-        "officialUrl": "https://www.artic.edu/iiif/2/6644829f-f292-c5c4-a73c-0356a6fdbf0d/full/1686,/0/default.jpg",
-        "path": "./acervo/assets/quarto.jpg",
-        "alt": {
-          "pt-BR": "O Quarto em Arles, de Vincent van Gogh",
-          "en-US": "The Bedroom, Vincent van Gogh"
-        }
-      },
-      "modelNote": "O modelo Camera Limits Demo: Van Gogh - Bedroom in Arles é uma interpretação 3D com partes ausentes. O autor original é ruslans3d; a demonstração é do Sketchfab. A câmera deve manter um enquadramento apropriado.",
-      "targetIndex": 1,
-      "shortDate": "1889",
-      "category": {
-        "pt-BR": "Diorama",
-        "en-US": "Diorama"
-      },
-      "model": {
-        "uid": "daefab319a584e559443e39ff05e84fa",
-        "source": "https://sketchfab.com/3d-models/camera-limits-demo-van-gogh-bedroom-in-arles-daefab319a584e559443e39ff05e84fa",
-        "credit": "ruslans3d (original) / Sketchfab (demo)",
-        "license": "CC BY 4.0",
-        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
-        "localPath": "./models/acervo/quarto.glb",
-        "bytes": 1150616,
-        "localStatus": "ready",
-        "motion": "sway",
-        "limitedView": true,
-        "camera": [
-          0.85,
-          0.65,
-          1.65
-        ],
-        "initialYaw": 1.5707963267948966,
-        "note": {
-          "pt-BR": "Diorama inspirado no quarto de Van Gogh. O modelo tem partes ausentes e usa enquadramento limitado; a referência histórica e a imagem desta ficha são Chicago, 1889.",
-          "en-US": "A diorama inspired by Van Gogh’s bedroom. Parts of the model are absent, so the viewing angle is limited. The historical reference and image here are the Chicago 1889 version."
-        }
-      }
+      "collectionId": "monumentos"
     },
     {
       "id": "pensador",
@@ -375,7 +672,7 @@
         }
       },
       "modelNote": "Preservar o crédito Rigsters/CC BY 4.0 e a identificação do escaneamento na Ny Carlsberg Glyptotek. A fotografia de referência e a referência histórica não são a mesma fundição do modelo.",
-      "targetIndex": 2,
+      "targetIndex": 5,
       "shortDate": "c.1880 / 1904",
       "category": {
         "pt-BR": "Escultura",
@@ -402,126 +699,250 @@
           "pt-BR": "Escaneamento Rigsters na Ny Carlsberg Glyptotek, Copenhague, 2017. A fotografia de reconhecimento mostra outra fundição, no jardim do Musée Rodin em Paris, em 2013.",
           "en-US": "Rigsters scan from the Ny Carlsberg Glyptotek, Copenhagen, 2017. The tracking photograph shows a different cast in the Musée Rodin garden, Paris, in 2013."
         }
-      }
+      },
+      "collectionId": "monumentos"
     },
     {
-      "id": "noite",
-      "catalogAlias": "noite-estrelada",
+      "id": "eiffel",
       "titles": {
-        "pt-BR": "A Noite Estrelada",
-        "en-US": "The Starry Night"
+        "pt-BR": "Torre Eiffel",
+        "en-US": "Eiffel Tower"
       },
-      "artist": "Vincent van Gogh",
-      "date": "Junho de 1889, Saint-Rémy-de-Provence — data de catálogo do MoMA",
+      "artist": "Gustave Eiffel e equipe: Maurice Koechlin, Émile Nouguier e Stephen Sauvestre",
+      "date": "1889",
+      "shortDate": "1889",
       "technique": {
-        "pt-BR": "Óleo sobre tela",
-        "en-US": "Oil on canvas"
+        "pt-BR": "Estrutura treliçada de ferro, montada com rebites",
+        "en-US": "Riveted iron lattice structure"
       },
       "dimensions": {
-        "heightCm": 73.7,
-        "widthCm": 92.1,
-        "source": "MoMA, objeto472.1941"
+        "displayPt": "Estrutura projetada para 300 m; altura total de 330 m com antena desde 2022.",
+        "displayEn": "Structure designed for 300 m; total height of 330 m with antenna since 2022.",
+        "source": "Société d’Exploitation de la Tour Eiffel: história e evolução da altura"
       },
-      "collection": "The Museum of Modern Art (MoMA), Nova York, Estados Unidos",
-      "inventory": "472.1941 / MoMA artwork79802",
-      "referenceVersion": "Tela de Saint-Rémy de 1889 no MoMA. Não confundir com Noite Estrelada sobre o Ródano, pintada em Arles em 1888.",
+      "collection": "Champ-de-Mars, Paris, França",
+      "referenceVersion": "Monumento inaugurado em 1889. Os 330 m incluem antenas posteriores. O modelo animado do aplicativo é uma interpretação estilizada, não uma réplica dimensional nem uma simulação de engenharia.",
+      "category": {
+        "pt-BR": "Arquitetura",
+        "en-US": "Architecture"
+      },
       "shortDescription": {
-        "pt-BR": "O céu em espirais, o cipreste e a aldeia reúnem observação, memória e imaginação em uma paisagem de intensa energia visual.",
-        "en-US": "A swirling sky, cypress and village bring observation, memory and imagination together in a landscape of intense visual energy."
+        "pt-BR": "Uma trama de ferro transformou um desafio de engenharia em um dos marcos mais reconhecíveis de Paris.",
+        "en-US": "An iron lattice turned an engineering challenge into one of Paris’s most recognisable landmarks."
       },
       "context": {
-        "pt-BR": "Van Gogh pintou A Noite Estrelada em Saint-Rémy-de-Provence, durante sua permanência em Saint-Paul-de-Mausole. O MoMA mantém a data de catálogo de junho de 1889. A composição combina a paisagem observada da janela com lembranças e escolhas de invenção: a aldeia não era visível daquela posição, e a forma pontiaguda da igreja recorda construções dos Países Baixos. O cipreste liga visualmente o primeiro plano ao céu, enquanto faixas curvas e círculos luminosos organizam o movimento da pintura. As pinceladas e a espessura da tinta, conhecidas como impasto, participam dessa experiência. Observar a obra não exige transformar cada forma em um símbolo com significado único. É possível comparar a tranquilidade das casas com a energia do céu e perceber como cores e direções conduzem o olhar. O diorama 3D do aplicativo propõe explorar essa profundidade e esses contrastes, preservando o crédito e a distinção entre interpretação digital e pintura original.",
-        "en-US": "Van Gogh painted The Starry Night in Saint-Rémy-de-Provence during his stay at Saint-Paul-de-Mausole. MoMA retains June 1889 as its catalogue date. The composition combines the landscape observed from his window with memories and imaginative decisions: the village was not visible from that position, and the church's pointed steeple recalls buildings in the Netherlands. The cypress visually connects the foreground with the sky, while curved bands and luminous circles organize the painting's movement. Brushwork and the thickness of its paint, known as impasto, contribute to that experience. Looking at the work does not require assigning one fixed symbolic meaning to every shape. Compare the quiet houses with the sky's energy and notice how colours and directions guide your eye. The app's 3D diorama offers a way to explore this depth and these contrasts while preserving attribution and distinguishing a digital interpretation from the original painting."
+        "pt-BR": "A Torre Eiffel foi construída para a Exposição Universal de Paris de 1889, que marcou o centenário da Revolução Francesa. O projeto reuniu a empresa de Gustave Eiffel, os engenheiros Maurice Koechlin e Émile Nouguier e o arquiteto Stephen Sauvestre. A estrutura de ferro, formada por uma trama de peças e rebites, torna visível a relação entre construção e desenho. Sua altura mudou com a instalação de equipamentos de comunicação: a antena adicionada em 2022 levou o total a 330 metros. Observe como as quatro bases afastadas convergem para o alto e como os vazios participam da forma. No aplicativo, o balanço elástico propõe uma brincadeira visual com essa estrutura. Ele não representa uma medição nem uma simulação do comportamento real do monumento.",
+        "en-US": "The Eiffel Tower was built for the 1889 Paris World’s Fair, marking the centenary of the French Revolution. The project brought together Gustave Eiffel’s company, engineers Maurice Koechlin and Émile Nouguier, and architect Stephen Sauvestre. Its iron structure, a lattice of components joined by rivets, makes the relationship between construction and design visible. Its height changed as communication equipment was installed: an antenna added in 2022 brought the total to 330 metres. Notice how four widely spaced bases converge towards the top, and how open spaces contribute to the shape. In the app, elastic swaying offers a playful response to this structure. It is neither a measurement nor an engineering simulation of the real monument’s behaviour."
       },
       "curiosities": [
         {
-          "pt-BR": "O MoMA identifica Vênus como o astro luminoso à esquerda do centro.",
-          "en-US": "MoMA identifies Venus as the bright celestial body left of centre."
+          "pt-BR": "A construção empregou 18.038 peças metálicas e cerca de 2,5 milhões de rebites.",
+          "en-US": "Construction used 18,038 metal components and around 2.5 million rivets."
         },
         {
-          "pt-BR": "A aldeia reúne outras referências: ela não podia ser vista da janela que inspirou a paisagem.",
-          "en-US": "The village draws on other references: it could not be seen from the window that inspired the landscape."
+          "pt-BR": "O projeto inicial previa uma torre de 300 metros.",
+          "en-US": "The original project called for a 300-metre tower."
         },
         {
-          "pt-BR": "Impasto é o uso de tinta espessa que deixa marcas de pincel ou espátula visíveis.",
-          "en-US": "Impasto means thickly applied paint that leaves visible brush or palette-knife marks."
+          "pt-BR": "A antena instalada em 15 de março de 2022 elevou a altura total a 330 metros.",
+          "en-US": "The antenna installed on 15 March 2022 increased total height to 330 metres."
         }
       ],
       "education": [
         {
-          "questionPt": "O céu e a aldeia parecem ter o mesmo ritmo? Que detalhes sustentam sua leitura?",
-          "questionEn": "Do the sky and village seem to share the same rhythm? Which details support your reading?",
-          "guidancePt": "Comparar curvas, repetição, pinceladas e formas das casas; aceitar interpretações ancoradas no que se vê.",
-          "guidanceEn": "Compare curves, repetition, brushwork and the houses' forms; accept interpretations grounded in visible details."
+          "questionPt": "Os espaços vazios também fazem parte da forma da torre?",
+          "questionEn": "Are the open spaces also part of the tower’s shape?",
+          "guidancePt": "Observe o contraste entre as barras de ferro e o céu. Compare a silhueta com a trama interna.",
+          "guidanceEn": "Observe the contrast between iron bars and sky. Compare the silhouette with the internal lattice."
         },
         {
-          "questionPt": "Como o cipreste ajuda seu olhar a percorrer a pintura?",
-          "questionEn": "How does the cypress guide your eye through the painting?",
-          "guidancePt": "Observar a ligação entre primeiro plano e céu e o contraste da silhueta escura com o fundo luminoso.",
-          "guidanceEn": "Observe the connection between foreground and sky and the dark silhouette's contrast with its luminous background."
+          "questionPt": "O que a animação muda na sua percepção de uma estrutura rígida?",
+          "questionEn": "How does animation change your perception of a rigid structure?",
+          "guidancePt": "Distinga a brincadeira do aplicativo do funcionamento real da construção. Não use o balanço como dado de engenharia.",
+          "guidanceEn": "Distinguish the app’s playful animation from how the real construction behaves. Do not treat the sway as engineering data."
         }
       ],
       "sources": [
         {
-          "institution": "MoMA",
-          "title": "The Starry Night — collection record",
-          "url": "https://www.moma.org/collection/works/79802",
-          "supports": "Data de catálogo, técnica, dimensões, acervo, composição baseada em observação e imaginação."
+          "institution": "Société d’Exploitation de la Tour Eiffel",
+          "title": "Eiffel Tower history, architecture, design & construction",
+          "url": "https://www.toureiffel.paris/en/the-monument/history",
+          "supports": "Equipe, contexto de 1889, peças, rebites, forma e construção."
         },
         {
-          "institution": "MoMA Learning",
-          "title": "Vincent van Gogh, The Starry Night,1889",
-          "url": "https://www.moma.org/momaorg/shared/flattened_pages/moma_learning/vincent-van-gogh-the-starry-night-1889/",
-          "supports": "Cipreste, igreja, impasto e construção da composição."
+          "institution": "Société d’Exploitation de la Tour Eiffel",
+          "title": "From 300 to 330 meters: the story of the Tower’s height",
+          "url": "https://www.toureiffel.paris/en/news/history-and-culture/300-330-meters-story-towers-height",
+          "supports": "Distinção entre a estrutura de 300 m e a altura total após a antena de 2022."
         },
         {
-          "institution": "MoMA",
-          "title": "Áudio de Ann Temkin sobre The Starry Night",
-          "url": "https://www.moma.org/audio/44",
-          "supports": "Ritmo, padrões do céu e círculos de luz como descrição formal."
+          "institution": "Société d’Exploitation de la Tour Eiffel",
+          "title": "Once upon a time — educational sheet",
+          "url": "https://www.toureiffel.paris/themes/custom/tour_eiffel/assets/Fiches/EN/en_02_il_etait_une_fois.pdf",
+          "supports": "Contexto da exposição, centenário e concepção da torre por Koechlin e Nouguier."
         }
       ],
+      "targetIndex": 6,
+      "collectionId": "monumentos",
       "image": {
-        "reusableUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg/1280px-Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg",
-        "sourcePage": "https://commons.wikimedia.org/wiki/File:Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg",
-        "license": "Reprodução de obra bidimensional em domínio público, PD-Art/PDM 1.0 na ficha Commons",
-        "credit": "Vincent van Gogh; The Museum of Modern Art, Nova York; reprodução Google Arts & Culture, via Wikimedia Commons",
-        "downloadStatus": "Arquivo local preparado a partir da reprodução licenciada",
-        "path": "./acervo/assets/noite.jpg",
+        "path": "./acervo/assets/eiffel.jpg",
+        "sourcePage": "",
+        "credit": "Fotografia enviada pelo usuário para o teste de reconhecimento.",
+        "license": "Autoria e licença da fotografia não informadas.",
         "alt": {
-          "pt-BR": "A Noite Estrelada, de Vincent van Gogh",
-          "en-US": "The Starry Night, Vincent van Gogh"
+          "pt-BR": "Fotografia da Torre Eiffel",
+          "en-US": "Photograph of the Eiffel Tower"
         }
-      },
-      "modelNote": "Starry Night Diorama Tilt Brush de george peaslee é uma interpretação 3D, não um escaneamento da tela. Preservar o crédito do modelo e conferir a aparência exportada.",
-      "editorialNote": "A data exibida corresponde ao catálogo do MoMA consultado em 30/11/2026.",
-      "targetIndex": 3,
-      "shortDate": "1889",
-      "category": {
-        "pt-BR": "Pintura em 3D",
-        "en-US": "3D painting"
       },
       "model": {
-        "uid": "3e0b5185d1f8435b993e1bad2f82928e",
-        "source": "https://sketchfab.com/3d-models/starry-night-diorama-tilt-brush-3e0b5185d1f8435b993e1bad2f82928e",
-        "credit": "george peaslee",
-        "license": "CC BY 4.0",
-        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
-        "localPath": "./models/acervo/noite.glb",
-        "bytes": 7962076,
+        "renderer": "gltf",
+        "localPath": "./models/acervo/eiffel.glb",
         "localStatus": "ready",
-        "motion": "sway",
-        "limitedView": true,
+        "bytes": 761156,
+        "credit": "Anima Art 3D · modelo estilizado procedural",
+        "source": "https://github.com/jquinteiroo/anima-art-3d/blob/feature/acervo-3d/docs/acervo/README.md",
+        "license": "Modelo do projeto",
+        "licenseUrl": "https://github.com/jquinteiroo/anima-art-3d/blob/feature/acervo-3d/docs/acervo/README.md",
+        "motion": "none",
+        "clip": "Balanco_Mole",
+        "limitedView": false,
         "camera": [
-          0,
-          0.45,
-          1.6
+          0.85,
+          0.65,
+          1.75
         ],
-        "initialYaw": 3.141592653589793,
+        "initialYaw": 0,
         "note": {
-          "pt-BR": "Interpretação de george peaslee feita em Tilt Brush. O diorama propõe profundidade para a pintura e conserva um ponto de vista limitado.",
-          "en-US": "A Tilt Brush interpretation by george peaslee. The diorama gives the painting depth while retaining a limited viewpoint."
+          "pt-BR": "Modelo estilizado original do projeto, com balanço flexível gravado no GLB. A deformação é lúdica, não uma simulação física do monumento.",
+          "en-US": "Original stylized model created for this project, with flexible movement baked into the GLB. Its deformation is playful, not a physical simulation of the monument."
+        },
+        "fadeNativePose": true
+      }
+    },
+    {
+      "id": "liberdade",
+      "titles": {
+        "pt-BR": "Estátua da Liberdade",
+        "en-US": "Statue of Liberty"
+      },
+      "artist": "Frédéric Auguste Bartholdi; estrutura de Eiffel e Companhia; pedestal de Richard Morris Hunt",
+      "date": "1886 — inauguração",
+      "shortDate": "1886",
+      "technique": {
+        "pt-BR": "Chapas de cobre sobre estrutura metálica; pedestal de alvenaria",
+        "en-US": "Copper sheets over a metal framework; masonry pedestal"
+      },
+      "dimensions": {
+        "displayPt": "Estátua: 46,05 m. Altura total com pedestal: aproximadamente 93 m.",
+        "displayEn": "Statue: 46.05 m. Total height with pedestal: approximately 93 m.",
+        "source": "National Park Service, Statue of Liberty Facts"
+      },
+      "collection": "Liberty Island, porto de Nova York, Estados Unidos",
+      "referenceVersion": "Monumento inaugurado em 28 de outubro de 1886, em Liberty Island. A animação de abrir os braços e girar é uma criação para a apresentação do modelo, sem correspondência no monumento real.",
+      "category": {
+        "pt-BR": "Monumento e escultura",
+        "en-US": "Monument and sculpture"
+      },
+      "shortDescription": {
+        "pt-BR": "Tocha erguida, tábua e cobre esverdeado compõem um monumento associado à liberdade e à amizade entre França e Estados Unidos.",
+        "en-US": "Raised torch, tablet and green-patinated copper form a monument associated with liberty and friendship between France and the United States."
+      },
+      "context": {
+        "pt-BR": "Inaugurada em 28 de outubro de 1886, a Estátua da Liberdade foi concebida como um presente de amizade da França aos Estados Unidos. Frédéric Auguste Bartholdi desenhou a figura; Eiffel e Companhia trabalharam em sua estrutura, enquanto Richard Morris Hunt projetou o pedestal. Construída na França, a estátua atravessou o Atlântico desmontada e foi remontada no porto de Nova York. Sua superfície de cobre adquiriu naturalmente a pátina verde. A tocha representa a iluminação, e a tábua registra a data da Declaração de Independência norte-americana. Correntes quebradas aos pés também participam da linguagem simbólica do monumento. Observe como objetos, gesto e escala constroem uma ideia pública de liberdade. A abertura dos braços e o giro no aplicativo são uma animação interpretativa, não movimentos do monumento histórico.",
+        "en-US": "Dedicated on 28 October 1886, the Statue of Liberty was conceived as a gift of friendship from France to the United States. Frédéric Auguste Bartholdi designed the figure; Eiffel and Company worked on its framework, while Richard Morris Hunt designed the pedestal. Built in France, the statue crossed the Atlantic in disassembled sections and was reassembled in New York Harbor. Its copper surface naturally developed a green patina. The torch represents enlightenment, and the tablet records the date of the United States Declaration of Independence. Broken chains at the feet also contribute to the monument’s symbolism. Consider how objects, gesture and scale construct a public idea of liberty. Opening the arms and turning in the app are interpretive animation, not movements of the historical monument."
+      },
+      "curiosities": [
+        {
+          "pt-BR": "O nome dado por Bartholdi foi A Liberdade Iluminando o Mundo.",
+          "en-US": "Bartholdi named the statue Liberty Enlightening the World."
+        },
+        {
+          "pt-BR": "A cor verde surgiu da transformação natural da superfície de cobre.",
+          "en-US": "The green colour developed through natural changes to the copper surface."
+        },
+        {
+          "pt-BR": "A tábua traz 4 de julho de 1776 em números romanos.",
+          "en-US": "The tablet carries the date 4 July 1776 in Roman numerals."
         }
+      ],
+      "education": [
+        {
+          "questionPt": "Que ideias a tocha, a tábua e as correntes quebradas ajudam a comunicar?",
+          "questionEn": "Which ideas do the torch, tablet and broken chains help communicate?",
+          "guidancePt": "Relacione objetos e gestos à iluminação, à independência e à abolição da escravidão, sem reduzir toda a história a um único símbolo.",
+          "guidanceEn": "Connect objects and gestures with enlightenment, independence and the abolition of slavery without reducing the whole history to one symbol."
+        },
+        {
+          "questionPt": "Como a escala muda a presença de uma figura humana no espaço?",
+          "questionEn": "How does scale change the presence of a human figure in space?",
+          "guidancePt": "Compare corpo, pedestal e pessoas da fotografia. O modelo na tela é reduzido, mas permite explorar essa relação.",
+          "guidanceEn": "Compare body, pedestal and people in the photograph. The on-screen model is smaller but allows exploration of that relationship."
+        }
+      ],
+      "sources": [
+        {
+          "institution": "National Park Service",
+          "title": "Statue of Liberty Facts",
+          "url": "https://www.nps.gov/stli/learn/statue-of-liberty-facts.htm",
+          "supports": "Nome, inauguração, autores, dimensões, cobre, objetos e simbolismo."
+        },
+        {
+          "institution": "National Park Service",
+          "title": "Creating the Statue of Liberty",
+          "url": "https://www.nps.gov/stli/learn/historyculture/places_creating_statue.htm",
+          "supports": "Origem do projeto, fabricação na França, transporte desmontado e remontagem em Nova York."
+        }
+      ],
+      "targetIndex": 7,
+      "collectionId": "monumentos",
+      "image": {
+        "path": "./acervo/assets/liberdade.jpg",
+        "sourcePage": "",
+        "credit": "Fotografia enviada pelo usuário para o teste de reconhecimento.",
+        "license": "Autoria e licença da fotografia não informadas.",
+        "alt": {
+          "pt-BR": "Fotografia da Estátua da Liberdade",
+          "en-US": "Photograph of the Statue of Liberty"
+        }
+      },
+      "model": {
+        "renderer": "gltf",
+        "localPath": "./models/acervo/liberdade.glb",
+        "localStatus": "ready",
+        "bytes": 3838028,
+        "credit": "Modelo derivado do STL fornecido pelo usuário; animação do projeto",
+        "source": "https://github.com/jquinteiroo/anima-art-3d/blob/feature/acervo-3d/docs/acervo/README.md",
+        "license": "Derivação do STL fornecido",
+        "licenseUrl": "https://github.com/jquinteiroo/anima-art-3d/blob/feature/acervo-3d/docs/acervo/README.md",
+        "motion": "none",
+        "clip": "Original_Abre_Gira_Retorna",
+        "limitedView": false,
+        "camera": [
+          0.85,
+          0.65,
+          1.75
+        ],
+        "initialYaw": 0,
+        "note": {
+          "pt-BR": "Modelo baseado no STL enviado pelo usuário. Começa na pose original, abre os braços, gira e retorna antes de repetir. A animação é uma interpretação lúdica da escultura.",
+          "en-US": "Model based on the STL supplied by the user. It starts in its original pose, opens its arms, turns and returns before looping. The animation is a playful interpretation of the sculpture."
+        }
+      }
+    }
+  ],
+  "collections": [
+    {
+      "id": "pinturas",
+      "titles": {
+        "pt-BR": "Pinturas",
+        "en-US": "Paintings"
+      }
+    },
+    {
+      "id": "monumentos",
+      "titles": {
+        "pt-BR": "Monumentos e Esculturas",
+        "en-US": "Monuments & Sculptures"
       }
     }
   ]

@@ -5,7 +5,7 @@ import {fileURLToPath} from 'node:url';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
 import {readdir} from 'node:fs/promises';
-import {PresentationClock,TrackedArtwork} from '../frontend/poc-mindar/acervo/presentation.mjs';
+import {PresentationClock,TrackedArtwork,paintingEnvelope,nativePoseEnvelope} from '../frontend/poc-mindar/acervo/presentation.mjs';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../frontend/poc-mindar');
 
 test('recognition always starts from the original pose, including reacquisition',()=>{
@@ -33,25 +33,28 @@ test('disposed tracking cannot restart or update a released model',()=>{
 });
 test('catalog reference order, sources and local assets agree',async()=>{
   const catalog=JSON.parse(await readFile(path.join(root,'acervo/catalogo.json'),'utf8'));
-  assert.deepEqual(catalog.artworks.map(w=>w.id),['babel','quarto','pensador','noite']);
+  assert.deepEqual(catalog.artworks.map(w=>w.id),['campo','onda','iris','danca','babel','pensador','eiffel','liberdade']);
   assert.ok(catalog.artworks.every(w=>w.model.localStatus==='ready'));
   for(const [index,work] of catalog.artworks.entries()){
     assert.equal(work.targetIndex,index);assert.ok(work.sources.length>=2);assert.ok(work.context['pt-BR'].length>400);assert.ok(work.context['en-US'].length>400);
     assert.ok((await stat(path.resolve(root,work.image.path))).size>10000);
-    if(work.model.localStatus==='ready'){
+    if(work.model.localStatus==='ready'&&work.model.renderer!=='painting'){
       const file=await readFile(path.resolve(root,work.model.localPath));assert.equal(file.toString('ascii',0,4),'glTF');assert.equal(file.readUInt32LE(4),2);assert.equal(file.readUInt32LE(8),file.length);
       assert.equal(work.model.bytes,file.length);
     }
   }
-  assert.equal(catalog.artworks[1].shortDate,'1889');
-  assert.match(catalog.artworks[2].image.credit,/Frank Kovalchek/);
+  assert.equal(catalog.artworks[0].shortDate,'1889');
+  assert.equal(catalog.artworks.filter(w=>w.collectionId==='pinturas').length,4);
+  assert.equal(catalog.artworks.filter(w=>w.collectionId==='monumentos').length,4);
+  assert.deepEqual(catalog.artworks.slice(0,4).map(w=>w.model.fieldId),['campo','onda','iris','danca']);
+  assert.match(catalog.artworks[5].image.credit,/Frank Kovalchek/);
 });
 
 
-test('compiled tracking targets match the four exact reference images',async()=>{
+test('compiled tracking targets match all eight exact reference images',async()=>{
   const manifest=JSON.parse(await readFile(path.join(root,'acervo/assets/alvos-manifesto.json'),'utf8'));
   const digest=async p=>createHash('sha256').update(await readFile(p)).digest('hex');
-  assert.equal(manifest.format,2);assert.deepEqual(manifest.targets.map(t=>t.id),['babel','quarto','pensador','noite']);
+  assert.equal(manifest.format,2);assert.deepEqual(manifest.targets.map(t=>t.id),['campo','onda','iris','danca','babel','pensador','eiffel','liberdade']);
   assert.equal(await digest(path.join(root,'acervo/assets/acervo.mind')),manifest.sha256);
   for(const target of manifest.targets)assert.equal(await digest(path.resolve(root,target.image)),target.sha256);
 });
@@ -75,4 +78,19 @@ test('all vendored JavaScript imports resolve locally',async()=>{
     }
   }
   await walk(vendor);
+});
+
+
+test('painting depth and motion fade from the original image and return before looping',()=>{
+  assert.equal(paintingEnvelope(0),0);assert.equal(paintingEnvelope(1),0);
+  assert.ok(paintingEnvelope(2)>0&&paintingEnvelope(2)<1);assert.equal(paintingEnvelope(8),1);
+  assert.equal(paintingEnvelope(15),0);assert.equal(paintingEnvelope(16),0);
+});
+test('native animation clocks follow the authored four-second and sixteen-second loops',()=>{
+  for(const duration of [4,16]){const clock=new PresentationClock({motion:'none',duration});clock.reset(true);clock.update(duration-.1);assert.equal(clock.sample().yaw,0);clock.update(.1);assert.ok(clock.time<1e-8);clock.update(1);clock.reset(false);assert.equal(clock.time,0);assert.equal(clock.playing,false);}
+});
+
+test('the flexible tower blends from and back to its neutral bind pose',()=>{
+  assert.equal(nativePoseEnvelope(0,4),0);assert.equal(nativePoseEnvelope(4,4),0);
+  assert.equal(nativePoseEnvelope(1,4),1);assert.ok(nativePoseEnvelope(.2,4)>0&&nativePoseEnvelope(.2,4)<1);
 });

@@ -33,3 +33,11 @@ Frank Kovalchek, Paris, 2013. CC BY2.0.
 Fonte: https://commons.wikimedia.org/wiki/File:The_Thinker_maintaining_his_stoic_pose_in_the_garden,_Paris_2013.jpg
 Licença: https://creativecommons.org/licenses/by/2.0/
 Fotografia da fundição em Paris. O modelo Rigsters foi escaneado em Copenhague (Ny Carlsberg Glyptotek, 2017); são exemplares distintos da obra O Pensador. Não atribuir a localização de um ao outro.
+
+SELEÇÃO ATIVA: Pinturas originais, Babel, O Pensador, Eiffel e Liberdade.
+Quarto em Arles e Noite Estrelada são registros da seleção anterior, fora do catálogo atual.
+
+Torre Eiffel: modelo procedural estilizado e animação do projeto Anima Art 3D.
+Estátua da Liberdade: derivação do STL enviado pelo usuário; animação do projeto. Licença do STL de origem não informada.
+Fotos de Eiffel e Liberdade: enviadas pelo usuário. Autoria/licença não informadas.
+Pinturas originais: imagens The Met Open Access; efeitos de relevo e movimento do projeto Anima Art 3D. Fontes individuais nas fichas.

@@ -25,3 +25,14 @@ export class TrackedArtwork {
   update(delta, paused=false) { if(!this.disposed && this.visible && !paused)this.art?.update(delta); }
   dispose() { if(this.disposed)return;this.disposed=true;this.visible=false;this.art?.dispose(); }
 }
+
+// Original image -> gradual relief/motion -> original image before every loop.
+export function paintingEnvelope(time,duration=16) {
+  const fade=Math.max(0,Math.min(1,(time-1)/2,(duration-1-time)/2));
+  return fade*fade*(3-2*fade);
+}
+
+export function nativePoseEnvelope(time,duration,fade=.4) {
+  const amount=Math.max(0,Math.min(1,time/fade,(duration-time)/fade));
+  return amount*amount*(3-2*amount);
+}

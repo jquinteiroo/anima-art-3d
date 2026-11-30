@@ -1,39 +1,72 @@
 {
   "compiler": "MindAR 1.2.5",
   "format": 2,
-  "sha256": "9f4356f3231886a0eec3c836ae236e086efa4a977b5758ccbbea154499d12f53",
+  "sha256": "689f6a815af0fc667d83862f596c9ab2768c669769441fb040e807652fa8e259",
+  "composition": "Quatro pinturas da galeria original, Babel/Pensador da coleção anterior e duas novas fotos compiladas localmente.",
   "targets": [
     {
-      "id": "babel",
+      "id": "campo",
       "index": 0,
+      "image": "./estudos/assets/campo.jpg",
+      "sha256": "a426ba2118257d7f12cbf206a609dd62ef6ac009bea122b0400defe50b79e71d",
+      "width": 471,
+      "height": 369
+    },
+    {
+      "id": "onda",
+      "index": 1,
+      "image": "./estudos/assets/onda.jpg",
+      "sha256": "d09e738494dc6b9552c39a84406c4eddd1aac9245b3cb174a60fb309635c25de",
+      "width": 730,
+      "height": 520
+    },
+    {
+      "id": "iris",
+      "index": 2,
+      "image": "./estudos/assets/iris.jpg",
+      "sha256": "f8d6b671d9fa7d761f1b9570edee3200ad562fd557ffb3cd73b0fb16aa0a71e7",
+      "width": 1084,
+      "height": 860
+    },
+    {
+      "id": "danca",
+      "index": 3,
+      "image": "./estudos/assets/danca.jpg",
+      "sha256": "5fce559a710eb797175ecfbb0391ab5e2c572d7d61e0c9aab478241c3d196782",
+      "width": 500,
+      "height": 500
+    },
+    {
+      "id": "babel",
+      "index": 4,
       "image": "./acervo/assets/babel.jpg",
       "sha256": "fb6fa6b4b543e547de8b710943a2d1d71b8cab13950de3f3ae3fa78904a65b8f",
       "width": 1280,
       "height": 937
     },
     {
-      "id": "quarto",
-      "index": 1,
-      "image": "./acervo/assets/quarto.jpg",
-      "sha256": "99e87ab7eceb34cf09d281718eb7972b1b9e5be3ee894118b48f094eb2af206f",
-      "width": 1280,
-      "height": 999
-    },
-    {
       "id": "pensador",
-      "index": 2,
+      "index": 5,
       "image": "./acervo/assets/pensador.jpg",
       "sha256": "d52454f043390d1a725dd037f9352b2b44d69319c35c3c85c7c970e4b0c98e7d",
       "width": 416,
       "height": 600
     },
     {
-      "id": "noite",
-      "index": 3,
-      "image": "./acervo/assets/noite.jpg",
-      "sha256": "14b57ff2fe9e04bf1141edebe4a5a930e18c624af27b7a4b49d49af62faed345",
+      "id": "eiffel",
+      "index": 6,
+      "image": "./acervo/assets/eiffel.jpg",
+      "sha256": "b4d57b77f54df73a5fb9ce0e83d99a76b710b8cfae852b85c7e47c77d6bbc79f",
       "width": 1280,
-      "height": 1013
+      "height": 800
+    },
+    {
+      "id": "liberdade",
+      "index": 7,
+      "image": "./acervo/assets/liberdade.jpg",
+      "sha256": "e66cc1d226582c5216a47a764163965fa7ade7eb4bb6c24c0f0f44a1048c01fe",
+      "width": 1002,
+      "height": 1536
     }
   ]
 }

@@ -1,6 +1,6 @@
 # Anima Art 3D — acervo experimental
 
-A branch `feature/acervo-3d` adiciona Babel, Quarto em Arles, O Pensador e A Noite Estrelada. Abra `frontend/poc-mindar/acervo.html` por HTTP ou execute `frontend/poc-mindar/testar-acervo.cmd`. Os quatro GLBs estão locais. História, fontes, créditos e instruções estão em [docs/acervo/README.md](docs/acervo/README.md). A galeria anterior continua disponível abaixo e em `galeria.html`.
+A branch `feature/acervo-3d` reúne as quatro pinturas originais e a aba **Monumentos e Esculturas**, com Torre de Babel, O Pensador, Torre Eiffel e Estátua da Liberdade. Quarto em Arles e Noite Estrelada ficaram fora da seleção ativa. Abra `frontend/poc-mindar/acervo.html` por HTTP ou execute `frontend/poc-mindar/testar-acervo.cmd`. Os quatro GLBs estão locais. História, fontes, créditos e instruções estão em [docs/acervo/README.md](docs/acervo/README.md). A galeria anterior continua disponível abaixo e em `galeria.html`.
 
 # Anima Art 3D — Guia WebAR para Obras de Arte
 

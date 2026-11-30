@@ -1,0 +1,322 @@
+{
+  "checkedOn": "2026-11-30",
+  "activeIds": [
+    "campo",
+    "onda",
+    "iris",
+    "danca",
+    "babel",
+    "pensador",
+    "eiffel",
+    "liberdade"
+  ],
+  "archivedSelectionIds": [
+    "quarto",
+    "noite"
+  ],
+  "entries": [
+    {
+      "id": "campo",
+      "targetIndex": 0,
+      "image": {
+        "path": "./estudos/assets/campo.jpg",
+        "sourcePage": "https://www.metmuseum.org/art/collection/search/436535",
+        "credit": "Vincent van Gogh; The Metropolitan Museum of Art, Nova York.",
+        "license": "The Met Open Access · CC0",
+        "alt": {
+          "pt-BR": "Campo de Trigo com Ciprestes, de Vincent van Gogh",
+          "en-US": "Wheat Field with Cypresses, Vincent van Gogh"
+        }
+      },
+      "model": {
+        "renderer": "painting",
+        "fieldId": "campo",
+        "localPath": null,
+        "localStatus": "ready",
+        "bytes": null,
+        "credit": "Anima Art 3D · efeito de relevo e movimento",
+        "source": "https://github.com/jquinteiroo/anima-art-3d/tree/feature/acervo-3d/frontend/poc-mindar/estudos",
+        "license": "Efeito do projeto",
+        "licenseUrl": "https://github.com/jquinteiroo/anima-art-3d/tree/feature/acervo-3d",
+        "motion": "none",
+        "limitedView": true,
+        "camera": [
+          0,
+          0.19585987261146498,
+          1.8
+        ],
+        "note": {
+          "pt-BR": "Projeção animada da galeria original, com relevo e movimento em áreas da imagem. Começa e termina na pintura original.",
+          "en-US": "Animated projection from the original gallery, with depth and movement in selected image areas. It starts and ends with the original painting."
+        }
+      }
+    },
+    {
+      "id": "onda",
+      "targetIndex": 1,
+      "image": {
+        "path": "./estudos/assets/onda.jpg",
+        "sourcePage": "https://www.metmuseum.org/art/collection/search/39799",
+        "credit": "Katsushika Hokusai; The Metropolitan Museum of Art, Nova York.",
+        "license": "The Met Open Access · CC0",
+        "alt": {
+          "pt-BR": "A Grande Onda de Kanagawa, de Katsushika Hokusai",
+          "en-US": "The Great Wave off Kanagawa, Katsushika Hokusai"
+        }
+      },
+      "model": {
+        "renderer": "painting",
+        "fieldId": "onda",
+        "localPath": null,
+        "localStatus": "ready",
+        "bytes": null,
+        "credit": "Anima Art 3D · efeito de relevo e movimento",
+        "source": "https://github.com/jquinteiroo/anima-art-3d/tree/feature/acervo-3d/frontend/poc-mindar/estudos",
+        "license": "Efeito do projeto",
+        "licenseUrl": "https://github.com/jquinteiroo/anima-art-3d/tree/feature/acervo-3d",
+        "motion": "none",
+        "limitedView": true,
+        "camera": [
+          0,
+          0.1780821917808219,
+          1.8
+        ],
+        "note": {
+          "pt-BR": "Projeção animada da galeria original, com relevo e movimento em áreas da imagem. Começa e termina na pintura original.",
+          "en-US": "Animated projection from the original gallery, with depth and movement in selected image areas. It starts and ends with the original painting."
+        }
+      }
+    },
+    {
+      "id": "iris",
+      "targetIndex": 2,
+      "image": {
+        "path": "./estudos/assets/iris.jpg",
+        "sourcePage": "https://www.metmuseum.org/art/collection/search/436528",
+        "credit": "Vincent van Gogh; The Metropolitan Museum of Art, Nova York.",
+        "license": "The Met Open Access · CC0",
+        "alt": {
+          "pt-BR": "Íris, de Vincent van Gogh",
+          "en-US": "Irises, Vincent van Gogh"
+        }
+      },
+      "model": {
+        "renderer": "painting",
+        "fieldId": "iris",
+        "localPath": null,
+        "localStatus": "ready",
+        "bytes": null,
+        "credit": "Anima Art 3D · efeito de relevo e movimento",
+        "source": "https://github.com/jquinteiroo/anima-art-3d/tree/feature/acervo-3d/frontend/poc-mindar/estudos",
+        "license": "Efeito do projeto",
+        "licenseUrl": "https://github.com/jquinteiroo/anima-art-3d/tree/feature/acervo-3d",
+        "motion": "none",
+        "limitedView": true,
+        "camera": [
+          0,
+          0.19833948339483395,
+          1.8
+        ],
+        "note": {
+          "pt-BR": "Projeção animada da galeria original, com relevo e movimento em áreas da imagem. Começa e termina na pintura original.",
+          "en-US": "Animated projection from the original gallery, with depth and movement in selected image areas. It starts and ends with the original painting."
+        }
+      }
+    },
+    {
+      "id": "danca",
+      "targetIndex": 3,
+      "image": {
+        "path": "./estudos/assets/danca.jpg",
+        "sourcePage": "https://www.metmuseum.org/art/collection/search/438817",
+        "credit": "Edgar Degas; The Metropolitan Museum of Art, Nova York.",
+        "license": "The Met Open Access · CC0",
+        "alt": {
+          "pt-BR": "A Aula de Dança, de Edgar Degas",
+          "en-US": "The Dance Class, Edgar Degas"
+        }
+      },
+      "model": {
+        "renderer": "painting",
+        "fieldId": "danca",
+        "localPath": null,
+        "localStatus": "ready",
+        "bytes": null,
+        "credit": "Anima Art 3D · efeito de relevo e movimento",
+        "source": "https://github.com/jquinteiroo/anima-art-3d/tree/feature/acervo-3d/frontend/poc-mindar/estudos",
+        "license": "Efeito do projeto",
+        "licenseUrl": "https://github.com/jquinteiroo/anima-art-3d/tree/feature/acervo-3d",
+        "motion": "none",
+        "limitedView": true,
+        "camera": [
+          0,
+          0.25,
+          1.8
+        ],
+        "note": {
+          "pt-BR": "Projeção animada da galeria original, com relevo e movimento em áreas da imagem. Começa e termina na pintura original.",
+          "en-US": "Animated projection from the original gallery, with depth and movement in selected image areas. It starts and ends with the original painting."
+        }
+      }
+    },
+    {
+      "id": "babel",
+      "targetIndex": 4,
+      "image": {
+        "preferredMuseumUrl": "https://bruegel.at/fileadmin/user_upload/Kat_64_GG_1026.jpg",
+        "museumImageRights": "A ficha KHM apresenta crédito institucional; uma licença aberta da fotografia não foi confirmada.",
+        "reusableUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Pieter_Bruegel_the_Elder_-_The_Tower_of_Babel_%28Vienna%29_-_Google_Art_Project.jpg/1280px-Pieter_Bruegel_the_Elder_-_The_Tower_of_Babel_%28Vienna%29_-_Google_Art_Project.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Pieter_Bruegel_the_Elder_-_The_Tower_of_Babel_(Vienna)_-_Google_Art_Project.jpg",
+        "license": "Reprodução de obra bidimensional em domínio público, PD-Art/PDM na ficha Commons",
+        "credit": "Pieter Bruegel, o Velho; Kunsthistorisches Museum, Viena; reprodução Google Arts & Culture, via Wikimedia Commons",
+        "downloadStatus": "Arquivo local preparado a partir da reprodução licenciada",
+        "path": "./acervo/assets/babel.jpg",
+        "alt": {
+          "pt-BR": "A Torre de Babel, de Pieter Bruegel, o Velho",
+          "en-US": "The Tower of Babel, Pieter Bruegel, o Velho"
+        }
+      },
+      "model": {
+        "uid": "13b66768d08f4e3ca59a04210c1d0b15",
+        "source": "https://sketchfab.com/3d-models/tower-of-babel-13b66768d08f4e3ca59a04210c1d0b15",
+        "credit": "AlvaroL",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "localPath": "./models/acervo/babel.glb",
+        "bytes": 6186940,
+        "localStatus": "ready",
+        "motion": "turn",
+        "limitedView": false,
+        "camera": [
+          0.6,
+          0.42,
+          1.05
+        ],
+        "initialYaw": 0,
+        "note": {
+          "pt-BR": "Interpretação arquitetônica livre do tema de Babel, por AlvaroL. Modelo simplificado e comprimido, com normais reconstruídas e paleta de pedra, ocre e terracota adicionada nesta apresentação. As cores são uma interpretação visual, não uma reconstrução histórica.",
+          "en-US": "A freely interpreted Babel building by AlvaroL. Simplified and compressed model with rebuilt normals and a stone, ochre and terracotta palette added for this presentation. These colors are a visual interpretation rather than a historical reconstruction."
+        },
+        "triangles": 306800,
+        "previewShadows": true,
+        "colorTreatment": "Pedra, ocre e terracota; cores de apresentação adicionadas ao modelo"
+      }
+    },
+    {
+      "id": "pensador",
+      "targetIndex": 5,
+      "image": {
+        "path": "./acervo/assets/pensador.jpg",
+        "credit": "Frank Kovalchek, Paris, 2013. Fotografia do jardim do Musée Rodin.",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:The_Thinker_maintaining_his_stoic_pose_in_the_garden,_Paris_2013.jpg",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "alt": {
+          "pt-BR": "O Pensador, em bronze, fotografado no jardim do Musée Rodin, Paris, em 2013.",
+          "en-US": "The bronze Thinker in the Musée Rodin garden, Paris, photographed in 2013."
+        }
+      },
+      "model": {
+        "uid": "08a1e693c9674a3292dec2298b09e0ae",
+        "source": "https://sketchfab.com/3d-models/the-thinker-by-auguste-rodin-08a1e693c9674a3292dec2298b09e0ae",
+        "credit": "Rigsters",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "localPath": "./models/acervo/pensador.glb",
+        "bytes": 794268,
+        "localStatus": "ready",
+        "motion": "turn",
+        "limitedView": false,
+        "camera": [
+          1.1,
+          0.8,
+          1.9
+        ],
+        "initialYaw": 0,
+        "note": {
+          "pt-BR": "Escaneamento Rigsters na Ny Carlsberg Glyptotek, Copenhague, 2017. A fotografia de reconhecimento mostra outra fundição, no jardim do Musée Rodin em Paris, em 2013.",
+          "en-US": "Rigsters scan from the Ny Carlsberg Glyptotek, Copenhagen, 2017. The tracking photograph shows a different cast in the Musée Rodin garden, Paris, in 2013."
+        }
+      }
+    },
+    {
+      "id": "eiffel",
+      "targetIndex": 6,
+      "image": {
+        "path": "./acervo/assets/eiffel.jpg",
+        "sourcePage": "",
+        "credit": "Fotografia enviada pelo usuário para o teste de reconhecimento.",
+        "license": "Autoria e licença da fotografia não informadas.",
+        "alt": {
+          "pt-BR": "Fotografia da Torre Eiffel",
+          "en-US": "Photograph of the Eiffel Tower"
+        }
+      },
+      "model": {
+        "renderer": "gltf",
+        "localPath": "./models/acervo/eiffel.glb",
+        "localStatus": "ready",
+        "bytes": 761156,
+        "credit": "Anima Art 3D · modelo estilizado procedural",
+        "source": "https://github.com/jquinteiroo/anima-art-3d/blob/feature/acervo-3d/docs/acervo/README.md",
+        "license": "Modelo do projeto",
+        "licenseUrl": "https://github.com/jquinteiroo/anima-art-3d/blob/feature/acervo-3d/docs/acervo/README.md",
+        "motion": "none",
+        "clip": "Balanco_Mole",
+        "limitedView": false,
+        "camera": [
+          0.85,
+          0.65,
+          1.75
+        ],
+        "initialYaw": 0,
+        "note": {
+          "pt-BR": "Modelo estilizado original do projeto, com balanço flexível gravado no GLB. A deformação é lúdica, não uma simulação física do monumento.",
+          "en-US": "Original stylized model created for this project, with flexible movement baked into the GLB. Its deformation is playful, not a physical simulation of the monument."
+        },
+        "fadeNativePose": true,
+        "sha256": "90465f5b1a8786a3f25411a85f9c7a554018b5800468531fa7c1ae3e353064a5"
+      },
+      "sourceFile": "torre-eiffel-mole/torre-eiffel-mole.glb"
+    },
+    {
+      "id": "liberdade",
+      "targetIndex": 7,
+      "image": {
+        "path": "./acervo/assets/liberdade.jpg",
+        "sourcePage": "",
+        "credit": "Fotografia enviada pelo usuário para o teste de reconhecimento.",
+        "license": "Autoria e licença da fotografia não informadas.",
+        "alt": {
+          "pt-BR": "Fotografia da Estátua da Liberdade",
+          "en-US": "Photograph of the Statue of Liberty"
+        }
+      },
+      "model": {
+        "renderer": "gltf",
+        "localPath": "./models/acervo/liberdade.glb",
+        "localStatus": "ready",
+        "bytes": 3838028,
+        "credit": "Modelo derivado do STL fornecido pelo usuário; animação do projeto",
+        "source": "https://github.com/jquinteiroo/anima-art-3d/blob/feature/acervo-3d/docs/acervo/README.md",
+        "license": "Derivação do STL fornecido",
+        "licenseUrl": "https://github.com/jquinteiroo/anima-art-3d/blob/feature/acervo-3d/docs/acervo/README.md",
+        "motion": "none",
+        "clip": "Original_Abre_Gira_Retorna",
+        "limitedView": false,
+        "camera": [
+          0.85,
+          0.65,
+          1.75
+        ],
+        "initialYaw": 0,
+        "note": {
+          "pt-BR": "Modelo baseado no STL enviado pelo usuário. Começa na pose original, abre os braços, gira e retorna antes de repetir. A animação é uma interpretação lúdica da escultura.",
+          "en-US": "Model based on the STL supplied by the user. It starts in its original pose, opens its arms, turns and returns before looping. The animation is a playful interpretation of the sculpture."
+        },
+        "sha256": "e875017d7527302a71507ed14c39128da0be723361791a9aa9b5c94be1528e99"
+      },
+      "sourceFile": "liberdade-inicio-original/liberdade-inicio-original.glb"
+    }
+  ]
+}

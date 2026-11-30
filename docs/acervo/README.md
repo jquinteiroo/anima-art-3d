@@ -1,12 +1,94 @@
-# Novo acervo 3D — versão de testes
+# Acervo de oito obras — versão de testes
 
-Esta implementação vive na branch `feature/acervo-3d`. A galeria anterior continua em `frontend/poc-mindar/galeria.html`; o `master` não foi alterado.
+A branch `feature/acervo-3d` reúne duas abas: **Pinturas** e **Monumentos e Esculturas**. A branch `master` e a galeria anterior (`frontend/poc-mindar/galeria.html`) permanecem preservadas. Quarto em Arles e Noite Estrelada estão fora do catálogo ativo; arquivos e pesquisa anteriores continuam no histórico do projeto.
 
-## Abrir no computador
+## Testar
 
-Execute `frontend/poc-mindar/testar-acervo.cmd` e abra `http://localhost:8765/acervo.html`. Alternativa: dentro de `frontend/poc-mindar`, execute `python -m http.server 8765 --bind 127.0.0.1`. Mantenha o terminal aberto durante o teste. Não abra o HTML com `file://`.
+Execute `frontend/poc-mindar/testar-acervo.cmd` e abra `http://localhost:8765/acervo.html`. Mantenha o terminal aberto. Alternativa: na pasta `frontend/poc-mindar`, execute `python -m http.server 8765 --bind 127.0.0.1`. Não abra com `file://`.
 
-## Acervo e fontes
+No celular, use HTTPS. O endereço localhost do computador não abre o aplicativo no telefone. A visita carrega e reconhece as oito imagens independentemente da aba selecionada. As abas organizam a navegação do catálogo.
+
+## Seleção e ordem dos alvos
+
+| Índice MindAR | Obra | Aba | Apresentação |
+| --- | --- | --- | --- |
+| 0 | Campo de Trigo com Ciprestes | Pinturas | Relevo e movimento da galeria original |
+| 1 | A Grande Onda de Kanagawa | Pinturas | Relevo e movimento da galeria original |
+| 2 | Íris | Pinturas | Relevo e movimento da galeria original |
+| 3 | A Aula de Dança | Pinturas | Relevo e movimento da galeria original |
+| 4 | A Torre de Babel | Monumentos e Esculturas | Giro; paleta de pedra, ocre e terracota |
+| 5 | O Pensador | Monumentos e Esculturas | Giro com a pose da escultura preservada |
+| 6 | Torre Eiffel | Monumentos e Esculturas | Balanço flexível de 4 segundos |
+| 7 | Estátua da Liberdade | Monumentos e Esculturas | Pose original → braços abertos → giro → retorno, em 16 segundos |
+
+## Movimento e pose original
+
+As quatro pinturas reaproveitam a fábrica `estudos/art-scene.mjs`, utilizada pela galeria original. Uma apresentação de 16 segundos parte da imagem plana, introduz relevo e movimento gradualmente e retorna à imagem plana antes de repetir. Não se tratam de reconstruções completas em 3D.
+
+Babel e O Pensador usam o giro de apresentação já aprovado. Eiffel usa o clip Balanco_Mole, com transição de peso para partir da posição neutra e retornar a ela a cada ciclo. Liberdade usa exclusivamente o arquivo `liberdade-inicio-original.glb` aprovado, baseado no STL enviado pelo usuário: a pose inicial mantém tocha erguida e livro junto ao corpo, depois abre os braços, gira e retorna. O runtime usa a duração real de cada clip, sem acrescentar outro giro ao modelo.
+
+Cada reconhecimento reinicia no tempo zero. Perder a imagem interrompe e restaura a apresentação; o botão Pose original restaura também a câmera da prévia.
+
+## Imagens de reconhecimento
+
+Use a página `acervo/alvos.html` para mostrar as imagens em outra tela ou imprimir. As fotos de Eiffel e Liberdade foram enviadas pelo usuário e redimensionadas sem recorte. A autoria/licença dessas fotografias não foi informada; não se presume licença aberta. As quatro pinturas usam exatamente os arquivos da galeria original, em `estudos/assets`.
+
+O arquivo `acervo/assets/acervo.mind`, formato2/MindAR1.2.5, contém oito entradas nesta ordem. As quatro pinturas foram reaproveitadas de `estudos/assets/obras.mind`, reordenando [3,0,2,1]; Babel e Pensador foram reaproveitados do acervo anterior; Eiffel e Liberdade foram compiladas localmente no navegador. As dimensões das oito entradas foram verificadas contra as imagens. `alvos-manifesto.json` registra índices, dimensões e SHA-256 dos arquivos finais. Para recompilar tudo, use `acervo/compilar.html`, baixe o resultado e atualize o manifesto com os novos hashes.
+
+## Fontes e contexto histórico
+
+### Campo de Trigo com Ciprestes
+
+Vincent van Gogh · 1889
+
+Versão do Metropolitan Museum, realizada em 1889. Não confundir com a versão posterior da National Gallery de Londres.
+
+Van Gogh pintou esta paisagem em Saint-Rémy em 1889, quando os ciprestes se tornaram um de seus temas recorrentes. A versão do Metropolitan Museum foi realizada diante da paisagem e apresenta camadas espessas de tinta, ou impasto. O artista retomou depois a composição em outras telas; por isso, identificar a versão faz parte da leitura da obra. Nesta imagem, as árvores escuras oferecem uma direção vertical, enquanto o campo e as nuvens conduzem o olhar pela largura da tela. Observe como as marcas de pincel mudam entre céu, montanhas e vegetação. O movimento sugerido nasce da organização dessas marcas, mesmo quando a pintura permanece imóvel. No aplicativo, o relevo e o vento animado são interpretações visuais dessa energia, não uma reconstrução física da paisagem.
+
+Fontes:
+
+- [The Metropolitan Museum of Art — Wheat Field with Cypresses — ficha da obra](https://www.metmuseum.org/art/collection/search/436535)
+- [The Metropolitan Museum of Art — Van Gogh’s Materials and Process](https://www.metmuseum.org/perspectives/van-goghs-materials-and-process)
+- [National Gallery, London — A Wheatfield, with Cypresses](https://www.nationalgallery.org.uk/paintings/vincent-van-gogh-a-wheatfield-with-cypresses)
+
+### A Grande Onda de Kanagawa
+
+Katsushika Hokusai · c. 1830–32
+
+Impressão JP2569, da série Trinta e Seis Vistas do Monte Fuji. Existem outras impressões da mesma matriz, inclusive no próprio Met.
+
+Hokusai criou A Grande Onda para a série Trinta e Seis Vistas do Monte Fuji, por volta de 1830–32. Trata-se de uma gravura impressa com matrizes de madeira, não de uma pintura a óleo. O exemplar de referência pertence ao Metropolitan Museum. A perspectiva faz o monte Fuji, tão importante para a série, parecer uma pequena forma triangular sob a curva da onda. A análise científica de impressões da obra mostrou o uso de índigo e azul da Prússia em combinações e camadas de impressão. Observe o ritmo das pontas de espuma, as curvas dos barcos e a distância entre as figuras e a montanha. O contraste entre grandes e pequenas formas permite refletir sobre escala, trabalho humano e força da natureza sem impor uma interpretação única.
+
+Fontes:
+
+- [The Metropolitan Museum of Art — Under the Wave off Kanagawa — JP2569](https://www.metmuseum.org/art/collection/search/39799)
+- [The Metropolitan Museum of Art — The Great Wave: Anatomy of an Icon](https://www.metmuseum.org/essays/hokusai-great-wave)
+
+### Íris
+
+Vincent van Gogh · 1890
+
+Natureza-morta com íris em um vaso, de 1890, pertencente ao Met. Não é a composição de íris no jardim de 1889 conservada no Getty.
+
+Em maio de 1890, antes de deixar Saint-Rémy, Van Gogh pintou quatro grandes buquês: dois de íris e dois de rosas. Nesta tela, hoje no Metropolitan Museum, ele organizou as flores e o fundo em relações de cor cuidadosamente pensadas. Alguns pigmentos vermelhos eram sensíveis à luz e perderam intensidade; a aparência atual, portanto, não reproduz integralmente as cores que o artista viu ao terminar. O Met investigou essas mudanças em estudos de conservação e numa exposição dedicada ao conjunto. Ao olhar a pintura, compare a agitação das pétalas e hastes com a estabilidade do vaso. Também é possível perceber contrastes entre áreas densas e espaços vazios. A animação do aplicativo propõe uma brisa discreta, sem substituir a imagem de referência por uma suposta restauração cromática.
+
+Fontes:
+
+- [The Metropolitan Museum of Art — Irises — ficha da obra](https://www.metmuseum.org/art/collection/search/436528)
+- [The Metropolitan Museum of Art — Van Gogh: Irises and Roses](https://www.metmuseum.org/exhibitions/listings/2015/van-gogh)
+
+### A Aula de Dança
+
+Edgar Degas · 1874
+
+Versão do Metropolitan Museum, de 1874. Não confundir com a composição semelhante do Musée d’Orsay, trabalhada entre 1873 e 1875–76.
+
+Degas apresenta bailarinas e suas mães enquanto uma aluna é avaliada pelo mestre Jules Perrot. A versão de 1874 do Metropolitan Museum faz parte de uma investigação do artista sobre o balé; uma composição semelhante está no Musée d’Orsay. A sala representada é imaginária e remete à antiga Ópera de Paris, já destruída por um incêndio. Em vez de mostrar apenas um espetáculo, a pintura distribui a atenção entre preparação, disciplina, espera e gestos cotidianos. Observe a inclinação do piso e o percurso das figuras do fundo até o primeiro plano. Algumas se concentram na avaliação, outras parecem ocupadas consigo mesmas. Esses contrastes permitem pensar na diferença entre uma performance vista pelo público e o trabalho necessário para construí-la.
+
+Fontes:
+
+- [The Metropolitan Museum of Art — The Dance Class — ficha e áudio curatorial](https://www.metmuseum.org/art/collection/search/438817)
+- [The Fitzwilliam Museum, University of Cambridge — Portrait of the dancer Jules Perrot](https://french-impressionists.fitzmuseum.cam.ac.uk/artists/degas/portrait-of-the-dancer-jules-perrot)
 
 ### A Torre de Babel
 
@@ -16,46 +98,11 @@ Grande versão de Viena, assinada e datada 1563. Não confundir com a versão me
 
 Na grande versão de Viena, Bruegel transforma a narrativa bíblica da Torre de Babel em um amplo cenário de construção. A história de Gênesis associa a tentativa de alcançar o céu à dispersão dos povos e à confusão das línguas. A pintura permite observar o empreendimento ainda em atividade: a escala da torre contrasta com a pequenez das figuras e da paisagem. O edifício de Viena cresce em torno de uma grande formação rochosa, detalhe que o distingue da outra versão conservada em Rotterdam. À esquerda, um grupo de personagens pode representar Nimrod e seu séquito; essa identificação é uma interpretação, não uma certeza. Olhar para os diferentes níveis da construção convida a pensar no trabalho coletivo necessário para realizar um projeto e nas consequências de uma ambição sem medida. A reprodução 3D do aplicativo explora essa escala monumental, preservando a distinção entre a pintura histórica e uma interpretação arquitetônica livre.
 
-Curiosidades:
-
-- A versão de Viena tem assinatura e data de 1563; a versão de Rotterdam não apresenta data.
-- A torre de Viena se apoia em uma formação rochosa visível no interior.
-- O grupo à esquerda pode ser Nimrod e seu séquito, segundo a leitura proposta pelo KHM.
-
-Fontes históricas:
+Fontes:
 
 - [Kunsthistorisches Museum — The Tower of Babel — comparação Viena/Rotterdam](https://bruegel.at/en/the-tower-of-babel/)
 - [Museum Boijmans Van Beuningen — Bruegel's Tower of Babel](https://www.boijmans.nl/en/collection/in-depth/bruegel-s-tower-of-babel)
 - [Kunsthistorisches Museum — Bruegel 2018 — informações e fichas de obras](https://press.khm.at/fileadmin/content/KHM/Presse/2018/Bruegel/PT_Bruegel_E.pdf)
-
-Modelo: [AlvaroL](https://sketchfab.com/3d-models/tower-of-babel-13b66768d08f4e3ca59a04210c1d0b15), CC BY 4.0.
-
-Imagem: Pieter Bruegel, o Velho; Kunsthistorisches Museum, Viena; reprodução Google Arts & Culture, via Wikimedia Commons. [Reprodução de obra bidimensional em domínio público, PD-Art/PDM na ficha Commons](https://commons.wikimedia.org/wiki/File:Pieter_Bruegel_the_Elder_-_The_Tower_of_Babel_(Vienna)_-_Google_Art_Project.jpg).
-
-### O Quarto em Arles
-
-Vincent van Gogh · 1889
-
-A referência padrão desta ficha é a segunda versão, Chicago 1889, para uso com a reprodução AIC/CC0. A cena representa o quarto de Arles, mas esta tela foi pintada em Saint-Rémy.
-
-Van Gogh pintou seu quarto na Casa Amarela, em Arles, pela primeira vez em outubro de 1888. Depois de uma inundação danificar essa tela, retomou a composição em Saint-Rémy e produziu a segunda versão em setembro de 1889, hoje no Art Institute of Chicago. Uma terceira tela, menor, foi destinada à mãe e à irmã. A cena reúne poucos objetos: cama, cadeiras, mesa, janela e imagens nas paredes. Na concepção do tema, o artista buscava comunicar descanso por meio das cores e da simplificação do espaço. A perspectiva deliberadamente achatada permite uma experiência diferente da reprodução fotográfica de um quarto. Para observar a obra, acompanhe as linhas da cama e do piso e compare seus encontros com a parede. As diferenças entre as três telas também mostram que repetir uma composição pode ser uma forma de repensá-la. O diorama digital do aplicativo é uma interpretação do ambiente, sem pretensão de reconstrução documental exata.
-
-Curiosidades:
-
-- Existem três versões pintadas por Van Gogh: uma de 1888 e duas de 1889.
-- A versão de Chicago foi realizada em Saint-Rémy, embora o quarto representado ficasse em Arles.
-- O original de 1888 sofreu danos de água numa inundação da Casa Amarela.
-
-Fontes históricas:
-
-- [Art Institute of Chicago — Van Gogh's Bedrooms](https://archive.artic.edu/van-gogh-bedrooms/)
-- [Art Institute of Chicago — Van Gogh's Nomadic Life Timeline](https://archive.artic.edu/van-gogh-bedrooms/timeline)
-- [Art Institute of Chicago — The Bedroom](https://www.artic.edu/artworks/28560/the-bedroom)
-- [Van Gogh Museum — The Bedroom — versão 1888](https://www.vangoghmuseum.nl/en/collection/s0047V1962)
-
-Modelo: [ruslans3d (original) / Sketchfab (demo)](https://sketchfab.com/3d-models/camera-limits-demo-van-gogh-bedroom-in-arles-daefab319a584e559443e39ff05e84fa), CC BY 4.0.
-
-Imagem: Vincent van Gogh, The Bedroom, 1889. Art Institute of Chicago, Helen Birch Bartlett Memorial Collection, 1926.417. Reprodução Google Arts & Culture via Wikimedia Commons.. [Reprodução de obra bidimensional em domínio público; PD-Art/PDM 1.0 na ficha Commons](https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_The_Bedroom_-_Google_Art_Project.jpg).
 
 ### O Pensador
 
@@ -65,81 +112,55 @@ A obra tem várias escalas e fundições. A foto mostra o exemplar de Paris; o m
 
 Rodin concebeu a figura por volta de 1880 para a parte superior da Porta do Inferno, conjunto inspirado na Divina Comédia de Dante. Inicialmente chamada O Poeta, ela representava Dante refletindo sobre a cena abaixo. Ao ser apresentada isoladamente, em 1888, passou a circular como uma obra autônoma. A figura reúne duas forças: a energia sugerida pelos músculos e a imobilidade de alguém concentrado em pensar. O olhar pode acompanhar essa tensão pelo tronco curvado, pelas mãos e pelo apoio do corpo na rocha. No início do século XX, o tema ganhou escala monumental: a ficha S.01295 do Musée Rodin registra concepção em 1903 e fundição em 1904. Existem diversas fundições, em diferentes tamanhos e museus. Por isso, data de concepção, data da ampliação e data de uma fundição não são equivalentes. No aplicativo, a escultura pode ser observada de vários lados enquanto sua pose permanece preservada, destacando a relação entre volume, equilíbrio e expressão.
 
-Curiosidades:
-
-- A figura foi concebida como Dante e recebeu inicialmente o título O Poeta.
-- Foi exibida como obra independente em 1888, mantendo sua participação na Porta do Inferno.
-- As versões em tamanho original e monumental têm dimensões e datas de fundição diferentes.
-
-Fontes históricas:
+Fontes:
 
 - [Musée Rodin — The Thinker](https://www.musee-rodin.fr/en/musee/collections/oeuvres/thinker)
 - [Cleveland Museum of Art — The Thinker,1979.138](https://www.clevelandart.org/art/1979.138)
 - [National Museum of Western Art, Tokyo — The Thinker,S.1959-0039](https://collection.nmwa.go.jp/S.1959-0039.html)
 
-Modelo: [Rigsters](https://sketchfab.com/3d-models/the-thinker-by-auguste-rodin-08a1e693c9674a3292dec2298b09e0ae), CC BY 4.0.
+### Torre Eiffel
 
-Imagem: Frank Kovalchek, Paris, 2013. Fotografia do jardim do Musée Rodin.. [CC BY 2.0](https://commons.wikimedia.org/wiki/File:The_Thinker_maintaining_his_stoic_pose_in_the_garden,_Paris_2013.jpg).
+Gustave Eiffel e equipe: Maurice Koechlin, Émile Nouguier e Stephen Sauvestre · 1889
 
-### A Noite Estrelada
+Monumento inaugurado em 1889. Os 330 m incluem antenas posteriores. O modelo animado do aplicativo é uma interpretação estilizada, não uma réplica dimensional nem uma simulação de engenharia.
 
-Vincent van Gogh · 1889
+A Torre Eiffel foi construída para a Exposição Universal de Paris de 1889, que marcou o centenário da Revolução Francesa. O projeto reuniu a empresa de Gustave Eiffel, os engenheiros Maurice Koechlin e Émile Nouguier e o arquiteto Stephen Sauvestre. A estrutura de ferro, formada por uma trama de peças e rebites, torna visível a relação entre construção e desenho. Sua altura mudou com a instalação de equipamentos de comunicação: a antena adicionada em 2022 levou o total a 330 metros. Observe como as quatro bases afastadas convergem para o alto e como os vazios participam da forma. No aplicativo, o balanço elástico propõe uma brincadeira visual com essa estrutura. Ele não representa uma medição nem uma simulação do comportamento real do monumento.
 
-Tela de Saint-Rémy de 1889 no MoMA. Não confundir com Noite Estrelada sobre o Ródano, pintada em Arles em 1888.
+Fontes:
 
-Van Gogh pintou A Noite Estrelada em Saint-Rémy-de-Provence, durante sua permanência em Saint-Paul-de-Mausole. O MoMA mantém a data de catálogo de junho de 1889. A composição combina a paisagem observada da janela com lembranças e escolhas de invenção: a aldeia não era visível daquela posição, e a forma pontiaguda da igreja recorda construções dos Países Baixos. O cipreste liga visualmente o primeiro plano ao céu, enquanto faixas curvas e círculos luminosos organizam o movimento da pintura. As pinceladas e a espessura da tinta, conhecidas como impasto, participam dessa experiência. Observar a obra não exige transformar cada forma em um símbolo com significado único. É possível comparar a tranquilidade das casas com a energia do céu e perceber como cores e direções conduzem o olhar. O diorama 3D do aplicativo propõe explorar essa profundidade e esses contrastes, preservando o crédito e a distinção entre interpretação digital e pintura original.
+- [Société d’Exploitation de la Tour Eiffel — Eiffel Tower history, architecture, design & construction](https://www.toureiffel.paris/en/the-monument/history)
+- [Société d’Exploitation de la Tour Eiffel — From 300 to 330 meters: the story of the Tower’s height](https://www.toureiffel.paris/en/news/history-and-culture/300-330-meters-story-towers-height)
+- [Société d’Exploitation de la Tour Eiffel — Once upon a time — educational sheet](https://www.toureiffel.paris/themes/custom/tour_eiffel/assets/Fiches/EN/en_02_il_etait_une_fois.pdf)
 
-Curiosidades:
+### Estátua da Liberdade
 
-- O MoMA identifica Vênus como o astro luminoso à esquerda do centro.
-- A aldeia reúne outras referências: ela não podia ser vista da janela que inspirou a paisagem.
-- Impasto é o uso de tinta espessa que deixa marcas de pincel ou espátula visíveis.
+Frédéric Auguste Bartholdi; estrutura de Eiffel e Companhia; pedestal de Richard Morris Hunt · 1886
 
-Fontes históricas:
+Monumento inaugurado em 28 de outubro de 1886, em Liberty Island. A animação de abrir os braços e girar é uma criação para a apresentação do modelo, sem correspondência no monumento real.
 
-- [MoMA — The Starry Night — collection record](https://www.moma.org/collection/works/79802)
-- [MoMA Learning — Vincent van Gogh, The Starry Night,1889](https://www.moma.org/momaorg/shared/flattened_pages/moma_learning/vincent-van-gogh-the-starry-night-1889/)
-- [MoMA — Áudio de Ann Temkin sobre The Starry Night](https://www.moma.org/audio/44)
+Inaugurada em 28 de outubro de 1886, a Estátua da Liberdade foi concebida como um presente de amizade da França aos Estados Unidos. Frédéric Auguste Bartholdi desenhou a figura; Eiffel e Companhia trabalharam em sua estrutura, enquanto Richard Morris Hunt projetou o pedestal. Construída na França, a estátua atravessou o Atlântico desmontada e foi remontada no porto de Nova York. Sua superfície de cobre adquiriu naturalmente a pátina verde. A tocha representa a iluminação, e a tábua registra a data da Declaração de Independência norte-americana. Correntes quebradas aos pés também participam da linguagem simbólica do monumento. Observe como objetos, gesto e escala constroem uma ideia pública de liberdade. A abertura dos braços e o giro no aplicativo são uma animação interpretativa, não movimentos do monumento histórico.
 
-Modelo: [george peaslee](https://sketchfab.com/3d-models/starry-night-diorama-tilt-brush-3e0b5185d1f8435b993e1bad2f82928e), CC BY 4.0.
+Fontes:
 
-Imagem: Vincent van Gogh; The Museum of Modern Art, Nova York; reprodução Google Arts & Culture, via Wikimedia Commons. [Reprodução de obra bidimensional em domínio público, PD-Art/PDM 1.0 na ficha Commons](https://commons.wikimedia.org/wiki/File:Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg).
+- [National Park Service — Statue of Liberty Facts](https://www.nps.gov/stli/learn/statue-of-liberty-facts.htm)
+- [National Park Service — Creating the Statue of Liberty](https://www.nps.gov/stli/learn/historyculture/places_creating_statue.htm)
 
-## Estado dos arquivos e uso na câmera
+## Arquivos, cores e proveniência
 
-- Quarto em Arles: GLB local, aproximadamente 1,15 MB. Cenário com limites de visualização para evitar lados incompletos.
-- O Pensador: GLB local, aproximadamente 0,79 MB. Giro completo com pausa na pose original.
-- A Noite Estrelada: GLB local, aproximadamente 7,96 MB. Movimento suave e limites de visualização.
-- Torre de Babel: GLB local, aproximadamente 6,19 MB e 306.800 triângulos. Giro completo com pausa inicial e final na pose original.
+Babel: 6,19 MB, 306.800 triângulos, simplificado a partir do GLB oficial fornecido pelo usuário (original de aproximadamente256 MB e3,8 milhões de triângulos). O original não foi alterado. O modelo recebeu cores por vértice em pedra, ocre e terracota e solo verde oliva. São cores de apresentação do projeto, sem pretensão de reconstrução histórica. Scripts reproduzíveis: `otimizar-babel.mjs` e `colorir-babel.mjs`; ferramentas glTFTransform4.5.1 e meshoptimizer1.2.0.
 
-Babel foi concluída com o GLB oficial fornecido pelo usuário. O original de 255.969.352 bytes foi reduzido para 6.186.940 bytes (97,58% menor), com redução de 3.837.414 para 306.800 triângulos. O original permanece fora do repositório. A autoria e a licença CC BY 4.0 foram preservadas; normais planas foram reconstruídas após simplificar e unir a geometria estática. O procedimento reproduzível está em `otimizar-babel.mjs`. Para reproduzir em uma pasta de ferramentas, instale `@gltf-transform/core@4.5.1`, `@gltf-transform/extensions@4.5.1`, `@gltf-transform/functions@4.5.1` e `meshoptimizer@1.2.0`, copie o script para essa pasta e execute `node otimizar-babel.mjs original.glb babel.glb`. A prévia da torre usa uma câmera mais próxima e sombras para evidenciar os arcos da construção.
+O Pensador: modelo Rigsters, CC BY4.0, escaneado em Copenhague; fotografia de referência de Frank Kovalchek em Paris, CC BY2.0. Foto e escaneamento representam fundições diferentes.
 
-O arquivo `acervo/assets/acervo.mind` contém os quatro alvos, compilados localmente com MindAR 1.2.5, nesta ordem: Babel, Quarto, Pensador, Noite. Imprima ou mostre em outra tela as imagens de `acervo/alvos.html`. Para recompilar, use `acervo/compilar.html` e substitua o arquivo .mind. Não troque as imagens ou sua ordem sem recompilar.
+Eiffel: modelo procedural estilizado produzido para este projeto, 761.156 bytes e17.940 triângulos, com animação e materiais incluídos. Não representa uma réplica dimensional nem simulação estrutural.
 
-No celular, hospede a pasta inteira em HTTPS. `localhost` do computador não é acessível pelo telefone. A câmera só abre após ação do visitante. O reconhecimento e o processamento de câmera são locais. Os quatro modelos são locais; o visualizador online do autor só é usado como alternativa em caso de falha de carregamento.
+Liberdade: derivado do STL fornecido pelo usuário; 3.838.028 bytes e89.984 triângulos, com esqueleto, correção de forma e clip de16 segundos. A licença do STL de origem não foi informada; não se atribui CC BY4.0 a esse modelo.
 
-## Movimento e materiais
+As atribuições de imagens, modelos e efeitos continuam discretas em Ficha e fontes e na documentação. A seção de créditos da página principal permanece removida. Os registros de origem estão em `proveniencia-modelos.json`, `proveniencia-oito-obras.json` e `CREDITOS-MODELOS.txt`.
 
-As poses dos modelos são preservadas. Babel recebeu cores de apresentação e ajuste de rugosidade; as demais obras mantêm seus materiais. Em Babel, as malhas estáticas foram unidas e simplificadas para reduzir a carga gráfica. Uma transformação externa normaliza escala, posição e orientação de apresentação. Cada reconhecimento começa no tempo zero; perder o alvo interrompe e reinicia a apresentação. Há uma pausa inicial e final antes do próximo ciclo. O botão Pose original também restaura a câmera do visualizador. Os dioramas fazem um balanço leve; o Pensador gira sem deformar a escultura. Não há simulação física nem luta nesta seleção.
+Three0.160.0, MindAR1.2.5 e MeshoptDecoder1.2.0 continuam locais em `acervo/vendor`, com suas licenças.
 
-As fichas, curiosidades e perguntas têm versões em português e inglês. A página principal mantém a apresentação editorial em português. A leitura usa o serviço de voz disponível no navegador/aparelho.
+## Validação e limites
 
-## Proveniência e otimização
+Execute `node --test tests/acervo.test.mjs`. Os testes verificam reinício, pausa, fechamento de ciclos, envelope de relevo, envelope da pose neutra, duração dos clips, descarte, catálogo, abas, arquivos locais e correspondência dos alvos. As prévias e os clips foram conferidos no navegador; o teste físico de reconhecimento das oito obras, desempenho e permissões em iPhone/Android ainda depende de aparelho real.
 
-`proveniencia-modelos.json` documenta as redistribuições públicas atribuídas e os arquivos originais; `CREDITOS-MODELOS.txt` preserva créditos. Os GLBs foram otimizados com @gltf-transform/cli 4.5.1, Meshopt e WebP até 1024px, sem simplificação geométrica nos três modelos iniciais. Babel usa a preparação específica descrita acima. Comando para os três modelos iniciais: `gltf-transform optimize origem.glb destino.glb --compress meshopt --simplify false --texture-compress webp --texture-size 1024 --palette false --instance false --flatten false --join false`. A extensão editorial opcional FB_ngon_encoding não é preservada; as texturas externas da Noite foram incorporadas. Os arquivos originais de terceiros não são necessários na execução.
-
-Three 0.160.0, MindAR 1.2.5 e Meshopt Decoder 1.2.0 estão locais em `acervo/vendor`, com licenças e manifesto SHA-256. As alterações dos modelos são compressão de geometria, conversão/redimensionamento de texturas e empacotamento; não representam autoria sobre as obras digitais de terceiros.
-
-A foto de O Pensador mostra o exemplar de Paris, de Frank Kovalchek (2013), CC BY 2.0. O modelo de Rigsters escaneia o exemplar de Copenhague (2017). A ficha distingue fotografia, escaneamento e bronze de referência do Musée Rodin. A pesquisa inicial em `pesquisa-historica.json` registra candidatos de imagens; `catalogo.json` é a referência final usada pelo aplicativo.
-
-## Verificação e limites
-
-Execute `node --test tests/acervo.test.mjs` na raiz. Os testes verificam reinício de reconhecimento, pausa, fechamento do ciclo, descarte de recursos e consistência dos arquivos/fontes. Os quatro modelos foram renderizados no navegador com seus materiais, e os alvos foram compilados no navegador. A câmera física e o desempenho em Android/iPhone ainda precisam ser testados em aparelhos. Os movimentos são apresentações programadas, sem animações esqueléticas fornecidas pelos modelos. A carga de aproximadamente 410 mil triângulos da Noite exige avaliação em celulares mais antigos.
-
-A implementação acadêmica futura de ORB/MobileNet não faz parte desta entrega; aqui o reconhecimento usa MindAR. O experimento anterior permanece separado.
-
-## Cor e apresentação
-
-A Torre de Babel recebeu cores por vértice em pedra, ocre e terracota, com solo verde oliva. A paleta é uma interpretação visual criada para o aplicativo; não é uma reconstituição histórica nem uma textura fornecida pelo autor original. O script `colorir-babel.mjs` usa as mesmas dependências de ferramentas e recebe o GLB otimizado e o caminho de saída. As cores estão no próprio GLB, portanto aparecem tanto na prévia quanto na realidade aumentada, sem texturas externas.
-
-A seção de créditos e seu atalho foram removidos da página principal. As atribuições e licenças permanecem discretas em Ficha e fontes de cada obra e nesta documentação.
+O reconhecimento desta experiência usa MindAR. O experimento acadêmico ORB/MobileNet permanece separado.
