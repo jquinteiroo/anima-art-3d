@@ -110,7 +110,7 @@
         "license": "CC BY 4.0",
         "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
         "localPath": "./models/acervo/babel.glb",
-        "bytes": 4655988,
+        "bytes": 6186940,
         "localStatus": "ready",
         "motion": "turn",
         "limitedView": false,
@@ -121,11 +121,12 @@
         ],
         "initialYaw": 0,
         "note": {
-          "pt-BR": "Interpretação arquitetônica livre do tema de Babel, por AlvaroL. Versão local simplificada e comprimida para apresentação na câmera; o material original foi preservado e as normais foram reconstruídas.",
-          "en-US": "A freely interpreted Babel building by AlvaroL. The local version is simplified and compressed for camera presentation; its original material is preserved and normals were rebuilt."
+          "pt-BR": "Interpretação arquitetônica livre do tema de Babel, por AlvaroL. Modelo simplificado e comprimido, com normais reconstruídas e paleta de pedra, ocre e terracota adicionada nesta apresentação. As cores são uma interpretação visual, não uma reconstrução histórica.",
+          "en-US": "A freely interpreted Babel building by AlvaroL. Simplified and compressed model with rebuilt normals and a stone, ochre and terracotta palette added for this presentation. These colors are a visual interpretation rather than a historical reconstruction."
         },
         "triangles": 306800,
-        "previewShadows": true
+        "previewShadows": true,
+        "colorTreatment": "Pedra, ocre e terracota; cores de apresentação adicionadas ao modelo"
       }
     },
     {

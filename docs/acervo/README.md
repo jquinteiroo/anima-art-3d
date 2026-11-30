@@ -110,9 +110,9 @@ Imagem: Vincent van Gogh; The Museum of Modern Art, Nova York; reprodução Goog
 - Quarto em Arles: GLB local, aproximadamente 1,15 MB. Cenário com limites de visualização para evitar lados incompletos.
 - O Pensador: GLB local, aproximadamente 0,79 MB. Giro completo com pausa na pose original.
 - A Noite Estrelada: GLB local, aproximadamente 7,96 MB. Movimento suave e limites de visualização.
-- Torre de Babel: GLB local, aproximadamente 4,66 MB e 306.800 triângulos. Giro completo com pausa inicial e final na pose original.
+- Torre de Babel: GLB local, aproximadamente 6,19 MB e 306.800 triângulos. Giro completo com pausa inicial e final na pose original.
 
-Babel foi concluída com o GLB oficial fornecido pelo usuário. O original de 255.969.352 bytes foi reduzido para 4.655.988 bytes (98,18% menor), com redução de 3.837.414 para 306.800 triângulos. O original permanece fora do repositório. A autoria, a licença CC BY 4.0 e o material original foram preservados; normais planas foram reconstruídas após simplificar e unir a geometria estática. O procedimento reproduzível está em `otimizar-babel.mjs`. Para reproduzir em uma pasta de ferramentas, instale `@gltf-transform/core@4.5.1`, `@gltf-transform/extensions@4.5.1`, `@gltf-transform/functions@4.5.1` e `meshoptimizer@1.2.0`, copie o script para essa pasta e execute `node otimizar-babel.mjs original.glb babel.glb`. A prévia da torre usa uma câmera mais próxima e sombras para evidenciar os arcos brancos do material original.
+Babel foi concluída com o GLB oficial fornecido pelo usuário. O original de 255.969.352 bytes foi reduzido para 6.186.940 bytes (97,58% menor), com redução de 3.837.414 para 306.800 triângulos. O original permanece fora do repositório. A autoria e a licença CC BY 4.0 foram preservadas; normais planas foram reconstruídas após simplificar e unir a geometria estática. O procedimento reproduzível está em `otimizar-babel.mjs`. Para reproduzir em uma pasta de ferramentas, instale `@gltf-transform/core@4.5.1`, `@gltf-transform/extensions@4.5.1`, `@gltf-transform/functions@4.5.1` e `meshoptimizer@1.2.0`, copie o script para essa pasta e execute `node otimizar-babel.mjs original.glb babel.glb`. A prévia da torre usa uma câmera mais próxima e sombras para evidenciar os arcos da construção.
 
 O arquivo `acervo/assets/acervo.mind` contém os quatro alvos, compilados localmente com MindAR 1.2.5, nesta ordem: Babel, Quarto, Pensador, Noite. Imprima ou mostre em outra tela as imagens de `acervo/alvos.html`. Para recompilar, use `acervo/compilar.html` e substitua o arquivo .mind. Não troque as imagens ou sua ordem sem recompilar.
 
@@ -120,7 +120,7 @@ No celular, hospede a pasta inteira em HTTPS. `localhost` do computador não é 
 
 ## Movimento e materiais
 
-As poses e os materiais dos modelos são preservados. Em Babel, as malhas estáticas foram unidas e simplificadas para reduzir a carga gráfica. Uma transformação externa normaliza escala, posição e orientação de apresentação. Cada reconhecimento começa no tempo zero; perder o alvo interrompe e reinicia a apresentação. Há uma pausa inicial e final antes do próximo ciclo. O botão Pose original também restaura a câmera do visualizador. Os dioramas fazem um balanço leve; o Pensador gira sem deformar a escultura. Não há simulação física nem luta nesta seleção.
+As poses dos modelos são preservadas. Babel recebeu cores de apresentação e ajuste de rugosidade; as demais obras mantêm seus materiais. Em Babel, as malhas estáticas foram unidas e simplificadas para reduzir a carga gráfica. Uma transformação externa normaliza escala, posição e orientação de apresentação. Cada reconhecimento começa no tempo zero; perder o alvo interrompe e reinicia a apresentação. Há uma pausa inicial e final antes do próximo ciclo. O botão Pose original também restaura a câmera do visualizador. Os dioramas fazem um balanço leve; o Pensador gira sem deformar a escultura. Não há simulação física nem luta nesta seleção.
 
 As fichas, curiosidades e perguntas têm versões em português e inglês. A página principal mantém a apresentação editorial em português. A leitura usa o serviço de voz disponível no navegador/aparelho.
 
@@ -137,3 +137,9 @@ A foto de O Pensador mostra o exemplar de Paris, de Frank Kovalchek (2013), CC B
 Execute `node --test tests/acervo.test.mjs` na raiz. Os testes verificam reinício de reconhecimento, pausa, fechamento do ciclo, descarte de recursos e consistência dos arquivos/fontes. Os quatro modelos foram renderizados no navegador com seus materiais, e os alvos foram compilados no navegador. A câmera física e o desempenho em Android/iPhone ainda precisam ser testados em aparelhos. Os movimentos são apresentações programadas, sem animações esqueléticas fornecidas pelos modelos. A carga de aproximadamente 410 mil triângulos da Noite exige avaliação em celulares mais antigos.
 
 A implementação acadêmica futura de ORB/MobileNet não faz parte desta entrega; aqui o reconhecimento usa MindAR. O experimento anterior permanece separado.
+
+## Cor e apresentação
+
+A Torre de Babel recebeu cores por vértice em pedra, ocre e terracota, com solo verde oliva. A paleta é uma interpretação visual criada para o aplicativo; não é uma reconstituição histórica nem uma textura fornecida pelo autor original. O script `colorir-babel.mjs` usa as mesmas dependências de ferramentas e recebe o GLB otimizado e o caminho de saída. As cores estão no próprio GLB, portanto aparecem tanto na prévia quanto na realidade aumentada, sem texturas externas.
+
+A seção de créditos e seu atalho foram removidos da página principal. As atribuições e licenças permanecem discretas em Ficha e fontes de cada obra e nesta documentação.

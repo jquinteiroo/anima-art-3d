@@ -26,7 +26,7 @@ Modelador(es): AlvaroL
 Fonte original: https://sketchfab.com/3d-models/tower-of-babel-13b66768d08f4e3ca59a04210c1d0b15
 Licença: CC BY4.0 — https://creativecommons.org/licenses/by/4.0/
 Status: arquivo GLB oficial fornecido pelo usuário
-Alterações: simplificação geométrica, reconstrução de normais, união de malhas e compressão Meshopt.
+Alterações: simplificação geométrica, reconstrução de normais, união de malhas, compressão Meshopt e cores de apresentação adicionadas em pedra, ocre e terracota.
 
 FOTOGRAFIA DE REFERÊNCIA — O PENSADOR
 Frank Kovalchek, Paris, 2013. CC BY2.0.

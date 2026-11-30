@@ -366,10 +366,11 @@
         "changes": [
           "Descartar UVs não utilizadas e normais antes de unir e simplificar a geometria.",
           "Reconstruir normais planas, preservando o material e as primitivas de linhas.",
-          "Unir malhas estáticas e comprimir com Meshopt."
+          "Unir malhas estáticas e comprimir com Meshopt.",
+          "Adicionar cores por vértice em pedra, ocre e terracota, solo em verde oliva e ajustar rugosidade para alvenaria. Paleta de apresentação original do projeto; não é textura histórica."
         ],
-        "bytes": 4655988,
-        "sha256": "01cfbbd06d9d7692ee212d5fa482f4ab6b9fe73cc2509e1cfb34072e12b63233"
+        "bytes": 6186940,
+        "sha256": "744d722793bcbecb95a16704db22e830801ecc0933fa4fdc55d0686adbd4904c"
       }
     }
   ],
@@ -399,7 +400,7 @@
       {
         "id": "babel",
         "path": "./models/acervo/babel.glb",
-        "bytes": 4655988
+        "bytes": 6186940
       },
       {
         "id": "quarto",
