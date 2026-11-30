@@ -1,0 +1,34 @@
+CRÉDITOS DOS MODELOS BAIXADOS — ANIMA ART 3D
+
+Camera Limits Demo: Van Gogh - Bedroom in Arles
+Modelador(es): ruslans3d (modelo original), Sketchfab (demonstração)
+Fonte original: https://sketchfab.com/3d-models/camera-limits-demo-van-gogh-bedroom-in-arles-daefab319a584e559443e39ff05e84fa
+Licença: CC BY4.0 — https://creativecommons.org/licenses/by/4.0/
+Status: downloaded
+Redistribuição pública: https://github.com/dtysky/xr-frame-demo
+
+The Thinker by Auguste Rodin
+Modelador(es): Rigsters
+Fonte original: https://sketchfab.com/3d-models/the-thinker-by-auguste-rodin-08a1e693c9674a3292dec2298b09e0ae
+Licença: CC BY4.0 — https://creativecommons.org/licenses/by/4.0/
+Status: downloaded
+Redistribuição pública: https://segmentit.com/about/
+
+Starry Night Diorama Tilt Brush
+Modelador(es): george peaslee
+Fonte original: https://sketchfab.com/3d-models/starry-night-diorama-tilt-brush-3e0b5185d1f8435b993e1bad2f82928e
+Licença: CC BY4.0 — https://creativecommons.org/licenses/by/4.0/
+Status: downloaded
+Redistribuição pública: https://github.com/diarmidmackenzie/aframe-components
+
+Tower of Babel
+Modelador(es): AlvaroL
+Fonte original: https://sketchfab.com/3d-models/tower-of-babel-13b66768d08f4e3ca59a04210c1d0b15
+Licença: CC BY4.0 — https://creativecommons.org/licenses/by/4.0/
+Status: blocked_official_authentication
+
+FOTOGRAFIA DE REFERÊNCIA — O PENSADOR
+Frank Kovalchek, Paris, 2013. CC BY2.0.
+Fonte: https://commons.wikimedia.org/wiki/File:The_Thinker_maintaining_his_stoic_pose_in_the_garden,_Paris_2013.jpg
+Licença: https://creativecommons.org/licenses/by/2.0/
+Fotografia da fundição em Paris. O modelo Rigsters foi escaneado em Copenhague (Ny Carlsberg Glyptotek, 2017); são exemplares distintos da obra O Pensador. Não atribuir a localização de um ao outro.

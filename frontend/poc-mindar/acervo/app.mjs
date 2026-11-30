@@ -1,0 +1,92 @@
+const $=id=>document.getElementById(id);
+const escape=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const text=(pt,en)=>lang==='pt-BR'?pt:en;
+let lang=localStorage.getItem('anima-art-language')||'pt-BR',catalog,works=[],current=null,viewer=null,viewerGeneration=0,session=null,sessionGeneration=0,recognized=null,speaking=false;
+if(!['pt-BR','en-US'].includes(lang))lang='pt-BR';
+$('language').value=lang;
+async function exists(path){try{const r=await fetch(path,{method:'HEAD',cache:'no-store'});return r.ok&&!(r.headers.get('content-type')||'').includes('text/html');}catch{return false;}}
+function notice(title,message,action=false){$('notice-title').textContent=title;$('notice-text').textContent=message;$('notice-action').hidden=!action;$('notice').showModal();}
+$('close-notice').onclick=()=>$('notice').close();
+
+function renderCards(){
+  $('cards').innerHTML=works.map((w,i)=>`<article class="card"><button class="card-image" data-open="${escape(w.id)}" aria-label="${escape(w.titles[lang])}"><img src="${escape(w.image.path)}" alt="${escape(w.image.alt?.[lang]||w.titles[lang])}" loading="lazy"><span>${escape(w.category[lang])}</span></button><div class="card-copy"><small>0${i+1} / ${escape(w.artist)}</small><h3><button data-open="${escape(w.id)}">${escape(w.titles[lang])}</button></h3><p>${escape(w.shortDescription[lang])}</p><div class="card-bottom"><button data-open="${escape(w.id)}">${text('Conhecer a obra','Explore the artwork')} ↗</button><span class="availability">${w.model.available?text('3D no acervo','Local 3D'):text('3D online','Online 3D')}</span></div></div></article>`).join('');
+  document.querySelectorAll('[data-open]').forEach(button=>button.onclick=()=>void openWork(works.find(w=>w.id===button.dataset.open)));
+  $('credit-list').innerHTML=works.map(w=>`<p><strong>${escape(w.titles[lang])}</strong> — ${escape(w.model.credit)} · <a href="${escape(w.model.source)}" target="_blank" rel="noopener">${text('Modelo original','Original model')}</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></p>`).join('');
+  $('asset-status').innerHTML=works.map(w=>`<p><b>${escape(w.titles[lang])}</b><span class="${w.model.available?'ready':'pending'}">${w.model.available?text('Arquivo local pronto','Local file ready'):text('Arquivo local pendente · prévia online disponível','Local file pending · online preview available')}</span></p>`).join('');
+  $('asset-status').insertAdjacentHTML('beforeend',`<p><b>${text('Reconhecimento das quatro imagens','Four-image tracking')}</b><span id="target-status">${text('Verificando…','Checking…')}</span></p>`);
+  exists(catalog.targetPath).then(ready=>{$('target-status').textContent=ready?text('Alvos preparados','Targets ready'):text('Compilar em “Preparar reconhecimento”','Compile in “Prepare tracking”');$('target-status').className=ready?'ready':'pending';});
+}
+
+function stopSpeech(){window.speechSynthesis?.cancel();speaking=false;$('speak').textContent=text('Ouvir no aparelho','Listen on this device');}
+function storyContent(work){
+  $('dialog-kicker').textContent=work.category[lang];$('work-meta').textContent=work.artist+' · '+work.shortDate;
+  $('work-title').textContent=work.titles[lang];$('work-summary').textContent=work.shortDescription[lang];
+  $('history-text').textContent=work.context[lang];
+  $('facts').innerHTML=work.curiosities.map(f=>`<li>${escape(f[lang])}</li>`).join('');
+  $('story-look').innerHTML=`<h3>${text('Perguntas para o seu olhar','Questions for your own looking')}</h3>`+work.education.map(q=>`<details><summary>${escape(lang==='pt-BR'?q.questionPt:q.questionEn)}</summary><p>${escape(lang==='pt-BR'?q.guidancePt:q.guidanceEn)}</p></details>`).join('');
+  const dimensions=work.dimensions.displayPt?text(work.dimensions.displayPt,work.dimensions.displayEn):`${work.dimensions.heightCm} × ${work.dimensions.widthCm} cm`;
+  $('story-sources').innerHTML=`<dl><dt>${text('Técnica','Medium')}</dt><dd>${escape(work.technique[lang])}</dd><dt>${text('Dimensões','Dimensions')}</dt><dd>${escape(dimensions)}</dd><dt>${text('Acervo de referência','Reference collection')}</dt><dd>${escape(work.collection)}</dd></dl><p class="version-note">${escape(work.referenceVersion)}</p><h3>${text('Fontes históricas','Historical sources')}</h3><ul>${work.sources.map(s=>`<li><a href="${escape(s.url)}" target="_blank" rel="noopener">${escape(s.institution)} — ${escape(s.title)}</a></li>`).join('')}</ul><h3>${text('Imagem de referência','Reference image')}</h3><p>${escape(work.image.credit)}</p><p><a href="${escape(work.image.sourcePage)}" target="_blank" rel="noopener">${escape(work.image.license)}</a></p><h3>${text('Interpretação em 3D','3D interpretation')}</h3><p>${escape(work.model.credit)}</p><p>${escape(work.model.note[lang])}</p><p><a href="${escape(work.model.source)}" target="_blank" rel="noopener">Sketchfab · CC BY 4.0 ↗</a></p>`;
+  $('tab-history').textContent=text('História','History');$('tab-look').textContent=text('Olhe de perto','Look closer');$('tab-sources').textContent=text('Ficha e fontes','Details & sources');
+  $('reset-model').textContent=text('Pose original','Original pose');$('play-model').textContent=text('Reproduzir apresentação','Play presentation');stopSpeech();
+}
+function selectTab(tab){
+  for(const key of ['history','look','sources']){const active=tab===key;$('tab-'+key).setAttribute('aria-selected',String(active));$('tab-'+key).tabIndex=active?0:-1;$('story-'+key).hidden=!active;}
+}
+for(const key of ['history','look','sources']){
+  $('tab-'+key).onclick=()=>selectTab(key);
+  $('tab-'+key).onkeydown=event=>{if(!['ArrowRight','ArrowLeft','Home','End'].includes(event.key))return;event.preventDefault();const tabs=['history','look','sources'];let next=event.key==='Home'?0:event.key==='End'?2:(tabs.indexOf(key)+(event.key==='ArrowRight'?1:2))%3;selectTab(tabs[next]);$('tab-'+tabs[next]).focus();};
+}
+
+async function openWork(work){
+  if(!work)return;current=work;const generation=++viewerGeneration;viewer?.dispose();viewer=null;
+  storyContent(work);selectTab('history');$('model-toolbar').hidden=false;$('play-model').hidden=false;
+  $('model-view').replaceChildren();$('model-view').textContent=text('Preparando a visualização…','Preparing the view…');
+  if(!$('work-dialog').open)$('work-dialog').showModal();
+  if(!work.model.available){onlineViewer(work);return;}
+  try{
+    const {createViewer}=await import('./runtime.mjs');if(generation!==viewerGeneration)return;
+    $('model-view').replaceChildren();const created=await createViewer($('model-view'),work);
+    if(generation!==viewerGeneration){created.dispose();return;}viewer=created;
+    $('model-caption').textContent=work.model.limitedView?text('Arraste para observar a profundidade. O ângulo é limitado para preservar o cenário.','Drag to explore depth. The viewing angle is limited to preserve the scene.'):text('Arraste para observar. A apresentação começa na pose original.','Drag to explore. The presentation starts from the original pose.');
+  }catch(error){if(generation!==viewerGeneration)return;console.warn(error);onlineViewer(work,true);}
+}
+function onlineViewer(work,failed=false){
+  $('model-view').replaceChildren();const iframe=document.createElement('iframe');
+  iframe.src=`https://sketchfab.com/models/${work.model.uid}/embed?autostart=1&autospin=0&dnt=1&ui_infos=0&ui_watermark_link=0`;
+  iframe.title=text('Modelo 3D de ','3D model of ')+work.titles[lang];iframe.allow='autoplay; fullscreen';iframe.allowFullscreen=true;$('model-view').append(iframe);
+  $('play-model').hidden=true;$('model-caption').textContent=failed?text('A versão local não carregou. Esta é a visualização online oficial do autor.','The local version did not load. This is the author’s official online viewer.'):text('Visualização online do autor. O arquivo local para a câmera ainda está em preparação.','The author’s online viewer. The local camera asset is still being prepared.');
+}
+function closeWork(){viewerGeneration++;viewer?.dispose();viewer=null;stopSpeech();$('model-view').replaceChildren();current=null;}
+$('close-work').onclick=()=>$('work-dialog').close();$('work-dialog').addEventListener('close',closeWork);
+$('play-model').onclick=()=>{if(!viewer)return;const playing=!viewer.art.clock.playing;viewer.art.setPlaying(playing);$('play-model').textContent=playing?text('Pausar','Pause'):text('Reproduzir apresentação','Play presentation');};
+$('reset-model').onclick=()=>{if(viewer){viewer.reset();$('play-model').textContent=text('Reproduzir apresentação','Play presentation');}else{const iframe=$('model-view').querySelector('iframe');if(iframe)iframe.src=iframe.src;}};
+$('speak').onclick=()=>{if(!current||!('speechSynthesis' in window))return;if(speaking){stopSpeech();return;}const utterance=new SpeechSynthesisUtterance(current.context[lang]);utterance.lang=lang;utterance.rate=.95;utterance.onend=utterance.onerror=stopSpeech;speaking=true;$('speak').textContent=text('Parar leitura','Stop reading');speechSynthesis.speak(utterance);};
+
+async function startAR(){
+  if(session)return;
+  if(!isSecureContext||!navigator.mediaDevices?.getUserMedia){notice(text('A câmera precisa de uma conexão segura','The camera needs a secure connection'),text('Abra a versão HTTPS no celular ou use localhost no computador.','Open an HTTPS version on your phone or localhost on your computer.'));return;}
+  if(!await exists(catalog.targetPath)){notice(text('Vamos preparar as imagens','Let’s prepare the images'),text('Os alvos desta nova coleção precisam ser compilados uma vez. A página de preparação usa as quatro imagens locais.','The tracking targets for this new collection need to be compiled once. The preparation page uses the four local images.'),true);return;}
+  $('ar-pause').textContent=text('Pausar','Pause');
+  const generation=++sessionGeneration;$('ar-view').hidden=false;document.body.classList.add('camera-open');$('ar-info').hidden=true;
+  try{
+    const {AcervoARSession}=await import('./runtime.mjs');if(generation!==sessionGeneration)return;
+    const created=new AcervoARSession({container:$('camera'),works,targetPath:catalog.targetPath,
+      onStatus:message=>{if(generation===sessionGeneration)$('ar-status').textContent=message;},
+      onFound:(work,hasModel)=>{if(generation!==sessionGeneration)return;recognized=work;$('ar-info').hidden=false;$('ar-title').textContent=work.titles[lang];$('ar-description').textContent=work.shortDescription[lang];$('ar-model-note').textContent=hasModel?text('A apresentação recomeça na pose original a cada reconhecimento.','The presentation restarts from the original pose on every recognition.'):text('Imagem reconhecida. O modelo local está em preparação; a visualização online está disponível na ficha.','Image recognized. The local model is being prepared; the online viewer is available in the artwork details.');$('ar-status').textContent=text('Obra reconhecida','Artwork recognized');},
+      onLost:work=>{if(generation===sessionGeneration&&recognized?.id===work.id){recognized=null;$('ar-info').hidden=true;$('ar-status').textContent=text('Enquadre uma das imagens da coleção.','Frame one of the collection images.');}}});
+    session=created;await created.start();if(generation!==sessionGeneration)await created.stop();
+  }catch(error){if(generation!==sessionGeneration)return;console.warn(error);await stopAR();notice(text('Não foi possível abrir a câmera','Could not open the camera'),String(error.message||error));}
+}
+async function stopAR(){sessionGeneration++;const old=session;session=null;recognized=null;if(old)await old.stop();$('ar-view').hidden=true;document.body.classList.remove('camera-open');$('ar-info').hidden=true;}
+$('start-ar').onclick=()=>void startAR();$('exit-ar').onclick=()=>void stopAR();
+$('ar-restart').onclick=()=>session?.restart();$('ar-pause').onclick=()=>{if(session){session.paused=!session.paused;$('ar-pause').textContent=session.paused?text('Continuar','Continue'):text('Pausar','Pause');}};
+$('ar-story').onclick=async()=>{const work=recognized;await stopAR();if(work)await openWork(work);};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)session?.restart();});
+window.addEventListener('pagehide',()=>{stopSpeech();viewer?.dispose();void stopAR();});
+$('language').onchange=()=>{lang=$('language').value;localStorage.setItem('anima-art-language',lang);document.documentElement.lang=lang;renderCards();if(current)storyContent(current);};
+
+try{
+  const response=await fetch('./acervo/catalogo.json');if(!response.ok)throw Error('O catálogo não pôde ser carregado.');
+  catalog=await response.json();works=catalog.artworks;
+  await Promise.all(works.map(async w=>{w.model.available=await exists(w.model.localPath);}));renderCards();
+}catch(error){$('cards').textContent=String(error.message||error);}

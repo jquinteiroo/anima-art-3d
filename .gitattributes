@@ -1,0 +1,3 @@
+
+# Preserve upstream dependency bytes and exclude vendored formatting from checks.
+frontend/poc-mindar/acervo/vendor/** -text -whitespace linguist-vendored

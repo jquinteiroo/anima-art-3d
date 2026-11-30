@@ -1,0 +1,398 @@
+{
+  "checkedOn": "2026-11-30",
+  "scope": "Aquisição legítima de arquivos públicos e inspeção estrutural; sem teste de renderização/AR ainda",
+  "models": [
+    {
+      "id": "quarto-em-arles",
+      "name": "Camera Limits Demo: Van Gogh - Bedroom in Arles",
+      "status": "downloaded",
+      "authors": [
+        "ruslans3d (modelo original)",
+        "Sketchfab (demonstração)"
+      ],
+      "originalUrl": "https://sketchfab.com/3d-models/camera-limits-demo-van-gogh-bedroom-in-arles-daefab319a584e559443e39ff05e84fa",
+      "downloadUrl": "https://mmbizwxaminiprogram-1258344707.cos.ap-guangzhou.myqcloud.com/xr-frame/demo/bedroom.glb",
+      "redistributionSource": "https://github.com/dtysky/xr-frame-demo",
+      "sourceCodeReference": "miniprogram/components/xr-basic-postprocessing/index.wxml",
+      "creditEvidence": "README do repositório lista o modelo Sketchfab exato; asset.extras do GLB registra autor, fonte e CC-BY4.0. A licença MIT do código não substitui a licença do modelo.",
+      "files": [
+        {
+          "path": "bedroom.glb",
+          "bytes": 6777132,
+          "sha256": "fb4bce906e30e10a4d5c8dc77a8e1ec897f17ed2449f24f381424d3031dcd370"
+        }
+      ],
+      "inspection": {
+        "file": "quarto-arles/bedroom.glb",
+        "bytes": 6777132,
+        "triangles": 11272,
+        "meshes": 16,
+        "primitives": 16,
+        "materials": 15,
+        "images": [
+          {
+            "name": null,
+            "uri": null,
+            "mimeType": "image/jpeg",
+            "size": [
+              1024,
+              1024
+            ],
+            "bytes": 487209
+          },
+          {
+            "name": null,
+            "uri": null,
+            "mimeType": "image/jpeg",
+            "size": [
+              1024,
+              1024
+            ],
+            "bytes": 410412
+          },
+          {
+            "name": null,
+            "uri": null,
+            "mimeType": "image/jpeg",
+            "size": [
+              1024,
+              1024
+            ],
+            "bytes": 447893
+          },
+          {
+            "name": null,
+            "uri": null,
+            "mimeType": "image/jpeg",
+            "size": [
+              1024,
+              1024
+            ],
+            "bytes": 279957
+          },
+          {
+            "name": null,
+            "uri": null,
+            "mimeType": "image/jpeg",
+            "size": [
+              1024,
+              1024
+            ],
+            "bytes": 433814
+          },
+          {
+            "name": null,
+            "uri": null,
+            "mimeType": "image/jpeg",
+            "size": [
+              1024,
+              1024
+            ],
+            "bytes": 608188
+          },
+          {
+            "name": null,
+            "uri": null,
+            "mimeType": "image/jpeg",
+            "size": [
+              1024,
+              1024
+            ],
+            "bytes": 580166
+          },
+          {
+            "name": null,
+            "uri": null,
+            "mimeType": "image/jpeg",
+            "size": [
+              1024,
+              1024
+            ],
+            "bytes": 392374
+          },
+          {
+            "name": null,
+            "uri": null,
+            "mimeType": "image/jpeg",
+            "size": [
+              1024,
+              1024
+            ],
+            "bytes": 562747
+          },
+          {
+            "name": null,
+            "uri": null,
+            "mimeType": "image/jpeg",
+            "size": [
+              1024,
+              1024
+            ],
+            "bytes": 232722
+          },
+          {
+            "name": null,
+            "uri": null,
+            "mimeType": "image/jpeg",
+            "size": [
+              512,
+              1024
+            ],
+            "bytes": 584191
+          },
+          {
+            "name": null,
+            "uri": null,
+            "mimeType": "image/jpeg",
+            "size": [
+              1024,
+              1024
+            ],
+            "bytes": 236277
+          },
+          {
+            "name": null,
+            "uri": null,
+            "mimeType": "image/jpeg",
+            "size": [
+              1024,
+              1024
+            ],
+            "bytes": 216787
+          },
+          {
+            "name": null,
+            "uri": null,
+            "mimeType": "image/png",
+            "size": [
+              1024,
+              1024
+            ],
+            "bytes": 376761
+          },
+          {
+            "name": null,
+            "uri": null,
+            "mimeType": "image/png",
+            "size": [
+              1024,
+              1024
+            ],
+            "bytes": 371267
+          }
+        ],
+        "extensionsUsed": [
+          "KHR_materials_unlit"
+        ],
+        "extensionsRequired": [],
+        "asset": {
+          "extras": {
+            "author": "Sketchfab (https://sketchfab.com/Sketchfab)",
+            "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+            "source": "https://sketchfab.com/3d-models/camera-limits-demo-van-gogh-bedroom-in-arles-daefab319a584e559443e39ff05e84fa",
+            "title": "Camera Limits Demo: Van Gogh - Bedroom in Arles"
+          },
+          "generator": "Sketchfab-12.66.0",
+          "version": "2.0"
+        }
+      },
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "id": "pensador",
+      "name": "The Thinker by Auguste Rodin",
+      "status": "downloaded",
+      "authors": [
+        "Rigsters"
+      ],
+      "originalUrl": "https://sketchfab.com/3d-models/the-thinker-by-auguste-rodin-08a1e693c9674a3292dec2298b09e0ae",
+      "downloadUrl": "https://segmentit.com/models/thinker.glb",
+      "redistributionSource": "https://segmentit.com/about/",
+      "creditEvidence": "A página pública de créditos identifica Rigsters, CC BY4.0 e informa geometria/texturas inalteradas, com metadados de atribuição adicionados. O componente público HeroShowcase expõe este arquivo como downloadUrl; asset.extras confirma o modelo exato.",
+      "files": [
+        {
+          "path": "thinker.glb",
+          "bytes": 4751732,
+          "sha256": "747213a5774eedddd87f81552422d84f03b3823ba4ac827d4622b2751563cce2"
+        }
+      ],
+      "inspection": {
+        "file": "pensador/thinker.glb",
+        "bytes": 4751732,
+        "triangles": 50974,
+        "meshes": 1,
+        "primitives": 1,
+        "materials": 1,
+        "images": [
+          {
+            "name": null,
+            "uri": null,
+            "mimeType": "image/jpeg",
+            "size": [
+              1024,
+              1024
+            ],
+            "bytes": 843936
+          },
+          {
+            "name": null,
+            "uri": null,
+            "mimeType": "image/png",
+            "size": [
+              1024,
+              1024
+            ],
+            "bytes": 614150
+          },
+          {
+            "name": null,
+            "uri": null,
+            "mimeType": "image/png",
+            "size": [
+              1024,
+              1024
+            ],
+            "bytes": 1314361
+          }
+        ],
+        "extensionsUsed": [],
+        "extensionsRequired": [],
+        "asset": {
+          "generator": "glTF-Transform v4.5.1",
+          "version": "2.0",
+          "extras": {
+            "author": "Rigsters (https://sketchfab.com/rigsters)",
+            "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+            "source": "https://sketchfab.com/3d-models/the-thinker-by-auguste-rodin-08a1e693c9674a3292dec2298b09e0ae",
+            "title": "The Thinker by Auguste Rodin"
+          }
+        }
+      },
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "id": "noite-estrelada",
+      "name": "Starry Night Diorama Tilt Brush",
+      "status": "downloaded",
+      "authors": [
+        "george peaslee"
+      ],
+      "originalUrl": "https://sketchfab.com/3d-models/starry-night-diorama-tilt-brush-3e0b5185d1f8435b993e1bad2f82928e",
+      "downloadUrl": "https://raw.githubusercontent.com/diarmidmackenzie/aframe-components/main/assets/starry-night/starry-night.glb",
+      "redistributionSource": "https://github.com/diarmidmackenzie/aframe-components",
+      "creditEvidence": "Tabela Acknowledgements do README identifica o título exato, autor, licença CC BY4.0, URL original e nenhuma modificação.",
+      "files": [
+        {
+          "path": "starry-night.glb",
+          "bytes": 63967880,
+          "sha256": "f29b6724ff8863afc9a18d9c0d36c3cd0cbb98250f4914475a560e2876015a63"
+        },
+        {
+          "path": "CoarseBristles.png",
+          "bytes": 636091,
+          "sha256": "bafd46156963e121941413ef9592134a2638368953d130ee7ebb4cdcf73064a2"
+        }
+      ],
+      "inspection": {
+        "file": "starry-night/starry-night.glb",
+        "bytes": 63967880,
+        "triangles": 410016,
+        "meshes": 3,
+        "primitives": 3,
+        "materials": 3,
+        "images": [
+          {
+            "name": null,
+            "uri": "CoarseBristles.png",
+            "mimeType": null
+          }
+        ],
+        "extensionsUsed": [
+          "KHR_materials_volume",
+          "FB_ngon_encoding"
+        ],
+        "extensionsRequired": [],
+        "asset": {
+          "version": "2.0",
+          "generator": "Open Asset Import Library (assimp v5.2.cf7d3637)"
+        }
+      },
+      "notes": [
+        "Manter CoarseBristles.png ao lado do GLB: é uma textura externa referenciada.",
+        "Arquivo possui 63,97 MB e 410.016 triângulos; precisa de otimização para uso móvel.",
+        "Nenhuma extensão é declarada como obrigatória."
+      ],
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "id": "torre-de-babel",
+      "name": "Tower of Babel",
+      "status": "blocked_official_authentication",
+      "authors": [
+        "AlvaroL"
+      ],
+      "originalUrl": "https://sketchfab.com/3d-models/tower-of-babel-13b66768d08f4e3ca59a04210c1d0b15",
+      "officialDownloadEndpoint": "https://api.sketchfab.com/v3/models/13b66768d08f4e3ca59a04210c1d0b15/download",
+      "checkedHttpStatus": 401,
+      "serverResponse": {
+        "detail": "Authentication credentials were not provided."
+      },
+      "files": [],
+      "notes": [
+        "A busca pública focada não encontrou redistribuição exata e atribuída deste modelo.",
+        "Não foram extraídos buffers privados do visualizador nem contornada a autenticação.",
+        "Obter ZIP oficial com conta autenticada no Sketchfab e manter atribuição AlvaroL/CC BY4.0. O visualizador oficial pode servir como prévia identificada enquanto o arquivo local está ausente."
+      ],
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  ],
+  "thinkerReferencePhoto": {
+    "path": "frontend/poc-mindar/acervo/assets/pensador.jpg",
+    "bytes": 58235,
+    "sha256": "d52454f043390d1a725dd037f9352b2b44d69319c35c3c85c7c970e4b0c98e7d",
+    "width": 416,
+    "height": 600,
+    "url": "https://upload.wikimedia.org/wikipedia/commons/d/dd/The_Thinker_maintaining_his_stoic_pose_in_the_garden%2C_Paris_2013.jpg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:The_Thinker_maintaining_his_stoic_pose_in_the_garden,_Paris_2013.jpg",
+    "author": "Frank Kovalchek",
+    "authorUrl": "https://www.flickr.com/people/72213316@N00",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "location": "Jardin du musée Rodin, Paris",
+    "year": 2013,
+    "referenceNote": "Fotografia da fundição em Paris. O modelo Rigsters foi escaneado em Copenhague (Ny Carlsberg Glyptotek, 2017); são exemplares distintos da obra O Pensador. Não atribuir a localização de um ao outro.",
+    "modifications": "Arquivo original, sem edição."
+  },
+  "optimization": {
+    "tool": "glTF Transform 4.5.1",
+    "geometrySimplification": false,
+    "geometryCompression": "Meshopt",
+    "textures": "WebP, maximum 1024px",
+    "outputFiles": [
+      {
+        "id": "babel",
+        "path": "./models/acervo/babel.glb",
+        "bytes": null
+      },
+      {
+        "id": "quarto",
+        "path": "./models/acervo/quarto.glb",
+        "bytes": 1150616
+      },
+      {
+        "id": "pensador",
+        "path": "./models/acervo/pensador.glb",
+        "bytes": 794268
+      },
+      {
+        "id": "noite",
+        "path": "./models/acervo/noite.glb",
+        "bytes": 7962076
+      }
+    ]
+  }
+}

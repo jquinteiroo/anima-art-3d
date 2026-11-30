@@ -1,3 +1,7 @@
+# Anima Art 3D — acervo experimental
+
+A branch `feature/acervo-3d` adiciona Babel, Quarto em Arles, O Pensador e A Noite Estrelada. Abra `frontend/poc-mindar/acervo.html` por HTTP ou execute `frontend/poc-mindar/testar-acervo.cmd`. História, fontes, créditos, pendência do GLB de Babel e instruções estão em [docs/acervo/README.md](docs/acervo/README.md). A galeria anterior continua disponível abaixo e em `galeria.html`.
+
 # Anima Art 3D — Guia WebAR para Obras de Arte
 
 Projeto de estágio obrigatório do curso de **Ciência da Computação — PUC Minas, Campus Poços de Caldas**, desenvolvido no **2º semestre de 2026**.

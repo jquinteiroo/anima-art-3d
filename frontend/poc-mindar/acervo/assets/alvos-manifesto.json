@@ -1,0 +1,39 @@
+{
+  "compiler": "MindAR 1.2.5",
+  "format": 2,
+  "sha256": "9f4356f3231886a0eec3c836ae236e086efa4a977b5758ccbbea154499d12f53",
+  "targets": [
+    {
+      "id": "babel",
+      "index": 0,
+      "image": "./acervo/assets/babel.jpg",
+      "sha256": "fb6fa6b4b543e547de8b710943a2d1d71b8cab13950de3f3ae3fa78904a65b8f",
+      "width": 1280,
+      "height": 937
+    },
+    {
+      "id": "quarto",
+      "index": 1,
+      "image": "./acervo/assets/quarto.jpg",
+      "sha256": "99e87ab7eceb34cf09d281718eb7972b1b9e5be3ee894118b48f094eb2af206f",
+      "width": 1280,
+      "height": 999
+    },
+    {
+      "id": "pensador",
+      "index": 2,
+      "image": "./acervo/assets/pensador.jpg",
+      "sha256": "d52454f043390d1a725dd037f9352b2b44d69319c35c3c85c7c970e4b0c98e7d",
+      "width": 416,
+      "height": 600
+    },
+    {
+      "id": "noite",
+      "index": 3,
+      "image": "./acervo/assets/noite.jpg",
+      "sha256": "14b57ff2fe9e04bf1141edebe4a5a930e18c624af27b7a4b49d49af62faed345",
+      "width": 1280,
+      "height": 1013
+    }
+  ]
+}

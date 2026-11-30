@@ -1,0 +1,74 @@
+{
+  "three": "0.160.0",
+  "mindar": "1.2.5",
+  "meshoptimizer": "1.2.0",
+  "files": [
+    {
+      "file": "three.module.js",
+      "source": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "bytes": 1272972,
+      "sha256": "76dea8151bc9352aef3528b4262e249b2604f62543828328db978d060d61a495"
+    },
+    {
+      "file": "loaders/GLTFLoader.js",
+      "source": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/GLTFLoader.js",
+      "bytes": 108522,
+      "sha256": "d073b438e6a07e1359741dd5d6c76c953420cc0d4fd84eb1bdde94315540e6a3"
+    },
+    {
+      "file": "controls/OrbitControls.js",
+      "source": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js",
+      "bytes": 29868,
+      "sha256": "5a44a9e86a2a0fb11933eed69bc2cd33c76a496854c1aed6ed776efa87d7b064"
+    },
+    {
+      "file": "utils/BufferGeometryUtils.js",
+      "source": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/utils/BufferGeometryUtils.js",
+      "bytes": 31906,
+      "sha256": "9be041e96308775d00e2695cc607645b9a9b64fd7c0e759dd8f7c00a8d92becb"
+    },
+    {
+      "file": "mindar-image-three.prod.js",
+      "source": "https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-three.prod.js",
+      "bytes": 385065,
+      "sha256": "29c8bd077a2b3777ee48a07575004acd947f18f03bf054ce28a21d454ea26f4f"
+    },
+    {
+      "file": "mindar-image.prod.js",
+      "source": "https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image.prod.js",
+      "bytes": 266,
+      "sha256": "a21eef9a98ed73aee589a219b35e580c50b501c6f50f88d6eed16dcef9b8dec2"
+    },
+    {
+      "file": "LICENSE-three.txt",
+      "source": "https://cdn.jsdelivr.net/npm/three@0.160.0/LICENSE",
+      "bytes": 1081,
+      "sha256": "852e0e8699169bf9f6fdc6bda3e682d078dcbc738b5d33e74df594721bff271d"
+    },
+    {
+      "file": "LICENSE-mindar.txt",
+      "source": "https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/LICENSE",
+      "bytes": 1063,
+      "sha256": "4f3aa5215ac0346a823170c9f9677da25c3e8bdb8243693118a3711e157d7fff"
+    }
+  ],
+  "mindarDependencies": [
+    {
+      "file": "controller-mGt1s8dJ.js",
+      "url": "https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/controller-mGt1s8dJ.js",
+      "sha256": "98a90806c01077a46fc5a3daddc6441ac9d61c5b85b3cc09d3f0b2087d228713"
+    },
+    {
+      "file": "ui-fBadYuor.js",
+      "url": "https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/ui-fBadYuor.js",
+      "sha256": "aed9538fec28fecfb0a564da48fbf053ac2549d3314746e67182d381b3a24c31"
+    }
+  ],
+  "additionalDependencies": [
+    {
+      "file": "renderers/CSS3DRenderer.js",
+      "url": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/renderers/CSS3DRenderer.js",
+      "sha256": "e776aad62e4988c78e684a40804cf1c61ccd0a04c9162afaeef5fd1b5f36fded"
+    }
+  ]
+}
