@@ -1,6 +1,6 @@
 {
   "checkedOn": "2026-11-30",
-  "scope": "Aquisição legítima de arquivos públicos e inspeção estrutural; sem teste de renderização/AR ainda",
+  "scope": "Proveniência e preparação dos quatro arquivos locais; teste de câmera física ainda pendente",
   "models": [
     {
       "id": "quarto-em-arles",
@@ -330,24 +330,47 @@
     {
       "id": "torre-de-babel",
       "name": "Tower of Babel",
-      "status": "blocked_official_authentication",
+      "status": "downloaded_user_official",
       "authors": [
         "AlvaroL"
       ],
       "originalUrl": "https://sketchfab.com/3d-models/tower-of-babel-13b66768d08f4e3ca59a04210c1d0b15",
       "officialDownloadEndpoint": "https://api.sketchfab.com/v3/models/13b66768d08f4e3ca59a04210c1d0b15/download",
-      "checkedHttpStatus": 401,
-      "serverResponse": {
-        "detail": "Authentication credentials were not provided."
-      },
-      "files": [],
+      "files": [
+        {
+          "path": "tower_of_babel.glb",
+          "bytes": 255969352,
+          "sha256": "591e01b32426b86ad658ae66f81d9098b1940f9aaaa83978dfa93cdbef6dea49"
+        }
+      ],
       "notes": [
-        "A busca pública focada não encontrou redistribuição exata e atribuída deste modelo.",
-        "Não foram extraídos buffers privados do visualizador nem contornada a autenticação.",
-        "Obter ZIP oficial com conta autenticada no Sketchfab e manter atribuição AlvaroL/CC BY4.0. O visualizador oficial pode servir como prévia identificada enquanto o arquivo local está ausente."
+        "Arquivo GLB oficial fornecido pelo usuário após o download autenticado no Sketchfab.",
+        "asset.extras confirma AlvaroL, o endereço exato do modelo e CC BY 4.0.",
+        "A versão distribuída foi simplificada geometricamente e comprimida; o arquivo original de 256 MB não foi adicionado ao Git."
       ],
       "license": "CC BY 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "inspection": {
+        "triangles": 3837414,
+        "meshes": 607,
+        "nodes": 609,
+        "materials": 1,
+        "textures": 0,
+        "animations": 0
+      },
+      "optimization": {
+        "tool": "glTF Transform 4.5.1 / meshoptimizer 1.2.0",
+        "triangles": 306800,
+        "ratioTarget": 0.08,
+        "errorTolerance": 0.001,
+        "changes": [
+          "Descartar UVs não utilizadas e normais antes de unir e simplificar a geometria.",
+          "Reconstruir normais planas, preservando o material e as primitivas de linhas.",
+          "Unir malhas estáticas e comprimir com Meshopt."
+        ],
+        "bytes": 4655988,
+        "sha256": "01cfbbd06d9d7692ee212d5fa482f4ab6b9fe73cc2509e1cfb34072e12b63233"
+      }
     }
   ],
   "thinkerReferencePhoto": {
@@ -369,14 +392,14 @@
   },
   "optimization": {
     "tool": "glTF Transform 4.5.1",
-    "geometrySimplification": false,
+    "geometrySimplification": "Somente Babel; demais modelos sem simplificação geométrica",
     "geometryCompression": "Meshopt",
     "textures": "WebP, maximum 1024px",
     "outputFiles": [
       {
         "id": "babel",
         "path": "./models/acervo/babel.glb",
-        "bytes": null
+        "bytes": 4655988
       },
       {
         "id": "quarto",

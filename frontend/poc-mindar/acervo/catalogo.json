@@ -110,20 +110,22 @@
         "license": "CC BY 4.0",
         "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
         "localPath": "./models/acervo/babel.glb",
-        "bytes": null,
-        "localStatus": "awaiting-official-download",
+        "bytes": 4655988,
+        "localStatus": "ready",
         "motion": "turn",
         "limitedView": false,
         "camera": [
-          1.1,
-          0.8,
-          1.9
+          0.6,
+          0.42,
+          1.05
         ],
         "initialYaw": 0,
         "note": {
-          "pt-BR": "Interpretação arquitetônica livre do tema de Babel, por AlvaroL. O arquivo local depende do download oficial; a prévia usa o visualizador do autor.",
-          "en-US": "A freely interpreted Babel building by AlvaroL. The local asset awaits the official download; this preview uses the author’s viewer."
-        }
+          "pt-BR": "Interpretação arquitetônica livre do tema de Babel, por AlvaroL. Versão local simplificada e comprimida para apresentação na câmera; o material original foi preservado e as normais foram reconstruídas.",
+          "en-US": "A freely interpreted Babel building by AlvaroL. The local version is simplified and compressed for camera presentation; its original material is preserved and normals were rebuilt."
+        },
+        "triangles": 306800,
+        "previewShadows": true
       }
     },
     {

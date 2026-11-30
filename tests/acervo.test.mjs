@@ -34,6 +34,7 @@ test('disposed tracking cannot restart or update a released model',()=>{
 test('catalog reference order, sources and local assets agree',async()=>{
   const catalog=JSON.parse(await readFile(path.join(root,'acervo/catalogo.json'),'utf8'));
   assert.deepEqual(catalog.artworks.map(w=>w.id),['babel','quarto','pensador','noite']);
+  assert.ok(catalog.artworks.every(w=>w.model.localStatus==='ready'));
   for(const [index,work] of catalog.artworks.entries()){
     assert.equal(work.targetIndex,index);assert.ok(work.sources.length>=2);assert.ok(work.context['pt-BR'].length>400);assert.ok(work.context['en-US'].length>400);
     assert.ok((await stat(path.resolve(root,work.image.path))).size>10000);

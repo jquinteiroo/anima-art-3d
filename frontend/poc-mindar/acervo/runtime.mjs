@@ -47,21 +47,25 @@ export async function createModel(work) {
   art.reset(false);return art;
 }
 
-function lights(scene) {
-  scene.add(new THREE.HemisphereLight(0xfff8e6,0x58655d,2.2));
-  const sun=new THREE.DirectionalLight(0xfff5de,2.4);sun.position.set(-2,4,3);scene.add(sun);
-  const fill=new THREE.DirectionalLight(0xc8e0ef,.8);fill.position.set(3,1,-1);scene.add(fill);
+function lights(scene,shadows=false) {
+  scene.add(new THREE.HemisphereLight(0xfff8e6,0x58655d,shadows?.65:2.2));
+  const sun=new THREE.DirectionalLight(0xfff5de,2.4);sun.position.set(-2,4,3);
+  if(shadows){sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);Object.assign(sun.shadow.camera,{left:-1,right:1,top:1,bottom:-1,near:.1,far:10});sun.shadow.normalBias=.002;sun.shadow.bias=-.00002;}
+  scene.add(sun);
+  const fill=new THREE.DirectionalLight(0xc8e0ef,shadows?.2:.8);fill.position.set(3,1,-1);scene.add(fill);
 }
 
 export async function createViewer(container,work) {
   const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false});
   renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5));renderer.outputColorSpace=THREE.SRGBColorSpace;
   renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;
-  const scene=new THREE.Scene();scene.background=new THREE.Color('#e8e5db');lights(scene);
+  const scene=new THREE.Scene();scene.background=new THREE.Color('#e8e5db');
+  const shadows=Boolean(work.model.previewShadows);renderer.shadowMap.enabled=shadows;renderer.shadowMap.type=THREE.PCFSoftShadowMap;lights(scene,shadows);
   const camera=new THREE.PerspectiveCamera(38,1,.01,100);
   container.append(renderer.domElement);
   let art;
   try{art=await createModel(work);}catch(error){renderer.dispose();renderer.domElement.remove();throw error;}
+  if(shadows)art.group.traverse(node=>{if(node.isMesh){node.castShadow=true;node.receiveShadow=true;}});
   scene.add(art.group);
   const target=new THREE.Vector3(0,art.height*.5,0);
   const position=work.model.camera||[1.1,.8,1.9];
