@@ -96,7 +96,8 @@
         "alt": {
           "pt-BR": "Campo de Trigo com Ciprestes, de Vincent van Gogh",
           "en-US": "Wheat Field with Cypresses, Vincent van Gogh"
-        }
+        },
+        "aspect": 0.7834394904458599
       },
       "model": {
         "renderer": "painting",
@@ -206,7 +207,8 @@
         "alt": {
           "pt-BR": "A Grande Onda de Kanagawa, de Katsushika Hokusai",
           "en-US": "The Great Wave off Kanagawa, Katsushika Hokusai"
-        }
+        },
+        "aspect": 0.7123287671232876
       },
       "model": {
         "renderer": "painting",
@@ -316,7 +318,8 @@
         "alt": {
           "pt-BR": "Íris, de Vincent van Gogh",
           "en-US": "Irises, Vincent van Gogh"
-        }
+        },
+        "aspect": 0.7933579335793358
       },
       "model": {
         "renderer": "painting",
@@ -426,7 +429,8 @@
         "alt": {
           "pt-BR": "A Aula de Dança, de Edgar Degas",
           "en-US": "The Dance Class, Edgar Degas"
-        }
+        },
+        "aspect": 1.0
       },
       "model": {
         "renderer": "painting",
@@ -540,7 +544,8 @@
         "alt": {
           "pt-BR": "A Torre de Babel, de Pieter Bruegel, o Velho",
           "en-US": "The Tower of Babel, Pieter Bruegel, o Velho"
-        }
+        },
+        "aspect": 0.73203125
       },
       "modelNote": "O modelo Tower of Babel de AlvaroL é uma interpretação arquitetônica do tema. Não afirmar que reproduz exatamente a geometria ou os detalhes do painel de 1563.",
       "targetIndex": 4,
@@ -572,7 +577,9 @@
         },
         "triangles": 306800,
         "previewShadows": true,
-        "colorTreatment": "Pedra, ocre e terracota; cores de apresentação adicionadas ao modelo"
+        "colorTreatment": "Pedra, ocre e terracota; cores de apresentação adicionadas ao modelo",
+        "arScale": 1,
+        "arOrientation": "upright"
       },
       "collectionId": "monumentos"
     },
@@ -669,7 +676,8 @@
         "alt": {
           "pt-BR": "O Pensador, em bronze, fotografado no jardim do Musée Rodin, Paris, em 2013.",
           "en-US": "The bronze Thinker in the Musée Rodin garden, Paris, photographed in 2013."
-        }
+        },
+        "aspect": 1.4423076923076923
       },
       "modelNote": "Preservar o crédito Rigsters/CC BY 4.0 e a identificação do escaneamento na Ny Carlsberg Glyptotek. A fotografia de referência e a referência histórica não são a mesma fundição do modelo.",
       "targetIndex": 5,
@@ -698,7 +706,9 @@
         "note": {
           "pt-BR": "Escaneamento Rigsters na Ny Carlsberg Glyptotek, Copenhague, 2017. A fotografia de reconhecimento mostra outra fundição, no jardim do Musée Rodin em Paris, em 2013.",
           "en-US": "Rigsters scan from the Ny Carlsberg Glyptotek, Copenhagen, 2017. The tracking photograph shows a different cast in the Musée Rodin garden, Paris, in 2013."
-        }
+        },
+        "arScale": 1,
+        "arOrientation": "upright"
       },
       "collectionId": "monumentos"
     },
@@ -792,7 +802,8 @@
         "alt": {
           "pt-BR": "Fotografia da Torre Eiffel",
           "en-US": "Photograph of the Eiffel Tower"
-        }
+        },
+        "aspect": 0.625
       },
       "model": {
         "renderer": "gltf",
@@ -816,7 +827,9 @@
           "pt-BR": "Modelo estilizado original do projeto, com balanço flexível gravado no GLB. A deformação é lúdica, não uma simulação física do monumento.",
           "en-US": "Original stylized model created for this project, with flexible movement baked into the GLB. Its deformation is playful, not a physical simulation of the monument."
         },
-        "fadeNativePose": true
+        "fadeNativePose": true,
+        "arScale": 2.5,
+        "arOrientation": "upright"
       }
     },
     {
@@ -903,7 +916,8 @@
         "alt": {
           "pt-BR": "Fotografia da Estátua da Liberdade",
           "en-US": "Photograph of the Statue of Liberty"
-        }
+        },
+        "aspect": 1.532934131736527
       },
       "model": {
         "renderer": "gltf",
@@ -926,7 +940,9 @@
         "note": {
           "pt-BR": "Modelo baseado no STL enviado pelo usuário. Começa na pose original, abre os braços, gira e retorna antes de repetir. A animação é uma interpretação lúdica da escultura.",
           "en-US": "Model based on the STL supplied by the user. It starts in its original pose, opens its arms, turns and returns before looping. The animation is a playful interpretation of the sculpture."
-        }
+        },
+        "arScale": 1,
+        "arOrientation": "upright"
       }
     }
   ],

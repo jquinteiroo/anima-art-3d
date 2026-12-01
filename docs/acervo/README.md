@@ -164,3 +164,15 @@ Three0.160.0, MindAR1.2.5 e MeshoptDecoder1.2.0 continuam locais em `acervo/vend
 Execute `node --test tests/acervo.test.mjs`. Os testes verificam reinício, pausa, fechamento de ciclos, envelope de relevo, envelope da pose neutra, duração dos clips, descarte, catálogo, abas, arquivos locais e correspondência dos alvos. As prévias e os clips foram conferidos no navegador; o teste físico de reconhecimento das oito obras, desempenho e permissões em iPhone/Android ainda depende de aparelho real.
 
 O reconhecimento desta experiência usa MindAR. O experimento acadêmico ORB/MobileNet permanece separado.
+
+## Explorar os monumentos ao redor da imagem
+
+Os modelos permanecem filhos da âncora de imagem MindAR. O visitante pode mover o celular para observar a perspectiva enquanto a referência continuar visível. Perder a referência oculta e restaura a animação; reenquadrá-la reinicia na pose original. Não há retenção de posição no espaço sem rastrear a imagem.
+
+A Eiffel inicia em escala2,5×. O controle Tamanho permite0,5× a4× nos monumentos, sem reiniciar a animação nem alterar a matriz de rastreamento. A base usa um grupo de posicionamento separado da animação. A orientação Em pé/na tela mantém a base junto à borda inferior da referência; Deitada na mesa coloca a base sobre a imagem e aponta o eixo vertical do monumento para fora do plano do papel. Pinturas mantêm o registro e tamanho originais.
+
+Para observar a torre inteira, afaste o celular e mova-o devagar, mantendo a foto no enquadramento. Se usar papel sobre uma mesa, selecione Deitada na mesa. Os ajustes permanecem durante a mesma visita; Recomeçar restaura a pose da animação e preserva tamanho/orientação. Uma nova visita usa os valores padrão. A validação física no celular continua necessária.
+
+Referências de implementação: [âncoras Three.js no MindAR1.2.5](https://github.com/hiukim/mind-ar-js/blob/v1.2.5/src/image-target/three.js), [configuração de rastreamento](https://hiukim.github.io/mind-ar-js-doc/quick-start/tracking-config/). Execute `node --test tests/acervo.test.mjs tests/anchor-placement.test.mjs` para validar também posicionamento, escala e orientação.
+
+O botão Recolher reduz o painel a um título discreto durante a exploração; Controles volta a mostrar tamanho, orientação, pausa e reinício. O teste de integração visual usa uma âncora simulada sem solicitar câmera; ele não substitui a validação física do rastreamento em um celular.

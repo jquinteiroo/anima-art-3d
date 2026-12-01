@@ -4,6 +4,7 @@ import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {MeshoptDecoder} from './vendor/meshopt_decoder.mjs';
 import {PresentationClock,TrackedArtwork,paintingEnvelope,nativePoseEnvelope} from './presentation.mjs';
 import {createArtwork} from '../estudos/art-scene.mjs';
+import {createAnchoredPresentation} from './anchor-placement.mjs';
 
 export function disposeObject(object) {
   const geometry=new Set(),materials=new Set(),textures=new Set();
@@ -112,7 +113,7 @@ export async function createViewer(container,work) {
 export class AcervoARSession {
   constructor({container,works,targetPath,onStatus=()=>{},onFound=()=>{},onLost=()=>{}}) {
     Object.assign(this,{container,works,targetPath,onStatus,onFound,onLost});
-    this.cancelled=false;this.tracked=[];this.ar=null;this.paused=false;
+    this.cancelled=false;this.tracked=[];this.ar=null;this.paused=false;this.placements=new Map();
   }
   async start() {
     const {MindARThree}=await import('mindar-image-three');if(this.cancelled)return;
@@ -126,7 +127,7 @@ export class AcervoARSession {
       }
       if(this.cancelled){art?.dispose();return;}
       const anchor=ar.addAnchor(work.targetIndex);
-      if(art){art.group.position.y=-art.height/2;art.group.position.z=art.depth*.5+.025;anchor.group.add(art.group);}
+      if(art){const placement=createAnchoredPresentation(art,work);this.placements.set(work.id,placement);anchor.group.add(placement.group);}
       const tracked=new TrackedArtwork(art,{onFound:()=>this.onFound(work,Boolean(art)),onLost:()=>this.onLost(work)});
       this.tracked.push(tracked);anchor.onTargetFound=()=>tracked.found();anchor.onTargetLost=()=>tracked.lost();
     }
@@ -138,12 +139,15 @@ export class AcervoARSession {
       if(this.cancelled)return;const dt=Math.min(.08,Math.max(0,(stamp-previous)/1000));previous=stamp;
       for(const tracked of this.tracked)tracked.update(dt,this.paused||document.hidden);
       ar.renderer.render(ar.scene,ar.camera);
-    });this.onStatus('Enquadre uma das imagens da coleção.');
+    });if(!this.tracked.some(tracked=>tracked.visible))this.onStatus('Enquadre uma das imagens da coleção.');
   }
+  getPresentationSettings(id){const p=this.placements.get(id);return p?{scale:p.scale,orientation:p.orientation}:null;}
+  setScale(id,value){return this.placements.get(id)?.setScale(value);}
+  setOrientation(id,value){return this.placements.get(id)?.setOrientation(value);}
   restart(){for(const tracked of this.tracked)if(tracked.visible)tracked.found();}
   async stop(){
     if(this.cancelled)return;this.cancelled=true;
     if(this.ar){this.ar.renderer.setAnimationLoop(null);try{await this.ar.stop();}catch(error){console.warn(error);}this.ar.renderer.dispose();}
-    this.tracked.forEach(t=>t.dispose());this.tracked=[];this.container.replaceChildren();
+    this.tracked.forEach(t=>t.dispose());this.tracked=[];this.placements.forEach(p=>p.dispose());this.placements.clear();this.container.replaceChildren();
   }
 }

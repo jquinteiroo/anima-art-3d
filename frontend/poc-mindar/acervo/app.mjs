@@ -65,22 +65,34 @@ $('play-model').onclick=()=>{if(!viewer)return;const playing=!viewer.art.clock.p
 $('reset-model').onclick=()=>{if(viewer){viewer.reset();$('play-model').textContent=text('Reproduzir apresentação','Play presentation');}else{const iframe=$('model-view').querySelector('iframe');if(iframe)iframe.src=iframe.src;}};
 $('speak').onclick=()=>{if(!current||!('speechSynthesis' in window))return;if(speaking){stopSpeech();return;}const utterance=new SpeechSynthesisUtterance(current.context[lang]);utterance.lang=lang;utterance.rate=.95;utterance.onend=utterance.onerror=stopSpeech;speaking=true;$('speak').textContent=text('Parar leitura','Stop reading');speechSynthesis.speak(utterance);};
 
+function syncPlacementControls(work,hasModel){
+  const enabled=hasModel&&work.model.renderer!=='painting';$('ar-placement-controls').hidden=!enabled;
+  if(!enabled)return;
+  const settings=session?.getPresentationSettings(work.id);if(!settings)return;
+  $('ar-scale').value=String(settings.scale);$('ar-scale-value').textContent=settings.scale.toLocaleString(lang,{maximumFractionDigits:2})+'×';
+  $('ar-orientation').value=settings.orientation;
+}
+$('ar-scale').oninput=()=>{if(!recognized||!session)return;const size=session.setScale(recognized.id,Number($('ar-scale').value));if(size!==undefined)$('ar-scale-value').textContent=size.toLocaleString(lang,{maximumFractionDigits:2})+'×';};
+$('ar-orientation').onchange=()=>{if(recognized)session?.setOrientation(recognized.id,$('ar-orientation').value);};
+
 async function startAR(){
   if(session)return;
   if(!isSecureContext||!navigator.mediaDevices?.getUserMedia){notice(text('A câmera precisa de uma conexão segura','The camera needs a secure connection'),text('Abra a versão HTTPS no celular ou use localhost no computador.','Open an HTTPS version on your phone or localhost on your computer.'));return;}
   if(!await exists(catalog.targetPath)){notice(text('Vamos preparar as imagens','Let’s prepare the images'),text('Os alvos desta coleção precisam ser compilados uma vez. A página de preparação usa as oito imagens locais.','The collection targets need to be compiled once. The preparation page uses the eight local images.'),true);return;}
+  $('ar-info').classList.remove('compact');$('ar-collapse').textContent=text('Recolher','Collapse');$('ar-collapse').setAttribute('aria-expanded','true');
   $('ar-pause').textContent=text('Pausar','Pause');
   const generation=++sessionGeneration;$('ar-view').hidden=false;document.body.classList.add('camera-open');$('ar-info').hidden=true;
   try{
     const {AcervoARSession}=await import('./runtime.mjs');if(generation!==sessionGeneration)return;
     const created=new AcervoARSession({container:$('camera'),works,targetPath:catalog.targetPath,
       onStatus:message=>{if(generation===sessionGeneration)$('ar-status').textContent=message;},
-      onFound:(work,hasModel)=>{if(generation!==sessionGeneration)return;recognized=work;$('ar-info').hidden=false;$('ar-title').textContent=work.titles[lang];$('ar-description').textContent=work.shortDescription[lang];$('ar-model-note').textContent=hasModel?text('A apresentação recomeça na pose original a cada reconhecimento.','The presentation restarts from the original pose on every recognition.'):text('Imagem reconhecida. O modelo local está em preparação; a visualização online está disponível na ficha.','Image recognized. The local model is being prepared; the online viewer is available in the artwork details.');$('ar-status').textContent=text('Obra reconhecida','Artwork recognized');},
+      onFound:(work,hasModel)=>{if(generation!==sessionGeneration)return;recognized=work;$('ar-info').hidden=false;$('ar-title').textContent=work.titles[lang];$('ar-description').textContent=work.shortDescription[lang];syncPlacementControls(work,hasModel);$('ar-model-note').textContent=hasModel?text('Preso à imagem. Mova o celular devagar, mantendo a referência visível.','Anchored to the image. Move your phone slowly while keeping the reference visible.'):text('Imagem reconhecida. O modelo local está em preparação; a visualização online está disponível na ficha.','Image recognized. The local model is being prepared; the online viewer is available in the artwork details.');$('ar-status').textContent=text('Obra reconhecida','Artwork recognized');},
       onLost:work=>{if(generation===sessionGeneration&&recognized?.id===work.id){recognized=null;$('ar-info').hidden=true;$('ar-status').textContent=text('Enquadre uma das imagens da coleção.','Frame one of the collection images.');}}});
     session=created;await created.start();if(generation!==sessionGeneration)await created.stop();
   }catch(error){if(generation!==sessionGeneration)return;console.warn(error);await stopAR();notice(text('Não foi possível abrir a câmera','Could not open the camera'),String(error.message||error));}
 }
 async function stopAR(){sessionGeneration++;const old=session;session=null;recognized=null;if(old)await old.stop();$('ar-view').hidden=true;document.body.classList.remove('camera-open');$('ar-info').hidden=true;}
+$('ar-collapse').onclick=()=>{const compact=$('ar-info').classList.toggle('compact');$('ar-collapse').textContent=compact?text('Controles','Controls'):text('Recolher','Collapse');$('ar-collapse').setAttribute('aria-expanded',String(!compact));};
 $('start-ar').onclick=()=>void startAR();$('exit-ar').onclick=()=>void stopAR();
 $('ar-restart').onclick=()=>session?.restart();$('ar-pause').onclick=()=>{if(session){session.paused=!session.paused;$('ar-pause').textContent=session.paused?text('Continuar','Continue'):text('Pausar','Pause');}};
 $('ar-story').onclick=async()=>{const work=recognized;await stopAR();if(work)await openWork(work);};
