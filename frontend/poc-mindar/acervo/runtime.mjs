@@ -6,6 +6,8 @@ import {PresentationClock,TrackedArtwork,paintingEnvelope,nativePoseEnvelope} fr
 import {createArtwork} from '../estudos/art-scene.mjs?v=20261201-motion2';
 import {createAnchoredPresentation} from './anchor-placement.mjs';
 import {getPaintingMotion} from './painting-motion.mjs?v=20261201-motion2';
+import {ModelRequest} from './model-request.mjs?v=20261201-monuments3';
+import {animateThinker,addBabelPeople} from './monument-details.mjs?v=20261201-monuments3';
 import {startCameraVideo,TrackingHealth} from './camera-source.mjs?v=20261201-tracking4';
 
 export function disposeObject(object) {
@@ -39,7 +41,9 @@ export async function createModel(work) {
   if(work.model.renderer==='painting')return createPainting(work);
   const loader=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
   const gltf=await loader.loadAsync(work.model.localPath);
-  const source=gltf.scene;source.traverse(node=>{if(node.isSkinnedMesh)node.frustumCulled=false;});source.updateMatrixWorld(true);
+  let source=gltf.scene;
+  const thinker=work.model.motion==='contemplate'?animateThinker(source):null;if(thinker)source=thinker.group;
+  source.traverse(node=>{if(node.isSkinnedMesh)node.frustumCulled=false;});source.updateMatrixWorld(true);
   const box=new THREE.Box3().setFromObject(source),dim=box.getSize(new THREE.Vector3());
   const extent=Math.max(dim.x,dim.y,dim.z);
   if(!Number.isFinite(extent)||extent<=0){disposeObject(source);throw new Error('Dimensões inválidas no modelo.');}
@@ -49,20 +53,22 @@ export async function createModel(work) {
   const group=new THREE.Group();group.add(normalized);
   group.rotation.y=work.model.initialYaw||0;
   const initialYaw=group.rotation.y;
+  const crowd=work.model.people?addBabelPeople(normalized):null;if(crowd)group.add(crowd.group);
   const clips=work.model.clip?gltf.animations.filter(clip=>clip.name===work.model.clip):gltf.animations;
   const clock=new PresentationClock({motion:clips.length?'none':work.model.motion||'sway',duration:clips.length?Math.max(...clips.map(clip=>clip.duration)):12});
   const mixer=gltf.animations.length?new THREE.AnimationMixer(source):null;
   const actions=clips.map(clip=>mixer.clipAction(clip).setLoop(THREE.LoopRepeat,Infinity));
   let disposed=false;
-  function apply(){group.rotation.y=initialYaw+clock.sample().yaw;}
+  function apply(){group.rotation.y=initialYaw+clock.sample().yaw;thinker?.update(clock.time);crowd?.update(clock.time);}
   function applyNativePose(){if(!mixer)return;const weight=work.model.fadeNativePose?nativePoseEnvelope(clock.time,clock.duration):1;actions.forEach(a=>a.setEffectiveWeight(weight));mixer.setTime(clock.time);mixer.update(0);}
-  const art={group,height:dim.y*scale,depth:dim.z*scale,clock,
+  const art={group,height:dim.y*scale,depth:dim.z*scale,clock,presentationInfo:thinker?.info||crowd?.info||null,
     reset(playing=false){
       clock.reset(playing);
       if(mixer){actions.forEach(a=>a.reset().play());applyNativePose();}
       apply();
     },
     setPlaying(value){clock.playing=value;},
+    seek(time){clock.time=Math.max(0,Math.min(clock.duration,Number(time)||0));applyNativePose();apply();},
     update(delta){if(disposed)return;clock.update(delta);if(clock.playing)applyNativePose();apply();},
     dispose(){if(disposed)return;disposed=true;mixer?.stopAllAction();mixer?.uncacheRoot(source);disposeObject(source);group.removeFromParent();}
   };
@@ -115,7 +121,7 @@ export async function createViewer(container,work) {
 export class AcervoARSession {
   constructor({container,works,targetPath,onStatus=()=>{},onFound=()=>{},onLost=()=>{},createAR=null}) {
     Object.assign(this,{container,works,targetPath,onStatus,onFound,onLost,createAR});
-    this.cancelled=false;this.tracked=[];this.ar=null;this.paused=false;this.placements=new Map();this.savedSettings=new Map();this.loadGeneration=0;
+    this.cancelled=false;this.tracked=[];this.ar=null;this.paused=false;this.placements=new Map();this.savedSettings=new Map();this.modelRequest=new ModelRequest();
   }
   async start() {
     const {MindARThree}=await import('mindar-image-three');if(this.cancelled)return;
@@ -161,30 +167,26 @@ export class AcervoARSession {
       ar.renderer.render(ar.scene,ar.camera);
     });this.onStatus('Iniciando reconhecimento…');
   }
-  async loadRecognizedModel(work,anchor,tracked){
-    const generation=++this.loadGeneration;
-    // Recognition starts before downloads. Keep only the current model in memory.
-    for(const [index,other] of this.tracked.entries()){
-      if(other===tracked||!other.art)continue;
-      const id=this.works[index].id,placement=this.placements.get(id);
-      if(placement){this.savedSettings.set(id,{scale:placement.scale,orientation:placement.orientation});placement.dispose();this.placements.delete(id);}
-      other.art.dispose();other.art=null;
-    }
-    this.onStatus('Imagem reconhecida. Carregando '+work.titles['pt-BR']+'…');
-    let art,placement;
-    try{
-      art=await createModel(work);
-      if(this.cancelled||generation!==this.loadGeneration){art.dispose();return;}
-      placement=createAnchoredPresentation(art,work);const saved=this.savedSettings.get(work.id);
+  loadRecognizedModel(work,anchor,tracked){
+    return this.modelRequest.request(work.id,()=>{
+      // Keep the download on brief target loss; release the previous artwork.
+      for(const [index,other] of this.tracked.entries()){
+        if(other===tracked||!other.art)continue;
+        const id=this.works[index].id,placement=this.placements.get(id);
+        if(placement){this.savedSettings.set(id,{scale:placement.scale,orientation:placement.orientation});placement.dispose();this.placements.delete(id);}
+        other.art.dispose();other.art=null;
+      }
+      this.onStatus('Imagem reconhecida. Carregando '+work.titles['pt-BR']+'…');
+      return createModel(work);
+    },art=>{
+      const placement=createAnchoredPresentation(art,work),saved=this.savedSettings.get(work.id);
       if(saved){placement.setScale(saved.scale);placement.setOrientation(saved.orientation);}
       this.placements.set(work.id,placement);anchor.group.add(placement.group);tracked.attach(art);
       if(tracked.visible){this.onFound(work,true);this.onStatus('Obra reconhecida');}
-    }catch(error){
-      if(this.cancelled||generation!==this.loadGeneration)return;
-      placement?.dispose();this.placements.delete(work.id);art?.dispose();
+    },error=>{
       console.warn(work.id,error);
       if(tracked.visible)this.onStatus('Imagem reconhecida, mas o modelo não carregou. Encerre a câmera e tente novamente.');
-    }
+    });
   }
   getPresentationSettings(id){const p=this.placements.get(id);return p?{scale:p.scale,orientation:p.orientation}:null;}
   setScale(id,value){return this.placements.get(id)?.setScale(value);}
@@ -196,7 +198,7 @@ export class AcervoARSession {
     ar.video?.srcObject?.getTracks().forEach(track=>track.stop());ar.video?.remove();
   }
   async stop(){
-    if(this.cancelled)return;this.cancelled=true;this.loadGeneration++;clearInterval(this.healthTimer);this.removeWorkerError?.();
+    if(this.cancelled)return;this.cancelled=true;this.modelRequest.dispose();clearInterval(this.healthTimer);this.removeWorkerError?.();
     if(this.ar){this.ar.renderer.setAnimationLoop(null);await this.releaseCamera();this.ar.renderer.dispose();this.ar.cssRenderer.domElement.remove();}
     this.tracked.forEach(t=>t.dispose());this.tracked=[];this.placements.forEach(p=>p.dispose());this.placements.clear();this.container.replaceChildren();
   }

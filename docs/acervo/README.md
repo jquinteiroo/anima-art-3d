@@ -16,8 +16,8 @@ No celular, use HTTPS. O endereço localhost do computador não abre o aplicativ
 | 1 | A Grande Onda de Kanagawa | Pinturas | Relevo e movimento da galeria original |
 | 2 | Íris | Pinturas | Relevo e movimento da galeria original |
 | 3 | A Aula de Dança | Pinturas | Relevo e movimento da galeria original |
-| 4 | A Torre de Babel | Monumentos e Esculturas | Giro; paleta de pedra, ocre e terracota |
-| 5 | O Pensador | Monumentos e Esculturas | Giro com a pose da escultura preservada |
+| 4 | A Torre de Babel | Monumentos e Esculturas | Giro, paleta de pedra, ocre e terracota, e 24 trabalhadores |
+| 5 | O Pensador | Monumentos e Esculturas | Respiração e movimento da cabeça, retornando à pose original |
 | 6 | Torre Eiffel | Monumentos e Esculturas | Balanço flexível de 4 segundos |
 | 7 | Estátua da Liberdade | Monumentos e Esculturas | Pose original → braços abertos → giro → retorno, em 16 segundos |
 
@@ -25,7 +25,7 @@ No celular, use HTTPS. O endereço localhost do computador não abre o aplicativ
 
 As quatro pinturas reaproveitam a fábrica `estudos/art-scene.mjs`, utilizada pela galeria original. Uma apresentação de 16 segundos parte da imagem plana, introduz relevo e movimento gradualmente e retorna à imagem plana antes de repetir. Não se tratam de reconstruções completas em 3D.
 
-Babel e O Pensador usam o giro de apresentação já aprovado. Eiffel usa o clip Balanco_Mole, com transição de peso para partir da posição neutra e retornar a ela a cada ciclo. Liberdade usa exclusivamente o arquivo `liberdade-inicio-original.glb` aprovado, baseado no STL enviado pelo usuário: a pose inicial mantém tocha erguida e livro junto ao corpo, depois abre os braços, gira e retorna. O runtime usa a duração real de cada clip, sem acrescentar outro giro ao modelo.
+Babel usa o giro de apresentação e grupos de trabalhadores para sugerir escala. O Pensador usa um ciclo interpretativo de 12 segundos: respiração e movimento da cabeça, com pés e apoio fixos e retorno à pose original. Eiffel usa o clip Balanco_Mole, com transição de peso para partir da posição neutra e retornar a ela a cada ciclo. Liberdade usa exclusivamente o arquivo `liberdade-inicio-original.glb` aprovado, baseado no STL enviado pelo usuário: a pose inicial mantém tocha erguida e livro junto ao corpo, depois abre os braços, gira e retorna. O runtime usa a duração real de cada clip, sem acrescentar outro giro ao modelo.
 
 Cada reconhecimento reinicia no tempo zero. Perder a imagem interrompe e restaura a apresentação; o botão Pose original restaura também a câmera da prévia.
 
@@ -204,3 +204,16 @@ A câmera agora usa início explícito do vídeo (muted/playsinline e play), agu
 `acervo/diagnostico-reconhecimento.html` testa o detector/tracker real e a mesma AcervoARSession da galeria. O teste completo substitui somente a fonte da câmera por vídeo de referência gerado localmente. Não acessa câmera nem envia suas imagens. Inclui paisagem640×480 e retrato480×640, reconhecimento das oito imagens e carregamento dos quatro modelos e quatro pinturas. Os relatórios `validacao-detector-2026-12-01.json`, `validacao-sessao-paisagem-2026-12-01.json` e `validacao-sessao-retrato-2026-12-01.json` registram8/8. A rodada em retrato confirma zero modelos antes do vídeo e apenas um modelo residente a cada reconhecimento. Esses testes rodam no navegador do computador, não no Safari do iPhone.
 
 Execute `node --test tests/acervo.test.mjs tests/anchor-placement.test.mjs tests/painting-motion.test.mjs tests/camera-source.test.mjs`:25 testes passaram. Os novos casos verificam início explícito do vídeo, liberação da câmera em erro/cancelamento, identificação de travamento e chegada tardia do modelo a partir da pose original. Próxima validação física: abrir o link atualizado no Safari, usar as imagens completas de `acervo/alvos.html` em outra tela e confirmar reconhecimento e animação no aparelho.
+
+
+## Babel, Pensador e carregamento da Liberdade — 1 de dezembro de 2026
+
+Após os ajustes de câmera, o usuário confirmou bom funcionamento no Safari do iPhone e informou que somente a Liberdade era reconhecida sem aparecer. Foi corrigida uma corrida no carregamento: perder e reencontrar o mesmo alvo durante um download reiniciava a requisição e invalidava o resultado anterior. `ModelRequest` compartilha a requisição pendente para a mesma obra, descarta resultados de obras substituídas e libera o resultado se a sessão for encerrada. O teste simula 50 reaquisições antes da conclusão e exige um único carregamento seguido de exibição. O modelo original da Liberdade, seus materiais e seu clip de 16 segundos não foram substituídos. A correção ainda precisa ser confirmada no aparelho que apresentou a falha.
+
+Babel ganhou 24 figuras humanas tridimensionais em oito grupos, com cores de roupa e oito caminhantes. As figuras são apoiadas no terreno por raycast e usam duas malhas instanciadas, evitando dezenas de chamadas de desenho adicionais. O ciclo retorna às posições iniciais. Sua altura é aproximadamente 1/20 da altura visual da torre: proporção ilustrativa para leitura de escala, sem atribuir dimensão histórica ao edifício imaginário. A geometria arquitetônica de AlvaroL permanece uma interpretação do tema, não uma reprodução fiel do painel de Bruegel.
+
+O Pensador ganhou respiração e um leve giro/inclinação da cabeça em 12 segundos, sem o giro completo da escultura. A malha do scan é convertida para atributos Float32 antes de aplicar transformações, inclusive quando o arquivo usa atributos quantizados/intercalados. Pés, rocha e regiões inferiores permanecem fixos. Normais acompanham o giro da cabeça. O início, o fim e o comando Pose original restauram os vértices e normais originais. A ficha identifica essa ação como interpretação animada do projeto.
+
+Abra `acervo/revisao-monumentos.html` para observar Babel, Pensador e Liberdade com reprodução e seleção de tempo. O método seek também atualiza os clips nativos quando a apresentação está pausada. O botão Verificar os três modelos e poses usa a mesma fábrica da câmera e da galeria, renderiza imagens reais WebGL de 400×400 e verifica visibilidade, mudança durante a animação e retorno ao primeiro quadro. `validacao-monumentos-2026-12-01.json` registra os três aprovados com diferença máxima RGB zero entre início e fim. `validacao-sessao-monumentos-2026-12-01.json` registra os oito alvos reconhecidos com modelos carregados na sessão de vídeo em retrato, mantendo um modelo residente por vez. Esses ensaios usam vídeo de referência gerado no computador e não substituem a confirmação no iPhone.
+
+Execute `node --test tests/acervo.test.mjs tests/anchor-placement.test.mjs tests/camera-source.test.mjs tests/painting-motion.test.mjs tests/model-request.test.mjs tests/monument-motion.test.mjs`: os 31 testes passaram. A branch de trabalho e de envio continua `feature/acervo-3d`; não há merge em master.

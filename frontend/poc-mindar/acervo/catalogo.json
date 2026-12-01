@@ -575,14 +575,15 @@
         ],
         "initialYaw": 0,
         "note": {
-          "pt-BR": "Interpretação arquitetônica livre do tema de Babel, por AlvaroL. Modelo simplificado e comprimido, com normais reconstruídas e paleta de pedra, ocre e terracota adicionada nesta apresentação. As cores são uma interpretação visual, não uma reconstrução histórica.",
-          "en-US": "A freely interpreted Babel building by AlvaroL. Simplified and compressed model with rebuilt normals and a stone, ochre and terracotta palette added for this presentation. These colors are a visual interpretation rather than a historical reconstruction."
+          "pt-BR": "Interpretação arquitetônica livre do tema de Babel, por AlvaroL. Modelo simplificado e comprimido, com normais reconstruídas e paleta de pedra, ocre e terracota adicionada nesta apresentação. As cores são uma interpretação visual, não uma reconstrução histórica. Grupos de trabalhadores animados foram acrescentados para sugerir escala e atividade. A proporção é ilustrativa: a torre imaginária não tem uma altura histórica comprovada.",
+          "en-US": "A freely interpreted Babel building by AlvaroL. Simplified and compressed model with rebuilt normals and a stone, ochre and terracotta palette added for this presentation. These colors are a visual interpretation rather than a historical reconstruction. Animated groups of workers were added to suggest scale and activity. Their proportions are illustrative: the imaginary tower has no established historical height."
         },
         "triangles": 306800,
         "previewShadows": true,
         "colorTreatment": "Pedra, ocre e terracota; cores de apresentação adicionadas ao modelo",
         "arScale": 1,
-        "arOrientation": "upright"
+        "arOrientation": "upright",
+        "people": true
       },
       "collectionId": "monumentos"
     },
@@ -619,8 +620,8 @@
         "en-US": "The tension of a muscular, inward-looking body makes thought feel physical. The figure began as part of The Gates of Hell and later became an independent sculpture."
       },
       "context": {
-        "pt-BR": "Rodin concebeu a figura por volta de 1880 para a parte superior da Porta do Inferno, conjunto inspirado na Divina Comédia de Dante. Inicialmente chamada O Poeta, ela representava Dante refletindo sobre a cena abaixo. Ao ser apresentada isoladamente, em 1888, passou a circular como uma obra autônoma. A figura reúne duas forças: a energia sugerida pelos músculos e a imobilidade de alguém concentrado em pensar. O olhar pode acompanhar essa tensão pelo tronco curvado, pelas mãos e pelo apoio do corpo na rocha. No início do século XX, o tema ganhou escala monumental: a ficha S.01295 do Musée Rodin registra concepção em 1903 e fundição em 1904. Existem diversas fundições, em diferentes tamanhos e museus. Por isso, data de concepção, data da ampliação e data de uma fundição não são equivalentes. No aplicativo, a escultura pode ser observada de vários lados enquanto sua pose permanece preservada, destacando a relação entre volume, equilíbrio e expressão.",
-        "en-US": "Rodin conceived the figure around 1880 for the upper part of The Gates of Hell, an ensemble inspired by Dante's Divine Comedy. Initially titled The Poet, it represented Dante reflecting on the scene below. Exhibited separately in 1888, it developed an independent identity. The figure combines two forces: the energy suggested by its muscles and the stillness of someone absorbed in thought. Follow that tension through the bent torso, the hands and the body's support on the rock. In the early twentieth century, it gained monumental scale: Musée Rodin record S.01295 lists conception in 1903 and casting in 1904. Numerous casts exist in different sizes and collections. A date of conception, a date of enlargement and the date of a particular bronze casting therefore describe different events. In the app, visitors can inspect the sculpture from several sides while its pose remains unchanged, exploring how volume, balance and expression work together."
+        "pt-BR": "Rodin concebeu a figura por volta de 1880 para a parte superior da Porta do Inferno, conjunto inspirado na Divina Comédia de Dante. Inicialmente chamada O Poeta, ela representava Dante refletindo sobre a cena abaixo. Ao ser apresentada isoladamente, em 1888, passou a circular como uma obra autônoma. A figura reúne duas forças: a energia sugerida pelos músculos e a imobilidade de alguém concentrado em pensar. O olhar pode acompanhar essa tensão pelo tronco curvado, pelas mãos e pelo apoio do corpo na rocha. No início do século XX, o tema ganhou escala monumental: a ficha S.01295 do Musée Rodin registra concepção em 1903 e fundição em 1904. Existem diversas fundições, em diferentes tamanhos e museus. Por isso, data de concepção, data da ampliação e data de uma fundição não são equivalentes. No aplicativo, a escultura pode ser observada de vários lados com uma animação interpretativa de respiração e movimento da cabeça que parte e retorna à pose original, destacando a relação entre volume, equilíbrio e expressão.",
+        "en-US": "Rodin conceived the figure around 1880 for the upper part of The Gates of Hell, an ensemble inspired by Dante's Divine Comedy. Initially titled The Poet, it represented Dante reflecting on the scene below. Exhibited separately in 1888, it developed an independent identity. The figure combines two forces: the energy suggested by its muscles and the stillness of someone absorbed in thought. Follow that tension through the bent torso, the hands and the body's support on the rock. In the early twentieth century, it gained monumental scale: Musée Rodin record S.01295 lists conception in 1903 and casting in 1904. Numerous casts exist in different sizes and collections. A date of conception, a date of enlargement and the date of a particular bronze casting therefore describe different events. In the app, visitors can inspect the sculpture from several sides with an interpretive animation of breathing and head movement that starts and ends in its original pose, exploring how volume, balance and expression work together."
       },
       "curiosities": [
         {
@@ -698,17 +699,17 @@
         "localPath": "./models/acervo/pensador.glb",
         "bytes": 794268,
         "localStatus": "ready",
-        "motion": "turn",
+        "motion": "contemplate",
         "limitedView": false,
         "camera": [
-          1.1,
-          0.8,
-          1.9
+          0.82,
+          0.6,
+          1.45
         ],
         "initialYaw": 0,
         "note": {
-          "pt-BR": "Escaneamento Rigsters na Ny Carlsberg Glyptotek, Copenhague, 2017. A fotografia de reconhecimento mostra outra fundição, no jardim do Musée Rodin em Paris, em 2013.",
-          "en-US": "Rigsters scan from the Ny Carlsberg Glyptotek, Copenhagen, 2017. The tracking photograph shows a different cast in the Musée Rodin garden, Paris, in 2013."
+          "pt-BR": "Escaneamento Rigsters na Ny Carlsberg Glyptotek, Copenhague, 2017. A fotografia de reconhecimento mostra outra fundição, no jardim do Musée Rodin em Paris, em 2013. Nesta apresentação, respira e move levemente a cabeça antes de retornar à pose original. É uma interpretação animada do escaneamento, não uma ação documentada por Rodin.",
+          "en-US": "Rigsters scan from the Ny Carlsberg Glyptotek, Copenhagen, 2017. The tracking photograph shows a different cast in the Musée Rodin garden, Paris, in 2013. In this presentation it breathes and gently moves its head before returning to the original pose. This is an animated interpretation of the scan, not an action documented by Rodin."
         },
         "arScale": 1,
         "arOrientation": "upright"

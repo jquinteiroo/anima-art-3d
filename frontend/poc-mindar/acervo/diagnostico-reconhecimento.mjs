@@ -1,7 +1,7 @@
 import 'mindar-image-three';
 import {C as Controller} from './vendor/controller-mGt1s8dJ.js';
 import {MindARThree} from 'mindar-image-three';
-import {AcervoARSession} from './runtime.mjs?v=20261201-tracking4';
+import {AcervoARSession} from './runtime.mjs?v=20261201-monuments3';
 const $=id=>document.getElementById(id),canvas=$('input'),ctx=canvas.getContext('2d');
 const timeout=(promise,label,ms=30000)=>new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(new Error('Tempo esgotado: '+label)),ms);promise.then(value=>{clearTimeout(timer);resolve(value);},error=>{clearTimeout(timer);reject(error);});});
 $('run').onclick=async()=>{

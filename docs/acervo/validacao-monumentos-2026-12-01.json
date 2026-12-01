@@ -1,0 +1,54 @@
+{
+  "checkedOn": "2026-12-01T20:46:16.923Z",
+  "mode": "actual-WebGL-frames",
+  "works": [
+    {
+      "id": "babel",
+      "visiblePixels": 75646,
+      "motionPixels": 37811,
+      "originalPoseClosure": {
+        "changedPixels": 0,
+        "maxRGBDifference": 0
+      },
+      "presentation": {
+        "people": 24,
+        "height": 0.0175,
+        "scale": "Proporção ilustrativa, sem altura histórica atribuída à torre",
+        "drawCalls": 2
+      },
+      "passed": true
+    },
+    {
+      "id": "pensador",
+      "visiblePixels": 66266,
+      "motionPixels": 14128,
+      "originalPoseClosure": {
+        "changedPixels": 0,
+        "maxRGBDifference": 0
+      },
+      "presentation": {
+        "animation": "Respirar e olhar ao redor",
+        "vertices": 28436
+      },
+      "passed": true
+    },
+    {
+      "id": "liberdade",
+      "visiblePixels": 15389,
+      "motionPixels": 14293,
+      "originalPoseClosure": {
+        "changedPixels": 0,
+        "maxRGBDifference": 0
+      },
+      "presentation": null,
+      "passed": true
+    }
+  ],
+  "sourceSha256": {
+    "acervo/monument-motion.mjs": "c663ca58b27bc7d994a17c5f41c5ceeea58281d749b33f1c213b8901f233e08e",
+    "acervo/monument-details.mjs": "e2baf2f9f4450affce808e4990b0cbf1588bc7c98271bbb47d5c1ce7bc3c61bf",
+    "acervo/model-request.mjs": "94350a662b44bba4d5a0ec3e75ab7b5eb876cba736e8c6753232cb4467e9252c"
+  },
+  "sourceHashNormalization": "UTF-8 with LF line endings",
+  "scope": "Frames WebGL no navegador do computador; não constitui confirmação física no Safari do iPhone."
+}
