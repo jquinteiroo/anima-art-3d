@@ -3,7 +3,7 @@ import {field} from './fields.mjs';
 
 // Fábrica compartilhada entre a prévia e as âncoras MindAR.
 // Largura = 1 unidade, frente = +Z. Não altera a imagem original.
-export async function createArtwork(work,{height=null,segments=150}={}){
+export async function createArtwork(work,{height=null,segments=150,motionDefinition=null}={}){
   const texture=await new THREE.TextureLoader().loadAsync(new URL('./assets/'+work.file,import.meta.url).href);
   texture.colorSpace=THREE.SRGBColorSpace;
   texture.anisotropy=4;
@@ -18,12 +18,12 @@ export async function createArtwork(work,{height=null,segments=150}={}){
     const px=Math.min(source.width-1,Math.round(x*(source.width-1)));
     const py=Math.min(source.height-1,Math.round(y*(source.height-1)));
     const p=(py*source.width+px)*4;
-    data.set(field(work.id,x,y,[pixels[p]/255,pixels[p+1]/255,pixels[p+2]/255]),i*4);
+    data.set((motionDefinition?.field||field)(work.id,x,y,[pixels[p]/255,pixels[p+1]/255,pixels[p+2]/255]),i*4);
   }
   geometry.setAttribute('aField',new THREE.BufferAttribute(data,4));
   // O culling usa a caixa da geometria original; a malha animada pode sair dela.
   const uniforms={uTime:{value:0},uMotion:{value:.8},uDepth:{value:1},uOriginal:{value:0}};
-  const movement={
+  const movement=motionDefinition?.shader||{
     onda:`
       float swell=sin(t*.82);
       dx = aField.y*(.012*swell + .003*sin(t*1.64+uv.y*8.0))
@@ -62,7 +62,7 @@ export async function createArtwork(work,{height=null,segments=150}={}){
       transformed.z += (aField.x*uDepth + dz*uMotion*uDepth)*enabledEffect;
     `);
   };
-  material.customProgramCacheKey=()=>work.id;
+  material.customProgramCacheKey=()=>work.id+':'+(motionDefinition?.id||'legacy');
   const mesh=new THREE.Mesh(geometry,material);mesh.frustumCulled=false;
   const group=new THREE.Group();group.add(mesh);
   return {

@@ -3,8 +3,9 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {MeshoptDecoder} from './vendor/meshopt_decoder.mjs';
 import {PresentationClock,TrackedArtwork,paintingEnvelope,nativePoseEnvelope} from './presentation.mjs';
-import {createArtwork} from '../estudos/art-scene.mjs';
+import {createArtwork} from '../estudos/art-scene.mjs?v=20261201-motion2';
 import {createAnchoredPresentation} from './anchor-placement.mjs';
+import {getPaintingMotion} from './painting-motion.mjs?v=20261201-motion2';
 
 export function disposeObject(object) {
   const geometry=new Set(),materials=new Set(),textures=new Set();
@@ -19,7 +20,7 @@ export function disposeObject(object) {
 }
 
 async function createPainting(work) {
-  const painting=await createArtwork({id:work.model.fieldId,file:work.model.fieldId+'.jpg'},{segments:120});
+  const painting=await createArtwork({id:work.model.fieldId,file:work.model.fieldId+'.jpg'},{segments:120,motionDefinition:getPaintingMotion(work.model.fieldId,work.model.motionProfile)});
   const group=new THREE.Group();painting.group.position.y=painting.height*.5;group.add(painting.group);
   const clock=new PresentationClock({duration:16,motion:'none'});
   let disposed=false;

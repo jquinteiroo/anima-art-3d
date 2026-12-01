@@ -1,0 +1,210 @@
+{
+  "createdAt": "2026-12-01T13:17:09.260Z",
+  "renderer": "Actual WebGL frames using the gallery createModel factory",
+  "renderSize": [
+    400,
+    360
+  ],
+  "pixelChangeThreshold": 12,
+  "steadyTimes": [
+    4,
+    6,
+    8,
+    10,
+    12
+  ],
+  "cameraTest": false,
+  "works": [
+    {
+      "id": "campo",
+      "title": "Campo de Trigo com Ciprestes",
+      "profile": "expressive-v1",
+      "programs": {
+        "before": {
+          "program": "campo:legacy",
+          "fieldSum": 72559.05530531077
+        },
+        "after": {
+          "program": "campo:expressive-v1",
+          "fieldSum": 71776.33882334446
+        }
+      },
+      "legacy": {
+        "changedPercent": 30.705294476655478,
+        "meanRGBDifference": 8.832674702471802
+      },
+      "current": {
+        "changedPercent": 54.09063167531279,
+        "meanRGBDifference": 15.611392533821686
+      },
+      "originalPoseClosure": {
+        "changedPercent": 0,
+        "meanRGBDifference": 0,
+        "maxRGBDifference": 0
+      },
+      "sameFrameDifferenceFromLegacy": 203,
+      "fixedRegions": {
+        "montanhas": {
+          "sourceRegion": [
+            0.3,
+            0.59,
+            0.57,
+            0.64
+          ],
+          "changedPercent": 0,
+          "meanRGBDifference": 0,
+          "maxRGBDifference": 0
+        }
+      }
+    },
+    {
+      "id": "onda",
+      "title": "A Grande Onda de Kanagawa",
+      "profile": "expressive-v1",
+      "programs": {
+        "before": {
+          "program": "onda:legacy",
+          "fieldSum": 44582.64950623035
+        },
+        "after": {
+          "program": "onda:expressive-v1",
+          "fieldSum": 43161.2562565197
+        }
+      },
+      "legacy": {
+        "changedPercent": 24.466437897556077,
+        "meanRGBDifference": 11.392439459881526
+      },
+      "current": {
+        "changedPercent": 28.91990291262136,
+        "meanRGBDifference": 14.660593125767162
+      },
+      "originalPoseClosure": {
+        "changedPercent": 0,
+        "meanRGBDifference": 0,
+        "maxRGBDifference": 0
+      },
+      "sameFrameDifferenceFromLegacy": 229,
+      "fixedRegions": {
+        "fuji": {
+          "sourceRegion": [
+            0.56,
+            0.63,
+            0.615,
+            0.695
+          ],
+          "changedPercent": 0,
+          "meanRGBDifference": 0.017094017094017096,
+          "maxRGBDifference": 1
+        }
+      }
+    },
+    {
+      "id": "iris",
+      "title": "Íris",
+      "profile": "legacy",
+      "programs": {
+        "before": {
+          "program": "iris:legacy",
+          "fieldSum": 30946.20714989297
+        },
+        "after": {
+          "program": "iris:legacy",
+          "fieldSum": 30946.20714989297
+        }
+      },
+      "legacy": {
+        "changedPercent": 19.32008995502249,
+        "meanRGBDifference": 5.682051474262726
+      },
+      "current": {
+        "changedPercent": 19.32008995502249,
+        "meanRGBDifference": 5.682051474262726
+      },
+      "originalPoseClosure": {
+        "changedPercent": 0,
+        "meanRGBDifference": 0,
+        "maxRGBDifference": 0
+      },
+      "sameFrameDifferenceFromLegacy": 0,
+      "fixedRegions": {}
+    },
+    {
+      "id": "danca",
+      "title": "A Aula de Dança",
+      "profile": "expressive-v1",
+      "programs": {
+        "before": {
+          "program": "danca:legacy",
+          "fieldSum": 22320.52443910846
+        },
+        "after": {
+          "program": "danca:expressive-v1",
+          "fieldSum": 18158.730493381685
+        }
+      },
+      "legacy": {
+        "changedPercent": 2.0416171224732462,
+        "meanRGBDifference": 0.8338198573127243
+      },
+      "current": {
+        "changedPercent": 10.863555291319857,
+        "meanRGBDifference": 3.7964070550931286
+      },
+      "originalPoseClosure": {
+        "changedPercent": 0,
+        "meanRGBDifference": 0,
+        "maxRGBDifference": 0
+      },
+      "sameFrameDifferenceFromLegacy": 197,
+      "fixedRegions": {
+        "rosto": {
+          "sourceRegion": [
+            0.3,
+            0.31,
+            0.425,
+            0.44
+          ],
+          "changedPercent": 0,
+          "meanRGBDifference": 0,
+          "maxRGBDifference": 0
+        },
+        "pes": {
+          "sourceRegion": [
+            0.255,
+            0.91,
+            0.44,
+            0.98
+          ],
+          "changedPercent": 0,
+          "meanRGBDifference": 0,
+          "maxRGBDifference": 0
+        }
+      }
+    }
+  ],
+  "sourceSha256": {
+    "acervo/painting-motion.mjs": "6bdb63e0c9609a98f3ab36ef338cb8cd6333e25b67c9995f9e43c78bec5e4184",
+    "estudos/art-scene.mjs": "987b3c87422b4491a9c40be6803d129ce5935ca9c687a862903f771f1a280f92"
+  },
+  "selectedProfiles": {
+    "campo": "expressive-v1",
+    "onda": "expressive-v1",
+    "iris": "legacy",
+    "danca": "expressive-v1"
+  },
+  "visualInspection": {
+    "reviewedPhases": [
+      4,
+      8,
+      12
+    ],
+    "notes": [
+      "Comparação anterior/atual e fases diferentes inspecionadas no navegador.",
+      "Ponta do cipreste suavizada após a primeira revisão visual.",
+      "Íris permanece no perfil aprovado.",
+      "O teste de câmera física continua pendente."
+    ]
+  },
+  "sourceHashNormalization": "UTF-8 with LF line endings"
+}

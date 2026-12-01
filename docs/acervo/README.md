@@ -161,7 +161,7 @@ Three0.160.0, MindAR1.2.5 e MeshoptDecoder1.2.0 continuam locais em `acervo/vend
 
 ## Validação e limites
 
-Execute `node --test tests/acervo.test.mjs`. Os testes verificam reinício, pausa, fechamento de ciclos, envelope de relevo, envelope da pose neutra, duração dos clips, descarte, catálogo, abas, arquivos locais e correspondência dos alvos. As prévias e os clips foram conferidos no navegador; o teste físico de reconhecimento das oito obras, desempenho e permissões em iPhone/Android ainda depende de aparelho real.
+Execute `node --test tests/acervo.test.mjs tests/anchor-placement.test.mjs tests/painting-motion.test.mjs`. Os testes verificam reinício, pausa, fechamento de ciclos, envelope de relevo, envelope da pose neutra, duração dos clips, descarte, catálogo, abas, arquivos locais e correspondência dos alvos. As prévias e os clips foram conferidos no navegador; o teste físico de reconhecimento das oito obras, desempenho e permissões em iPhone/Android ainda depende de aparelho real.
 
 O reconhecimento desta experiência usa MindAR. O experimento acadêmico ORB/MobileNet permanece separado.
 
@@ -173,6 +173,23 @@ A Eiffel inicia em escala2,5×. O controle Tamanho permite0,5× a4× nos monumen
 
 Para observar a torre inteira, afaste o celular e mova-o devagar, mantendo a foto no enquadramento. Se usar papel sobre uma mesa, selecione Deitada na mesa. Os ajustes permanecem durante a mesma visita; Recomeçar restaura a pose da animação e preserva tamanho/orientação. Uma nova visita usa os valores padrão. A validação física no celular continua necessária.
 
-Referências de implementação: [âncoras Three.js no MindAR1.2.5](https://github.com/hiukim/mind-ar-js/blob/v1.2.5/src/image-target/three.js), [configuração de rastreamento](https://hiukim.github.io/mind-ar-js-doc/quick-start/tracking-config/). Execute `node --test tests/acervo.test.mjs tests/anchor-placement.test.mjs` para validar também posicionamento, escala e orientação.
+Referências de implementação: [âncoras Three.js no MindAR1.2.5](https://github.com/hiukim/mind-ar-js/blob/v1.2.5/src/image-target/three.js), [configuração de rastreamento](https://hiukim.github.io/mind-ar-js-doc/quick-start/tracking-config/). Execute `node --test tests/acervo.test.mjs tests/anchor-placement.test.mjs tests/painting-motion.test.mjs` para validar também posicionamento, escala e orientação.
 
 O botão Recolher reduz o painel a um título discreto durante a exploração; Controles volta a mostrar tamanho, orientação, pausa e reinício. O teste de integração visual usa uma âncora simulada sem solicitar câmera; ele não substitui a validação física do rastreamento em um celular.
+
+## Revisão das pinturas em movimento — 01/12/2026
+
+A seleção ativa usa o perfil expressive-v1 em Campo de Trigo com Ciprestes, Grande Onda e Aula de Dança. Íris permanece no perfil anterior aprovado, sem alteração de máscara ou shader. A fábrica compartilhada aceita o novo perfil como opção; a galeria anterior continua usando os movimentos anteriores.
+
+- Campo: vento mais visível no trigo, céu e copa dos ciprestes, com horizonte estável e ponta do cipreste suavizada na borda da imagem.
+- Grande Onda: crista, mar e barco em ritmos distintos; região de referência do monte Fuji estável.
+- Aula de Dança: ondulação mais visível dos tutus e pequeno gesto de braço; rosto e pés da figura em primeiro plano permanecem estáveis. Não é uma dança esquelética completa.
+- Íris: comparação no mesmo instante resulta em diferença zero em relação à versão aprovada.
+
+Abra `frontend/poc-mindar/acervo/revisao-pinturas.html` por HTTP, ou use Comparar animações das pinturas na Área de testes. A página usa a mesma função createModel da galeria e da experiência com câmera. Selecione a obra, reproduza, pause ou escolha4/8/12 segundos. Verificar as quatro animações renderiza quadros reais WebGL de400×360 pixels na mesma câmera, mede variações de4 a12 segundos (fora da entrada/saída) e compara o início e o fim do ciclo.
+
+Evidência salva: `validacao-pinturas-2026-12-01.json` e `validacao-pinturas-2026-12-01.png`. A alteração média de pixels entre instantes aumentou de30,71% para54,09% em Campo, de24,47% para28,92% na Onda e de2,04% para10,86% em Dança. Íris manteve19,32% nas duas versões. Percentuais usam limiar de12 níveis por canal no retângulo da pintura; são comparação de intensidade, não uma nota de qualidade. As fases4/8/12 segundos também foram inspecionadas visualmente. A pose final foi idêntica à original nas quatro obras. Nas regiões de teste, rosto e pés da bailarina e montanhas de Campo tiveram diferença zero; Fuji variou no máximo1 nível de cor.
+
+Durante a revisão foi detectado o reaproveitamento de módulos antigos pelo cache. Os módulos alterados receberam a versão de carregamento20261201-motion2, e o catálogo é buscado sem cache. O relatório registra a identidade dos programas anterior/atual para evitar comparar duas cópias da versão antiga. Os testes verificam hashes normalizados dos shaders e da fábrica contra a evidência salva: mudanças nesses arquivos exigem nova comparação visual.
+
+Os vinte testes incluem máscaras, regiões estáveis, bordas, Íris preservada, retorno à pose original, evidência WebGL, ancoragem e reconhecimento. As cenas foram verificadas no navegador; captura física da câmera e desempenho em diferentes celulares ainda precisam ser conferidos em aparelhos reais.

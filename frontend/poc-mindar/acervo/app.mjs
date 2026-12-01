@@ -47,7 +47,7 @@ async function openWork(work){
   if(!$('work-dialog').open)$('work-dialog').showModal();
   if(!work.model.available){onlineViewer(work);return;}
   try{
-    const {createViewer}=await import('./runtime.mjs');if(generation!==viewerGeneration)return;
+    const {createViewer}=await import('./runtime.mjs?v=20261201-motion2');if(generation!==viewerGeneration)return;
     $('model-view').replaceChildren();const created=await createViewer($('model-view'),work);
     if(generation!==viewerGeneration){created.dispose();return;}viewer=created;$('play-model').disabled=false;$('reset-model').disabled=false;
     $('model-caption').textContent=work.model.renderer==='painting'?text('Arraste para observar o relevo. A apresentação começa e termina na imagem original.','Drag to explore depth. The presentation starts and ends with the original image.'):work.model.limitedView?text('Arraste para observar a profundidade. O ângulo é limitado para preservar o cenário.','Drag to explore depth. The viewing angle is limited to preserve the scene.'):text('Arraste para observar. A apresentação começa na pose original.','Drag to explore. The presentation starts from the original pose.');
@@ -83,7 +83,7 @@ async function startAR(){
   $('ar-pause').textContent=text('Pausar','Pause');
   const generation=++sessionGeneration;$('ar-view').hidden=false;document.body.classList.add('camera-open');$('ar-info').hidden=true;
   try{
-    const {AcervoARSession}=await import('./runtime.mjs');if(generation!==sessionGeneration)return;
+    const {AcervoARSession}=await import('./runtime.mjs?v=20261201-motion2');if(generation!==sessionGeneration)return;
     const created=new AcervoARSession({container:$('camera'),works,targetPath:catalog.targetPath,
       onStatus:message=>{if(generation===sessionGeneration)$('ar-status').textContent=message;},
       onFound:(work,hasModel)=>{if(generation!==sessionGeneration)return;recognized=work;$('ar-info').hidden=false;$('ar-title').textContent=work.titles[lang];$('ar-description').textContent=work.shortDescription[lang];syncPlacementControls(work,hasModel);$('ar-model-note').textContent=hasModel?text('Preso à imagem. Mova o celular devagar, mantendo a referência visível.','Anchored to the image. Move your phone slowly while keeping the reference visible.'):text('Imagem reconhecida. O modelo local está em preparação; a visualização online está disponível na ficha.','Image recognized. The local model is being prepared; the online viewer is available in the artwork details.');$('ar-status').textContent=text('Obra reconhecida','Artwork recognized');},
@@ -107,7 +107,7 @@ for(const key of ['pinturas','monumentos']){
 }
 
 try{
-  const response=await fetch('./acervo/catalogo.json');if(!response.ok)throw Error('O catálogo não pôde ser carregado.');
+  const response=await fetch('./acervo/catalogo.json',{cache:'no-store'});if(!response.ok)throw Error('O catálogo não pôde ser carregado.');
   catalog=await response.json();works=catalog.artworks;
   await Promise.all(works.map(async w=>{w.model.available=w.model.renderer==='painting'?await exists(w.image.path):await exists(w.model.localPath);}));renderCards();
 }catch(error){$('cards').textContent=String(error.message||error);}

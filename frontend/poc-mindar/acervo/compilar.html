@@ -2,7 +2,7 @@
 import {Compiler} from "./vendor/mindar-image.prod.js";
 const button=document.getElementById('compile'),status=document.getElementById('status'),progress=document.getElementById('progress');
 button.onclick=async()=>{button.disabled=true;document.getElementById('download').hidden=true;try{
- const catalog=await (await fetch('./catalogo.json')).json();status.textContent='Carregando as oito imagens…';
+ const catalog=await (await fetch('./catalogo.json',{cache:'no-store'})).json();status.textContent='Carregando as oito imagens…';
  const images=await Promise.all(catalog.artworks.map(async work=>{const image=new Image();image.src=new URL(work.image.path,new URL('../',location.href));await image.decode();return image;}));
  const compiler=new Compiler();
  await compiler.compileImageTargets(images,value=>{progress.value=value;status.textContent='Preparando reconhecimento: '+Math.round(value)+'%';});
