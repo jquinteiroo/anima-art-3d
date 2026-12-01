@@ -21,6 +21,7 @@ export class TrackedArtwork {
     this.art=art;this.onFound=onFound;this.onLost=onLost;this.visible=false;this.disposed=false;
   }
   found() { if(this.disposed)return;this.visible=true;this.art?.reset(true);this.onFound(); }
+  attach(art) { if(this.disposed){art.dispose();return false;}this.art=art;art.reset(this.visible);return true; }
   lost() { if(this.disposed)return;this.visible=false;this.art?.reset(false);this.onLost(); }
   update(delta, paused=false) { if(!this.disposed && this.visible && !paused)this.art?.update(delta); }
   dispose() { if(this.disposed)return;this.disposed=true;this.visible=false;this.art?.dispose(); }

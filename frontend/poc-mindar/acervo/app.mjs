@@ -83,7 +83,7 @@ async function startAR(){
   $('ar-pause').textContent=text('Pausar','Pause');
   const generation=++sessionGeneration;$('ar-view').hidden=false;document.body.classList.add('camera-open');$('ar-info').hidden=true;
   try{
-    const {AcervoARSession}=await import('./runtime.mjs?v=20261201-motion2');if(generation!==sessionGeneration)return;
+    const {AcervoARSession}=await import('./runtime.mjs?v=20261201-tracking4');if(generation!==sessionGeneration)return;
     const created=new AcervoARSession({container:$('camera'),works,targetPath:catalog.targetPath,
       onStatus:message=>{if(generation===sessionGeneration)$('ar-status').textContent=message;},
       onFound:(work,hasModel)=>{if(generation!==sessionGeneration)return;recognized=work;$('ar-info').hidden=false;$('ar-title').textContent=work.titles[lang];$('ar-description').textContent=work.shortDescription[lang];syncPlacementControls(work,hasModel);$('ar-model-note').textContent=hasModel?text('Preso à imagem. Mova o celular devagar, mantendo a referência visível.','Anchored to the image. Move your phone slowly while keeping the reference visible.'):text('Imagem reconhecida. O modelo local está em preparação; a visualização online está disponível na ficha.','Image recognized. The local model is being prepared; the online viewer is available in the artwork details.');$('ar-status').textContent=text('Obra reconhecida','Artwork recognized');},

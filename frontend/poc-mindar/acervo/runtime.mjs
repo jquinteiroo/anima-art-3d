@@ -2,10 +2,11 @@ import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {MeshoptDecoder} from './vendor/meshopt_decoder.mjs';
-import {PresentationClock,TrackedArtwork,paintingEnvelope,nativePoseEnvelope} from './presentation.mjs';
+import {PresentationClock,TrackedArtwork,paintingEnvelope,nativePoseEnvelope} from './presentation.mjs?v=20261201-tracking4';
 import {createArtwork} from '../estudos/art-scene.mjs?v=20261201-motion2';
 import {createAnchoredPresentation} from './anchor-placement.mjs';
 import {getPaintingMotion} from './painting-motion.mjs?v=20261201-motion2';
+import {startCameraVideo,TrackingHealth} from './camera-source.mjs?v=20261201-tracking4';
 
 export function disposeObject(object) {
   const geometry=new Set(),materials=new Set(),textures=new Set();
@@ -112,43 +113,91 @@ export async function createViewer(container,work) {
 }
 
 export class AcervoARSession {
-  constructor({container,works,targetPath,onStatus=()=>{},onFound=()=>{},onLost=()=>{}}) {
-    Object.assign(this,{container,works,targetPath,onStatus,onFound,onLost});
-    this.cancelled=false;this.tracked=[];this.ar=null;this.paused=false;this.placements=new Map();
+  constructor({container,works,targetPath,onStatus=()=>{},onFound=()=>{},onLost=()=>{},createAR=null}) {
+    Object.assign(this,{container,works,targetPath,onStatus,onFound,onLost,createAR});
+    this.cancelled=false;this.tracked=[];this.ar=null;this.paused=false;this.placements=new Map();this.savedSettings=new Map();this.loadGeneration=0;
   }
   async start() {
     const {MindARThree}=await import('mindar-image-three');if(this.cancelled)return;
-    const ar=this.ar=new MindARThree({container:this.container,imageTargetSrc:this.targetPath,maxTrack:1,uiLoading:'no',uiScanning:'no'});
+    const session=this;
+    class CameraAR extends MindARThree{
+      async _startVideo(){this.video=await startCameraVideo(this.container,{isCancelled:()=>session.cancelled});}
+    }
+    const options={container:this.container,imageTargetSrc:this.targetPath,maxTrack:1,warmupTolerance:2,missTolerance:8,uiLoading:'no',uiScanning:'no'};
+    const ar=this.ar=this.createAR?await this.createAR(options):new CameraAR(options);
     ar.renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5));ar.renderer.outputColorSpace=THREE.SRGBColorSpace;lights(ar.scene);
     for(const work of this.works){
-      this.onStatus('Preparando '+work.titles['pt-BR']+'…');
-      let art=null;
-      if(work.model.available){
-        try{art=await createModel(work);}catch(error){console.warn(work.id,error);}
-      }
-      if(this.cancelled){art?.dispose();return;}
       const anchor=ar.addAnchor(work.targetIndex);
-      if(art){const placement=createAnchoredPresentation(art,work);this.placements.set(work.id,placement);anchor.group.add(placement.group);}
-      const tracked=new TrackedArtwork(art,{onFound:()=>this.onFound(work,Boolean(art)),onLost:()=>this.onLost(work)});
+      const tracked=new TrackedArtwork(null,{onFound:()=>{
+        this.onFound(work,Boolean(tracked.art));
+        if(work.model.available&&!tracked.art)void this.loadRecognizedModel(work,anchor,tracked);
+      },onLost:()=>this.onLost(work)});
       this.tracked.push(tracked);anchor.onTargetFound=()=>tracked.found();anchor.onTargetLost=()=>tracked.lost();
     }
-    if(this.cancelled)return;
     this.onStatus('Abrindo câmera…');await ar.start();
-    if(this.cancelled){await ar.stop();return;}
+    if(this.cancelled){await this.releaseCamera();return;}
+    this.health=new TrackingHealth();
+    const onUpdate=ar.controller.onUpdate;
+    ar.controller.onUpdate=event=>{
+      if(this.cancelled)return;
+      if(event.type==='processDone'){
+        this.health.frame(performance.now());
+        if(this.health.processed===1&&!this.tracked.some(tracked=>tracked.visible))this.onStatus('Câmera ativa. Enquadre uma das imagens da coleção.');
+      }
+      onUpdate?.(event);
+    };
+    const workerError=()=>this.onStatus('O reconhecimento foi interrompido. Encerre a câmera e abra novamente.');
+    ar.controller.worker.addEventListener('error',workerError);this.removeWorkerError=()=>ar.controller?.worker.removeEventListener('error',workerError);
+    this.healthTimer=setInterval(()=>{
+      if(this.cancelled)return;
+      const problem=this.health.sample(performance.now(),ar.video.currentTime,document.hidden);
+      if(problem==='video-stalled')this.onStatus('O vídeo da câmera parou. Encerre e abra a câmera novamente.');
+      else if(problem==='detector-stalled')this.onStatus('O reconhecimento parou de processar. Encerre e abra a câmera novamente.');
+    },1500);
     let previous=performance.now();
     ar.renderer.setAnimationLoop(stamp=>{
       if(this.cancelled)return;const dt=Math.min(.08,Math.max(0,(stamp-previous)/1000));previous=stamp;
       for(const tracked of this.tracked)tracked.update(dt,this.paused||document.hidden);
       ar.renderer.render(ar.scene,ar.camera);
-    });if(!this.tracked.some(tracked=>tracked.visible))this.onStatus('Enquadre uma das imagens da coleção.');
+    });this.onStatus('Iniciando reconhecimento…');
+  }
+  async loadRecognizedModel(work,anchor,tracked){
+    const generation=++this.loadGeneration;
+    // Recognition starts before downloads. Keep only the current model in memory.
+    for(const [index,other] of this.tracked.entries()){
+      if(other===tracked||!other.art)continue;
+      const id=this.works[index].id,placement=this.placements.get(id);
+      if(placement){this.savedSettings.set(id,{scale:placement.scale,orientation:placement.orientation});placement.dispose();this.placements.delete(id);}
+      other.art.dispose();other.art=null;
+    }
+    this.onStatus('Imagem reconhecida. Carregando '+work.titles['pt-BR']+'…');
+    let art,placement;
+    try{
+      art=await createModel(work);
+      if(this.cancelled||generation!==this.loadGeneration){art.dispose();return;}
+      placement=createAnchoredPresentation(art,work);const saved=this.savedSettings.get(work.id);
+      if(saved){placement.setScale(saved.scale);placement.setOrientation(saved.orientation);}
+      this.placements.set(work.id,placement);anchor.group.add(placement.group);tracked.attach(art);
+      if(tracked.visible){this.onFound(work,true);this.onStatus('Obra reconhecida');}
+    }catch(error){
+      if(this.cancelled||generation!==this.loadGeneration)return;
+      placement?.dispose();this.placements.delete(work.id);art?.dispose();
+      console.warn(work.id,error);
+      if(tracked.visible)this.onStatus('Imagem reconhecida, mas o modelo não carregou. Encerre a câmera e tente novamente.');
+    }
   }
   getPresentationSettings(id){const p=this.placements.get(id);return p?{scale:p.scale,orientation:p.orientation}:null;}
   setScale(id,value){return this.placements.get(id)?.setScale(value);}
   setOrientation(id,value){return this.placements.get(id)?.setOrientation(value);}
   restart(){for(const tracked of this.tracked)if(tracked.visible)tracked.found();}
+  async releaseCamera(){
+    const ar=this.ar;if(!ar)return;
+    ar.controller?.stopProcessVideo();ar.controller?.dispose();ar.controller?.worker.terminate();
+    ar.video?.srcObject?.getTracks().forEach(track=>track.stop());ar.video?.remove();
+  }
   async stop(){
-    if(this.cancelled)return;this.cancelled=true;
-    if(this.ar){this.ar.renderer.setAnimationLoop(null);try{await this.ar.stop();}catch(error){console.warn(error);}this.ar.renderer.dispose();}
+    if(this.cancelled)return;this.cancelled=true;this.loadGeneration++;clearInterval(this.healthTimer);this.removeWorkerError?.();
+    if(this.ar){this.ar.renderer.setAnimationLoop(null);await this.releaseCamera();this.ar.renderer.dispose();this.ar.cssRenderer.domElement.remove();}
     this.tracked.forEach(t=>t.dispose());this.tracked=[];this.placements.forEach(p=>p.dispose());this.placements.clear();this.container.replaceChildren();
   }
 }

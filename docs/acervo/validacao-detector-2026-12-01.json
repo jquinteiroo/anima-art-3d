@@ -1,0 +1,123 @@
+{
+  "checkedOn": "2026-12-01T20:09:07.108Z",
+  "input": [
+    640,
+    480
+  ],
+  "works": [
+    {
+      "id": "campo",
+      "targetIndex": 0,
+      "features": 432,
+      "matched": true,
+      "tracked": {
+        "points": 4,
+        "updated": true
+      }
+    },
+    {
+      "id": "onda",
+      "targetIndex": 1,
+      "features": 252,
+      "matched": true,
+      "tracked": {
+        "points": 15,
+        "updated": true
+      }
+    },
+    {
+      "id": "iris",
+      "targetIndex": 2,
+      "features": 337,
+      "matched": true,
+      "tracked": {
+        "points": 21,
+        "updated": true
+      }
+    },
+    {
+      "id": "danca",
+      "targetIndex": 3,
+      "features": 301,
+      "matched": true,
+      "tracked": {
+        "points": 23,
+        "updated": true
+      }
+    },
+    {
+      "id": "babel",
+      "targetIndex": 4,
+      "features": 397,
+      "matched": true,
+      "tracked": {
+        "points": 20,
+        "updated": true
+      }
+    },
+    {
+      "id": "pensador",
+      "targetIndex": 5,
+      "features": 196,
+      "matched": true,
+      "tracked": {
+        "points": 15,
+        "updated": true
+      }
+    },
+    {
+      "id": "eiffel",
+      "targetIndex": 6,
+      "features": 193,
+      "matched": true,
+      "tracked": {
+        "points": 12,
+        "updated": true
+      }
+    },
+    {
+      "id": "liberdade",
+      "targetIndex": 7,
+      "features": 131,
+      "matched": true,
+      "tracked": {
+        "points": 13,
+        "updated": true
+      }
+    }
+  ],
+  "dimensions": [
+    [
+      471,
+      369
+    ],
+    [
+      730,
+      520
+    ],
+    [
+      1084,
+      860
+    ],
+    [
+      500,
+      500
+    ],
+    [
+      1280,
+      937
+    ],
+    [
+      416,
+      600
+    ],
+    [
+      1280,
+      800
+    ],
+    [
+      1002,
+      1536
+    ]
+  ]
+}

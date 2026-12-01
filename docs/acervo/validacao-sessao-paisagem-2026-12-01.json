@@ -1,0 +1,462 @@
+{
+  "checkedOn": "2026-12-01T20:14:52.931Z",
+  "mode": "reference-video-with-local-models",
+  "works": [
+    {
+      "id": "campo",
+      "recognized": true,
+      "hasModel": true,
+      "elapsedMs": 317,
+      "frames": 15,
+      "trackingStates": [
+        {
+          "showing": true,
+          "isTracking": true,
+          "trackCount": 3,
+          "trackMiss": 0
+        },
+        {
+          "showing": false,
+          "isTracking": false,
+          "trackCount": 0,
+          "trackMiss": 0
+        },
+        {
+          "showing": false,
+          "isTracking": false,
+          "trackCount": 0,
+          "trackMiss": 0
+        },
+        {
+          "showing": false,
+          "isTracking": false,
+          "trackCount": 0,
+          "trackMiss": 0
+        },
+        {
+          "showing": false,
+          "isTracking": false,
+          "trackCount": 0,
+          "trackMiss": 0
+        },
+        {
+          "showing": false,
+          "isTracking": false,
+          "trackCount": 0,
+          "trackMiss": 0
+        },
+        {
+          "showing": false,
+          "isTracking": false,
+          "trackCount": 0,
+          "trackMiss": 0
+        },
+        {
+          "showing": false,
+          "isTracking": false,
+          "trackCount": 0,
+          "trackMiss": 0
+        }
+      ]
+    },
+    {
+      "id": "onda",
+      "recognized": true,
+      "hasModel": true,
+      "elapsedMs": 211,
+      "frames": 9,
+      "trackingStates": [
+        {
+          "showing": false,
+          "isTracking": false,
+          "trackCount": 0,
+          "trackMiss": 9
+        },
+        {
+          "showing": true,
+          "isTracking": true,
+          "trackCount": 3,
+          "trackMiss": 0
+        },
+        {
+          "showing": false,
+          "isTracking": false,
+          "trackCount": 0,
+          "trackMiss": 0
+        },
+        {
+          "showing": false,
+          "isTracking": false,
+          "trackCount": 0,
+          "trackMiss": 0
+        },
+        {
+          "showing": false,
+          "isTracking": false,
+          "trackCount": 0,
+          "trackMiss": 0
+        },
+        {
+          "showing": false,
+          "isTracking": false,
+          "trackCount": 0,
+          "trackMiss": 0
+        },
+        {
+          "showing": false,
+          "isTracking": false,
+          "trackCount": 0,
+          "trackMiss": 0
+        },
+        {
+          "showing": false,
+          "isTracking": false,
+          "trackCount": 0,
+          "trackMiss": 0
+        }
+      ]
+    },
+    {
+      "id": "iris",
+      "recognized": true,
+      "hasModel": true,
+      "elapsedMs": 202,
+      "frames": 10,
+      "trackingStates": [
+        {
+          "showing": false,
+          "isTracking": false,
+          "trackCount": 0,
+          "trackMiss": 9
+        },
+        {
+          "showing": false,
+          "isTracking": false,
+          "trackCount": 0,
+          "trackMiss": 9
+        },
+        {
+          "showing": true,
+          "isTracking": true,
+          "trackCount": 3,
+          "trackMiss": 0
+        },
+        {
+          "showing": false,
+          "isTracking": false,
+          "trackCount": 0,
+          "trackMiss": 0
+        },
+        {
+          "showing": false,
+          "isTracking": false,
+          "trackCount": 0,
+          "trackMiss": 0
+        },
+        {
+          "showing": false,
+          "isTracking": false,
+          "trackCount": 0,
+          "trackMiss": 0
+        },
+        {
+          "showing": false,
+          "isTracking": false,
+          "trackCount": 0,
+          "trackMiss": 0
+        },
+        {
+          "showing": false,
+          "isTracking": false,
+          "trackCount": 0,
+          "trackMiss": 0
+        }
+      ]
+    },
+    {
+      "id": "danca",
+      "recognized": true,
+      "hasModel": true,
+      "elapsedMs": 251,
+      "frames": 11,
+      "trackingStates": [
+        {
+          "showing": false,
+          "isTracking": false,
+          "trackCount": 0,
+          "trackMiss": 9
+        },
+        {
+          "showing": false,
+          "isTracking": false,
+          "trackCount": 0,
+          "trackMiss": 9
+        },
+        {
+          "showing": false,
+          "isTracking": false,
+          "trackCount": 0,
+          "trackMiss": 9
+        },
+        {
+          "showing": true,
+          "isTracking": true,
+          "trackCount": 3,
+          "trackMiss": 0
+        },
+        {
+          "showing": false,
+          "isTracking": false,
+          "trackCount": 0,
+          "trackMiss": 0
+        },
+        {
+          "showing": false,
+          "isTracking": false,
+          "trackCount": 0,
+          "trackMiss": 0
+        },
+        {
+          "showing": false,
+          "isTracking": false,
+          "trackCount": 0,
+          "trackMiss": 0
+        },
+        {
+          "showing": false,
+          "isTracking": false,
+          "trackCount": 0,
+          "trackMiss": 0
+        }
+      ]
+    },
+    {
+      "id": "babel",
+      "recognized": true,
+      "hasModel": true,
+      "elapsedMs": 374,
+      "frames": 14,
+      "trackingStates": [
+        {
+          "showing": false,
+          "isTracking": false,
+          "trackCount": 0,
+          "trackMiss": 9
+        },
+        {
+          "showing": false,
+          "isTracking": false,
+          "trackCount": 0,
+          "trackMiss": 9
+        },
+        {
+          "showing": false,
+          "isTracking": false,
+          "trackCount": 0,
+          "trackMiss": 9
+        },
+        {
+          "showing": false,
+          "isTracking": false,
+          "trackCount": 0,
+          "trackMiss": 9
+        },
+        {
+          "showing": true,
+          "isTracking": true,
+          "trackCount": 3,
+          "trackMiss": 0
+        },
+        {
+          "showing": false,
+          "isTracking": false,
+          "trackCount": 0,
+          "trackMiss": 0
+        },
+        {
+          "showing": false,
+          "isTracking": false,
+          "trackCount": 0,
+          "trackMiss": 0
+        },
+        {
+          "showing": false,
+          "isTracking": false,
+          "trackCount": 0,
+          "trackMiss": 0
+        }
+      ]
+    },
+    {
+      "id": "pensador",
+      "recognized": true,
+      "hasModel": true,
+      "elapsedMs": 275,
+      "frames": 13,
+      "trackingStates": [
+        {
+          "showing": false,
+          "isTracking": false,
+          "trackCount": 0,
+          "trackMiss": 9
+        },
+        {
+          "showing": false,
+          "isTracking": false,
+          "trackCount": 0,
+          "trackMiss": 9
+        },
+        {
+          "showing": false,
+          "isTracking": false,
+          "trackCount": 0,
+          "trackMiss": 9
+        },
+        {
+          "showing": false,
+          "isTracking": false,
+          "trackCount": 0,
+          "trackMiss": 9
+        },
+        {
+          "showing": false,
+          "isTracking": false,
+          "trackCount": 0,
+          "trackMiss": 9
+        },
+        {
+          "showing": true,
+          "isTracking": true,
+          "trackCount": 3,
+          "trackMiss": 0
+        },
+        {
+          "showing": false,
+          "isTracking": false,
+          "trackCount": 0,
+          "trackMiss": 0
+        },
+        {
+          "showing": false,
+          "isTracking": false,
+          "trackCount": 0,
+          "trackMiss": 0
+        }
+      ]
+    },
+    {
+      "id": "eiffel",
+      "recognized": true,
+      "hasModel": true,
+      "elapsedMs": 326,
+      "frames": 14,
+      "trackingStates": [
+        {
+          "showing": false,
+          "isTracking": false,
+          "trackCount": 0,
+          "trackMiss": 9
+        },
+        {
+          "showing": false,
+          "isTracking": false,
+          "trackCount": 0,
+          "trackMiss": 9
+        },
+        {
+          "showing": false,
+          "isTracking": false,
+          "trackCount": 0,
+          "trackMiss": 9
+        },
+        {
+          "showing": false,
+          "isTracking": false,
+          "trackCount": 0,
+          "trackMiss": 9
+        },
+        {
+          "showing": false,
+          "isTracking": false,
+          "trackCount": 0,
+          "trackMiss": 9
+        },
+        {
+          "showing": false,
+          "isTracking": false,
+          "trackCount": 0,
+          "trackMiss": 9
+        },
+        {
+          "showing": true,
+          "isTracking": true,
+          "trackCount": 3,
+          "trackMiss": 0
+        },
+        {
+          "showing": false,
+          "isTracking": false,
+          "trackCount": 0,
+          "trackMiss": 0
+        }
+      ]
+    },
+    {
+      "id": "liberdade",
+      "recognized": true,
+      "hasModel": true,
+      "elapsedMs": 474,
+      "frames": 20,
+      "trackingStates": [
+        {
+          "showing": false,
+          "isTracking": false,
+          "trackCount": 0,
+          "trackMiss": 9
+        },
+        {
+          "showing": false,
+          "isTracking": false,
+          "trackCount": 0,
+          "trackMiss": 9
+        },
+        {
+          "showing": false,
+          "isTracking": false,
+          "trackCount": 0,
+          "trackMiss": 9
+        },
+        {
+          "showing": false,
+          "isTracking": false,
+          "trackCount": 0,
+          "trackMiss": 9
+        },
+        {
+          "showing": false,
+          "isTracking": false,
+          "trackCount": 0,
+          "trackMiss": 9
+        },
+        {
+          "showing": false,
+          "isTracking": false,
+          "trackCount": 0,
+          "trackMiss": 9
+        },
+        {
+          "showing": false,
+          "isTracking": false,
+          "trackCount": 0,
+          "trackMiss": 9
+        },
+        {
+          "showing": true,
+          "isTracking": true,
+          "trackCount": 3,
+          "trackMiss": 0
+        }
+      ]
+    }
+  ]
+}
