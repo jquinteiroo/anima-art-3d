@@ -1,10 +1,11 @@
 {
-  "checkedOn": "2026-12-05T20:10:07.313Z",
+  "checkedOn": "2026-12-05T20:32:43.514Z",
   "id": "pisa",
-  "visible": {"pixels": 24346, "maxRGBDifference": 214},
-  "motion": {"pixels": 23953, "maxRGBDifference": 206},
-  "upright": {"pixels": 22362, "maxRGBDifference": 214},
+  "glbSha256": "d84cc92b7e54be343b00dc8f116cae81ae6715acdd4145980a29ab990b262f8b",
+  "visible": {"pixels": 20489, "maxRGBDifference": 213},
+  "motion": {"pixels": 16531, "maxRGBDifference": 213},
+  "secondPose": {"pixels": 16999, "maxRGBDifference": 214},
   "closure": {"pixels": 0, "maxRGBDifference": 0},
-  "duration": 8,
+  "duration": 6,
   "passed": true
 }

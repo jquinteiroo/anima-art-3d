@@ -13,8 +13,10 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[3]
 OUTPUT = ROOT / "frontend/poc-mindar/models/acervo/pisa.glb"
-DURATION = 8.0
+DURATION = 6.0
 LEAN_DEGREES = -4.0
+JOINT_COUNT = 16
+JOINT_STEP = .5
 
 
 class Mesh:
@@ -149,17 +151,20 @@ def build():
     return base,tower
 
 
-def angle(time):
-    keys=[(0,-4),(.8,-4),(2.4,-9),(4.4,.5),(6.1,-5.2),(7.4,-4),(8,-4)]
-    for (a,x),(b,y) in zip(keys[:-1],keys[1:]):
-        if time<=b:
-            t=max(0,min(1,(time-a)/(b-a)));t=t*t*(3-2*t)
-            return math.radians(x+(y-x)*t)
-    return math.radians(LEAN_DEGREES)
+def bone_rotation(j,time):
+    if j<4 or time<=.35 or time>=DURATION-.35:
+        return [0.,0.,0.,1.]
+    u=(time-.35)/(DURATION-.7)
+    edge=max(0.,min(1.,u/.14,(1-u)/.16));envelope=edge*edge*(3-2*edge)
+    phase=2*math.pi*1.85*u;lag=.10*(j-4)
+    z=.060*(.68+.32*j/(JOINT_COUNT-1))*envelope*(math.sin(phase-lag)+.18*math.sin(2*phase-lag))
+    x=.014*envelope*math.sin(phase-lag+.6)
+    return [math.cos(z/2)*math.sin(x/2),math.sin(z/2)*math.sin(x/2),math.sin(z/2)*math.cos(x/2),math.cos(z/2)*math.cos(x/2)]
 
 
 def export(base,tower):
     blob=bytearray();views=[];accessors=[]
+    lean=math.radians(LEAN_DEGREES);rotation=np.array([[math.cos(lean),-math.sin(lean),0],[math.sin(lean),math.cos(lean),0],[0,0,1]])
     def accessor(array,component,kind,target=None,bounds=False):
         while len(blob)%4:blob.append(0)
         view={'buffer':0,'byteOffset':len(blob),'byteLength':array.nbytes}
@@ -173,31 +178,51 @@ def export(base,tower):
         data=np.c_[np.array(mesh.positions,dtype='<f4'),np.array(mesh.normals,dtype='<f4')]
         _,first,inverse=np.unique(np.round(data,6),axis=0,return_index=True,return_inverse=True)
         exported_vertices+=len(first)
-        p=accessor(data[first,:3].astype('<f4'),5126,'VEC3',34962,True)
-        n=accessor(data[first,3:].astype('<f4'),5126,'VEC3',34962)
+        positions,normals=data[first,:3],data[first,3:]
+        if mesh is tower:positions=positions@rotation.T;normals=normals@rotation.T
+        p=accessor(positions.astype('<f4'),5126,'VEC3',34962,True)
+        n=accessor(normals.astype('<f4'),5126,'VEC3',34962)
+        attributes={'POSITION':p,'NORMAL':n}
+        if mesh is tower:
+            f=np.clip(data[first,1]/JOINT_STEP,0,JOINT_COUNT-1);low=np.floor(f).astype(int);high=np.minimum(low+1,JOINT_COUNT-1)
+            joints=np.zeros((len(first),4),dtype='u1');joints[:,0]=low;joints[:,1]=high
+            weights=np.zeros((len(first),4),dtype='<u2');weights[:,0]=np.rint((1-(f-low))*65535).astype('<u2');weights[:,1]=65535-weights[:,0]
+            joints[weights==0]=0
+            attributes['JOINTS_0']=accessor(joints,5121,'VEC4',34962)
+            attributes['WEIGHTS_0']=accessor(weights,5123,'VEC4',34962);accessors[-1]['normalized']=True
         faces=inverse[np.array(mesh.faces)];materials=np.array(mesh.materials)
         component,dtype=(5123,'<u2') if len(first)<65536 else (5125,'<u4')
         primitives=[]
         for material in sorted(set(mesh.materials)):
             index=accessor(faces[materials==material].astype(dtype).reshape(-1),component,'SCALAR',34963)
-            primitives.append({'attributes':{'POSITION':p,'NORMAL':n},'indices':index,'material':material})
+            primitives.append({'attributes':attributes,'indices':index,'material':material})
         meshes.append({'name':name,'primitives':primitives})
-    times=np.linspace(0,DURATION,241).astype('<f4')
-    rotations=np.array([[0,0,math.sin(angle(float(t))/2),math.cos(angle(float(t))/2)] for t in times],dtype='<f4')
-    rotations[-1]=rotations[0]
-    ti=accessor(times,5126,'SCALAR',bounds=True);qo=accessor(rotations,5126,'VEC4')
+    times=np.linspace(0,DURATION,181).astype('<f4');ti=accessor(times,5126,'SCALAR',bounds=True)
+    samplers=[];channels=[]
+    for j in range(4,JOINT_COUNT):
+        rotations=np.array([bone_rotation(j,float(t)) for t in times],dtype='<f4');rotations[-1]=rotations[0]
+        samplers.append({'input':ti,'output':accessor(rotations,5126,'VEC4'),'interpolation':'LINEAR'})
+        channels.append({'sampler':len(samplers)-1,'target':{'node':3+j,'path':'rotation'}})
+    inverse=np.tile(np.eye(4),(JOINT_COUNT,1,1));inverse[:,1,3]=-np.arange(JOINT_COUNT)*JOINT_STEP
+    unlean=np.eye(4);unlean[:3,:3]=rotation.T;inverse=inverse@unlean
+    inverse_accessor=accessor(inverse.transpose(0,2,1).astype('<f4').reshape(-1,16),5126,'MAT4')
+    lean=math.radians(LEAN_DEGREES)
+    nodes=[{'name':'Pedestal_imovel','mesh':0},
+           {'name':'Inclinacao_original','rotation':[0,0,math.sin(lean/2),math.cos(lean/2)],'children':[3]},
+           {'name':'Torre_de_Pisa','mesh':1,'skin':0}]
+    for j in range(JOINT_COUNT):
+        node={'name':f'Flexao_{j:02d}','translation':[0,JOINT_STEP if j else 0,0]}
+        if j<JOINT_COUNT-1:node['children']=[4+j]
+        nodes.append(node)
     colors=[(.82,.78,.67,1),(.94,.89,.78,1),(.66,.65,.59,1),(.13,.17,.15,1),(.43,.46,.38,1),(.26,.18,.075,1)]
     names=['Marmore','Cornijas_claras','Pedra_cinza','Rebaixos','Pedestal','Bronze_dos_sinos']
     doc={'asset':{'version':'2.0','generator':'Anima Art 3D - procedural Pisa',
                   'extras':{'interpretation':'Stylized architecture; original 4 degree lean; playful balance animation.',
                             'galleryLevels':6,'galleryColumns':180,'bellChamberColumns':12}},
-         'scene':0,'scenes':[{'name':'Pisa','nodes':[0,1]}],
-         'nodes':[{'name':'Pedestal_imovel','mesh':0},
-                  {'name':'Equilibrio_da_torre','rotation':rotations[0].tolist(),'children':[2]},
-                  {'name':'Torre_de_Pisa','mesh':1}],
+         'scene':0,'scenes':[{'name':'Pisa','nodes':[0,1,2]}],
+         'nodes':nodes,'skins':[{'name':'Flexao_elastica','inverseBindMatrices':inverse_accessor,'skeleton':3,'joints':list(range(3,3+JOINT_COUNT))}],
          'meshes':meshes,'materials':[{'name':name,'pbrMetallicRoughness':{'baseColorFactor':list(color),'metallicFactor':.6 if i==5 else 0,'roughnessFactor':.58 if i==5 else .85}} for i,(name,color) in enumerate(zip(names,colors))],
-         'animations':[{'name':'Equilibrio_de_Pisa','samplers':[{'input':ti,'output':qo,'interpolation':'LINEAR'}],
-                        'channels':[{'sampler':0,'target':{'node':1,'path':'rotation'}}]}],
+         'animations':[{'name':'Balanco_Elastico_Pisa','samplers':samplers,'channels':channels}],
          'buffers':[{'byteLength':len(blob)}],'bufferViews':views,'accessors':accessors}
     metadata=json.dumps(doc,separators=(',',':'),ensure_ascii=True).encode();metadata+=b' '*((-len(metadata))%4);blob+=b'\0'*((-len(blob))%4)
     glb=struct.pack('<III',0x46546c67,2,28+len(metadata)+len(blob))+struct.pack('<II',len(metadata),0x4e4f534a)+metadata+struct.pack('<II',len(blob),0x004e4942)+blob
@@ -205,7 +230,7 @@ def export(base,tower):
     report={'path':str(OUTPUT.relative_to(ROOT)).replace('\\','/'),'bytes':len(glb),
             'triangles':len(base.faces)+len(tower.faces),'vertices':exported_vertices,
             'sourceVertices':len(base.positions)+len(tower.positions),'sha256':hashlib.sha256(glb).hexdigest(),
-            'drawCalls':sum(len(mesh['primitives']) for mesh in meshes),'animation':'Equilibrio_de_Pisa','durationSeconds':DURATION,
+            'drawCalls':sum(len(mesh['primitives']) for mesh in meshes),'animation':'Balanco_Elastico_Pisa','durationSeconds':DURATION,'joints':JOINT_COUNT,
             'galleryColumns':180,'bellChamberColumns':12,'originalLeanDegrees':LEAN_DEGREES}
     (Path(__file__).parent/'pisa-modelo.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
     print(json.dumps(report,indent=2))

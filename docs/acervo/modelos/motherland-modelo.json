@@ -1,0 +1,27 @@
+{
+  "sourceFile": "the_motherland_calls.glb",
+  "sourceBytes": 69554424,
+  "sourceSha256": "823635696fb6d2f551b95a5d79fbdb50b3df738ec1a3c8ec843868ddc0d4695e",
+  "sourceTriangles": 1870898,
+  "sourceAttribution": {
+    "author": "Neo_minigan (https://sketchfab.com/neominigan)",
+    "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+    "source": "https://sketchfab.com/3d-models/the-motherland-calls-893bf47bc20b4d6d9b88a55c9d40dfe9",
+    "title": "The Motherland Calls"
+  },
+  "path": "frontend/poc-mindar/models/acervo/motherland.glb",
+  "bytes": 6909404,
+  "sha256": "cf0c27c42c9851e6d95a9167fad47e9187734aad50fa08e9bd7644d852c06e68",
+  "triangles": 180000,
+  "vertices": 90693,
+  "drawCalls": 1,
+  "originalTexture": [
+    8192,
+    8192
+  ],
+  "colourMode": "source photograph sampled into linear vertex colours; dense source kept intact",
+  "animation": "Gesto_de_Convocacao",
+  "durationSeconds": 10.0,
+  "fixedFeet": true,
+  "movingJoints": 5
+}

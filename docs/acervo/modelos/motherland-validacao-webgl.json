@@ -1,0 +1,11 @@
+{
+  "checkedOn": "2026-12-05T20:27:17.762Z",
+  "id": "motherland",
+  "glbSha256": "cf0c27c42c9851e6d95a9167fad47e9187734aad50fa08e9bd7644d852c06e68",
+  "visible": {"pixels": 14322, "maxRGBDifference": 224},
+  "motion": {"pixels": 4489, "maxRGBDifference": 223},
+  "secondPose": {"pixels": 4108, "maxRGBDifference": 215},
+  "closure": {"pixels": 0, "maxRGBDifference": 0},
+  "duration": 10,
+  "passed": true
+}

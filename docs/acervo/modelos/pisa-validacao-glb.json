@@ -2,7 +2,7 @@
   "uri": "pisa.glb",
   "mimeType": "model/gltf-binary",
   "validatorVersion": "2.0.0-dev.3.10",
-  "validatedAt": "2026-12-05T20:09:25.645Z",
+  "validatedAt": "2026-12-05T20:17:42.567Z",
   "issues": {
     "numErrors": 0,
     "numWarnings": 0,
@@ -19,20 +19,20 @@
         "pointer": "/buffers/0",
         "mimeType": "application/gltf-buffer",
         "storage": "glb",
-        "byteLength": 2805644
+        "byteLength": 3806468
       }
     ],
     "animationCount": 1,
     "materialCount": 6,
     "hasMorphTargets": false,
-    "hasSkins": false,
+    "hasSkins": true,
     "hasTextures": false,
     "hasDefaultScene": true,
     "drawCallCount": 7,
     "totalVertexCount": 405734,
     "totalTriangleCount": 70434,
     "maxUVs": 0,
-    "maxInfluences": 0,
-    "maxAttributes": 2
+    "maxInfluences": 4,
+    "maxAttributes": 4
   }
 }
