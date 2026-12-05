@@ -48,3 +48,13 @@ O importador verifica todos os roteiros contra o catálogo, exige os 16 arquivos
 `tests/narration-player.test.mjs` cobre seleção de idioma, interrupção de áudio, cancelamento enquanto carrega, falha de reprodução, compatibilidade com a leitura atual e correspondência dos 16 roteiros ao catálogo. A suíte completa passou com 37 testes. Depois da geração, testar os MP3s reais no navegador, inclusive reprodução no Safari após um toque, troca de idioma e fechamento da ficha.
 
 Referências oficiais: [Text to Speech](https://elevenlabs.io/docs/pt/eleven-creative/playground/text-to-speech), [criação de fala pela API](https://elevenlabs.io/docs/api-reference/text-to-speech/convert). A reprodução não usa API key nem faz novas chamadas ao ElevenLabs.
+
+## Narração durante o reconhecimento — 04/12/2026
+
+O painel da obra reconhecida oferece Ouvir/Pausar/Continuar narração, seleção Português/English e tempo decorrido, inclusive quando recolhido. O áudio usa os mesmos MP3s da ficha; a pausa conserva o arquivo e a posição. A animação tem comandos próprios, identificados como “Pausar animação” e “Recomeçar animação”. A ficha também passa a oferecer pausa e continuação.
+
+Perder a referência ou colocar a página em segundo plano pausa a narração. Ao reenquadrar a mesma obra, o visitante pode continuar do ponto anterior com um toque. Reconhecer outra obra, trocar de idioma, abrir a história ou encerrar a câmera libera o áudio anterior. A troca de idioma atualiza também o título e a descrição do painel e aguarda um novo toque para tocar o novo idioma. A chegada tardia do modelo 3D não reinicia o áudio.
+
+A suíte passou com 43 testes, incluindo interrupção de play pendente, pausa/continuação, troca de idioma, callbacks repetidos de reconhecimento e perda/retorno da referência. Na galeria real, com `acervo.html?test-input=reference-video`, o MindAR reconheceu referências fornecidas por um vídeo de teste, usando a sessão e os callbacks normais da aplicação. Foram verificados MP3s de Íris e Babel em português e inglês, pausa com o contador parado em 0:09 e retomada em 0:10, perda/retorno em 0:07, troca de obra, passagem à ficha e controles recolhidos em 390 × 844. Nenhum erro de console; há o aviso preexistente do Three.js sobre outputEncoding. O parâmetro de diagnóstico é opcional, mostra um seletor de imagens identificado como TESTE e não abre a câmera física. Sem esse parâmetro, a galeria usa a câmera normalmente.
+
+A reprodução física no Safari do iPhone ainda precisa ser conferida no aparelho. Nenhum áudio foi regenerado e nenhum crédito adicional foi consumido nesta alteração.

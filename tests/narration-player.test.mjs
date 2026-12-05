@@ -29,6 +29,26 @@ test('recorded audio failure is reported and does not silently switch the reques
 test('existing browser reading remains available while no ElevenLabs file has been generated',async()=>{
   const f=fixture();await f.player.play({context:work.context},'en-US');assert.equal(f.audios.length,0);assert.equal(f.spoken[0].text,'English text');assert.equal(f.spoken[0].lang,'en-US');f.spoken[0].onend();assert.equal(f.player.state,'idle');
 });
+
+test('pause and resume keep the same recorded audio and position',async()=>{
+  let plays=0;const f=fixture(()=>{plays++;return Promise.resolve();});
+  await f.player.toggle(work,'pt-BR');const audio=f.audios[0];audio.currentTime=18.5;
+  await f.player.toggle(work,'pt-BR');assert.equal(f.player.state,'paused');assert.equal(audio.currentTime,18.5);assert.ok(audio.src);
+  await f.player.toggle(work,'pt-BR');assert.equal(f.player.state,'playing');assert.equal(f.audios.length,1);assert.equal(audio.currentTime,18.5);assert.equal(plays,2);
+});
+
+test('pausing while loading ignores late playing events and rejected play promises',async()=>{
+  let reject;const f=fixture(()=>new Promise((_,r)=>reject=r));
+  const playing=f.player.play(work,'pt-BR');f.player.pause();f.audios[0].onplaying();
+  reject(new Error('AbortError'));await playing;assert.equal(f.player.state,'paused');assert.ok(f.player.audio);
+});
+
+test('switching language while resume is pending cannot restore the old narration',async()=>{
+  let resolve;let calls=0;const f=fixture(()=>++calls===2?new Promise(r=>resolve=r):Promise.resolve());
+  await f.player.play(work,'pt-BR');f.player.pause();const resuming=f.player.resume();
+  await f.player.play(work,'en-US');resolve();await resuming;
+  assert.equal(f.player.locale,'en-US');assert.equal(f.player.audio,f.audios[1]);assert.equal(f.audios[0].src,undefined);assert.equal(f.player.state,'playing');
+});
 test('the 16 bilingual scripts preserve the catalog text and ready audio refers to the verified bytes',async()=>{
   const root=new URL('../frontend/poc-mindar/',import.meta.url);
   const catalog=JSON.parse(await readFile(new URL('acervo/catalogo.json',root),'utf8'));

@@ -1,8 +1,11 @@
-import {NarrationPlayer,recordedNarrationSource} from './narration-player.mjs?v=20261204-audio1';
+import {NarrationPlayer,recordedNarrationSource} from './narration-player.mjs?v=20261204-ar-audio1';
+import {ARNarrationControls} from './ar-narration.mjs?v=20261204-ar-audio1';
 const $=id=>document.getElementById(id);
 const escape=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const text=(pt,en)=>lang==='pt-BR'?pt:en;
 let lang=localStorage.getItem('anima-art-language')||'pt-BR',catalog,works=[],current=null,viewer=null,viewerGeneration=0,session=null,sessionGeneration=0,recognized=null,selectedCollection='pinturas';
+let recognizedHasModel=false;
+const referenceVideoTest=new URLSearchParams(location.search).get('test-input')==='reference-video';
 if(!['pt-BR','en-US'].includes(lang))lang='pt-BR';
 $('language').value=lang;
 async function exists(path){try{const r=await fetch(path,{method:'HEAD',cache:'no-store'});return r.ok&&!(r.headers.get('content-type')||'').includes('text/html');}catch{return false;}}
@@ -22,9 +25,10 @@ function renderCards(){
 
 function narrationLabel(){return current&&recordedNarrationSource(current,lang)?text('Ouvir narração','Listen to narration'):text('Ouvir no aparelho','Listen on this device');}
 const narrationPlayer=new NarrationPlayer({onState:state=>{
-  $('speak').textContent=state==='loading'?text('Carregando áudio… · Cancelar','Loading audio… · Cancel'):state==='playing'?text('Parar narração','Stop narration'):narrationLabel();
+  $('speak').textContent=state==='loading'?text('Carregando áudio… · Pausar','Loading audio… · Pause'):state==='playing'?text('Pausar narração','Pause narration'):state==='paused'?text('Continuar narração','Resume narration'):narrationLabel();
   $('narration-status').textContent=state==='error'?text('O áudio não pôde ser reproduzido. Toque novamente para tentar.','The audio could not be played. Tap again to retry.'):'';
 }});
+const arNarration=new ARNarrationControls({root:$('ar-narration'),player:narrationPlayer,locale:lang,onLanguage:changeLanguage});
 function stopSpeech(){narrationPlayer.stop();}
 function storyContent(work){
   $('dialog-kicker').textContent=work.category[lang];$('work-meta').textContent=work.artist+' · '+work.shortDate;
@@ -69,7 +73,7 @@ function closeWork(){viewerGeneration++;viewer?.dispose();viewer=null;stopSpeech
 $('close-work').onclick=()=>$('work-dialog').close();$('work-dialog').addEventListener('close',closeWork);
 $('play-model').onclick=()=>{if(!viewer)return;const playing=!viewer.art.clock.playing;viewer.art.setPlaying(playing);$('play-model').textContent=playing?text('Pausar','Pause'):text('Reproduzir apresentação','Play presentation');};
 $('reset-model').onclick=()=>{if(viewer){viewer.reset();$('play-model').textContent=text('Reproduzir apresentação','Play presentation');}else{const iframe=$('model-view').querySelector('iframe');if(iframe)iframe.src=iframe.src;}};
-$('speak').onclick=()=>{if(!current)return;if(['playing','loading'].includes(narrationPlayer.state)){stopSpeech();return;}void narrationPlayer.play(current,lang);};
+$('speak').onclick=()=>{if(current)void narrationPlayer.toggle(current,lang);};
 
 function syncPlacementControls(work,hasModel){
   const enabled=hasModel&&work.model.renderer!=='painting';$('ar-placement-controls').hidden=!enabled;
@@ -83,28 +87,49 @@ $('ar-orientation').onchange=()=>{if(recognized)session?.setOrientation(recogniz
 
 async function startAR(){
   if(session)return;
-  if(!isSecureContext||!navigator.mediaDevices?.getUserMedia){notice(text('A câmera precisa de uma conexão segura','The camera needs a secure connection'),text('Abra a versão HTTPS no celular ou use localhost no computador.','Open an HTTPS version on your phone or localhost on your computer.'));return;}
+  if(!isSecureContext||(!referenceVideoTest&&!navigator.mediaDevices?.getUserMedia)){notice(text('A câmera precisa de uma conexão segura','The camera needs a secure connection'),text('Abra a versão HTTPS no celular ou use localhost no computador.','Open an HTTPS version on your phone or localhost on your computer.'));return;}
   if(!await exists(catalog.targetPath)){notice(text('Vamos preparar as imagens','Let’s prepare the images'),text('Os alvos desta coleção precisam ser compilados uma vez. A página de preparação usa as oito imagens locais.','The collection targets need to be compiled once. The preparation page uses the eight local images.'),true);return;}
   $('ar-info').classList.remove('compact');$('ar-collapse').textContent=text('Recolher','Collapse');$('ar-collapse').setAttribute('aria-expanded','true');
-  $('ar-pause').textContent=text('Pausar','Pause');
+  stopSpeech();$('ar-pause').textContent=text('Pausar animação','Pause animation');
   const generation=++sessionGeneration;$('ar-view').hidden=false;document.body.classList.add('camera-open');$('ar-info').hidden=true;
   try{
     const {AcervoARSession}=await import('./runtime.mjs?v=20261201-monuments3');if(generation!==sessionGeneration)return;
+    const createAR=referenceVideoTest?await (await import('./reference-video-test.mjs?v=20261204-ar-audio1')).referenceVideoFactory(works):undefined;
+    if(generation!==sessionGeneration)return;
     const created=new AcervoARSession({container:$('camera'),works,targetPath:catalog.targetPath,
+      ...(createAR?{createAR}:{}),
       onStatus:message=>{if(generation===sessionGeneration)$('ar-status').textContent=message;},
-      onFound:(work,hasModel)=>{if(generation!==sessionGeneration)return;recognized=work;$('ar-info').hidden=false;$('ar-title').textContent=work.titles[lang];$('ar-description').textContent=work.shortDescription[lang];syncPlacementControls(work,hasModel);$('ar-model-note').textContent=hasModel?text('Preso à imagem. Mova o celular devagar, mantendo a referência visível.','Anchored to the image. Move your phone slowly while keeping the reference visible.'):text('Imagem reconhecida. O modelo local está em preparação; a visualização online está disponível na ficha.','Image recognized. The local model is being prepared; the online viewer is available in the artwork details.');$('ar-status').textContent=text('Obra reconhecida','Artwork recognized');},
-      onLost:work=>{if(generation===sessionGeneration&&recognized?.id===work.id){recognized=null;$('ar-info').hidden=true;$('ar-status').textContent=text('Enquadre uma das imagens da coleção.','Frame one of the collection images.');}}});
+      onFound:(work,hasModel)=>{if(generation!==sessionGeneration)return;recognized=work;recognizedHasModel=hasModel;arNarration.found(work);$('ar-info').hidden=false;renderRecognizedWork();},
+      onLost:work=>{if(generation===sessionGeneration&&recognized?.id===work.id){arNarration.lost(work);recognized=null;$('ar-info').hidden=true;$('ar-status').textContent=text('Enquadre uma das imagens da coleção.','Frame one of the collection images.');}}});
     session=created;await created.start();if(generation!==sessionGeneration)await created.stop();
   }catch(error){if(generation!==sessionGeneration)return;console.warn(error);await stopAR();notice(text('Não foi possível abrir a câmera','Could not open the camera'),String(error.message||error));}
 }
-async function stopAR(){sessionGeneration++;const old=session;session=null;recognized=null;if(old)await old.stop();$('ar-view').hidden=true;document.body.classList.remove('camera-open');$('ar-info').hidden=true;}
+function renderRecognizedWork(){
+  if(!recognized)return;
+  $('ar-title').textContent=recognized.titles[lang];$('ar-description').textContent=recognized.shortDescription[lang];syncPlacementControls(recognized,recognizedHasModel);
+  $('ar-model-note').textContent=recognizedHasModel?text('Preso à imagem. Mova o celular devagar, mantendo a referência visível.','Anchored to the image. Move your phone slowly while keeping the reference visible.'):text('Imagem reconhecida. Preparando o modelo…','Image recognized. Preparing the model…');
+  $('ar-status').textContent=text('Obra reconhecida','Artwork recognized');
+}
+async function stopAR(){sessionGeneration++;const old=session;session=null;recognized=null;arNarration.stop();if(old)await old.stop();$('ar-view').hidden=true;document.body.classList.remove('camera-open');$('ar-info').hidden=true;}
 $('ar-collapse').onclick=()=>{const compact=$('ar-info').classList.toggle('compact');$('ar-collapse').textContent=compact?text('Controles','Controls'):text('Recolher','Collapse');$('ar-collapse').setAttribute('aria-expanded',String(!compact));};
 $('start-ar').onclick=()=>void startAR();$('exit-ar').onclick=()=>void stopAR();
-$('ar-restart').onclick=()=>session?.restart();$('ar-pause').onclick=()=>{if(session){session.paused=!session.paused;$('ar-pause').textContent=session.paused?text('Continuar','Continue'):text('Pausar','Pause');}};
+$('ar-restart').onclick=()=>session?.restart();$('ar-pause').onclick=()=>{if(session){session.paused=!session.paused;syncARLabels();}};
 $('ar-story').onclick=async()=>{const work=recognized;await stopAR();if(work)await openWork(work);};
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)session?.restart();});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)narrationPlayer.pause();else session?.restart();});
 window.addEventListener('pagehide',()=>{stopSpeech();viewer?.dispose();void stopAR();});
-$('language').onchange=()=>{lang=$('language').value;localStorage.setItem('anima-art-language',lang);document.documentElement.lang=lang;renderCards();if(current)storyContent(current);};
+function syncARLabels(){
+  $('ar-recognized').textContent=text('OBRA RECONHECIDA','ARTWORK RECOGNIZED');
+  $('ar-restart').textContent=text('Recomeçar animação','Restart animation');
+  $('ar-pause').textContent=session?.paused?text('Continuar animação','Resume animation'):text('Pausar animação','Pause animation');
+  $('ar-story').textContent=text('Ler história','Read story');$('exit-ar').textContent=text('Encerrar ×','Close ×');
+  $('ar-collapse').textContent=$('ar-info').classList.contains('compact')?text('Controles','Controls'):text('Recolher','Collapse');
+}
+function changeLanguage(value){
+  lang=value;$('language').value=lang;localStorage.setItem('anima-art-language',lang);document.documentElement.lang=lang;
+  arNarration.setLanguage(lang);renderCards();if(current)storyContent(current);renderRecognizedWork();syncARLabels();
+}
+$('language').onchange=()=>changeLanguage($('language').value);
+syncARLabels();
 
 for(const key of ['pinturas','monumentos']){
   const tab=$('collection-'+key);
