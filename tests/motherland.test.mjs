@@ -4,12 +4,26 @@ import {readFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {loadGLB,skinPose} from './helpers/glb.mjs';
 const asset=await loadGLB(new URL('../frontend/poc-mindar/models/acervo/motherland.glb',import.meta.url));
-test('Motherland retains source attribution and fits the optimized mobile budget',async()=>{
+test('Motherland retains attribution, original UVs and a detailed embedded 4K photograph',async()=>{
   const report=JSON.parse(await readFile(new URL('../docs/acervo/modelos/motherland-modelo.json',import.meta.url),'utf8'));
   assert.match(asset.doc.asset.extras.author,/Neo_minigan/);assert.match(asset.doc.asset.extras.license,/CC-BY-4.0/);
   assert.equal(createHash('sha256').update(asset.bytes).digest('hex'),report.sha256);
-  assert.ok(asset.bytes.length<7_500_000);assert.ok(report.triangles<=180000);assert.equal(report.drawCalls,1);
-  const primitive=asset.doc.meshes[0].primitives[0];assert.ok(asset.array(primitive.attributes.COLOR_0).every(Number.isFinite));
+  assert.ok(asset.bytes.length<14_000_000);assert.ok(report.triangles<=180000);assert.equal(report.drawCalls,1);
+  const primitive=asset.doc.meshes[0].primitives[0],uv=asset.array(primitive.attributes.TEXCOORD_0);
+  assert.equal(primitive.attributes.COLOR_0,undefined,'vertex colours must not replace the original photograph');
+  assert.equal(uv.length,asset.doc.accessors[primitive.attributes.POSITION].count*2);assert.ok(uv.every(Number.isFinite));
+  const material=asset.doc.materials[primitive.material],texture=asset.doc.textures[material.pbrMetallicRoughness.baseColorTexture.index],image=asset.doc.images[texture.source];
+  assert.ok(material.extensions.KHR_materials_unlit,'preserve the source scan’s baked lighting');assert.equal(image.mimeType,'image/jpeg');
+  const view=asset.doc.bufferViews[image.bufferView],offset=28+asset.bytes.readUInt32LE(12)+(view.byteOffset||0),jpeg=asset.bytes.subarray(offset,offset+view.byteLength);
+  assert.equal(createHash('sha256').update(jpeg).digest('hex'),report.textureSha256);assert.equal(jpeg.readUInt16BE(0),0xffd8);
+  let dimensions;
+  for(let p=2;p<jpeg.length;){
+    assert.equal(jpeg[p++],0xff);const marker=jpeg[p++],length=jpeg.readUInt16BE(p);
+    if(marker===0xc0||marker===0xc2){dimensions=[jpeg.readUInt16BE(p+5),jpeg.readUInt16BE(p+3)];break;}
+    p+=length;
+  }
+  assert.deepEqual(dimensions,[4096,4096]);assert.deepEqual(report.textureSize,dimensions);
+  assert.equal(report.simplification.uvMapping,'original vertices and charts preserved');
 });
 test('Motherland feet remain fixed during the gesture and every moving vertex returns to the source pose',()=>{
   const rest=skinPose(asset,0),moving=skinPose(asset,3),end=skinPose(asset,10);let feet=0,maxMove=0;

@@ -10,16 +10,29 @@
     "title": "The Motherland Calls"
   },
   "path": "frontend/poc-mindar/models/acervo/motherland.glb",
-  "bytes": 6909404,
-  "sha256": "cf0c27c42c9851e6d95a9167fad47e9187734aad50fa08e9bd7644d852c06e68",
-  "triangles": 180000,
-  "vertices": 90693,
+  "bytes": 13457996,
+  "sha256": "1c7ab74a60f307c60e123fd60d6d4d5bea4ae1cb5b0836d5428e6455dbd06494",
+  "triangles": 179953,
+  "vertices": 192814,
   "drawCalls": 1,
   "originalTexture": [
     8192,
     8192
   ],
-  "colourMode": "source photograph sampled into linear vertex colours; dense source kept intact",
+  "colourMode": "original photographic texture with original UV charts",
+  "textureSize": [
+    4096,
+    4096
+  ],
+  "textureBytes": 1238603,
+  "textureSha256": "6c14375b205450571ff0ed84743e96af74ca61295a2d57f60c24f819b17054e2",
+  "simplification": {
+    "inputTriangles": 1870898,
+    "outputTriangles": 179953,
+    "outputVertices": 192814,
+    "relativeError": 0.0005979870329611003,
+    "uvMapping": "original vertices and charts preserved"
+  },
   "animation": "Gesto_de_Convocacao",
   "durationSeconds": 10.0,
   "fixedFeet": true,

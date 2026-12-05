@@ -3,7 +3,7 @@ import {WebGLRenderer,Scene,Color,HemisphereLight,DirectionalLight,PerspectiveCa
 const $=id=>document.getElementById(id);
 const works={
   pisa:{id:'pisa',titles:{'pt-BR':'Torre de Pisa'},image:{aspect:1.5},model:{renderer:'gltf',localPath:new URL('../models/acervo/pisa.glb?v=20261205-pisa2',location.href).href,clip:'Balanco_Elastico_Pisa',motion:'none',initialYaw:0,camera:[.95,.47,1.85],previewShadows:true}},
-  motherland:{id:'motherland',titles:{'pt-BR':'Motherland Calls'},image:{aspect:1.5},model:{renderer:'gltf',localPath:new URL('../models/acervo/motherland.glb?v=20261205-pisa2',location.href).href,clip:'Gesto_de_Convocacao',motion:'none',initialYaw:0,camera:[.65,.35,1.75]}}
+  motherland:{id:'motherland',titles:{'pt-BR':'Motherland Calls'},image:{aspect:1.5},model:{renderer:'gltf',localPath:new URL('../models/acervo/motherland.glb?v=20261205-texture1',location.href).href,clip:'Gesto_de_Convocacao',motion:'none',initialYaw:0,camera:[.65,.35,1.75]}}
 };
 let viewer,work,generation=0;
 async function open(){

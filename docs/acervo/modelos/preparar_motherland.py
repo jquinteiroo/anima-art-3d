@@ -1,23 +1,16 @@
 """Optimize the supplied textured scan and add a restrained calling gesture.
 
-Requires NumPy, SciPy, Pillow and fast-simplification. The source stays intact.
+Requires NumPy, Pillow, Node and mesh-tools (npm ci). The source stays intact.
 python docs/acervo/modelos/preparar_motherland.py path/to/the_motherland_calls.glb
 """
 from pathlib import Path
 import os
 os.environ.setdefault('OPENBLAS_NUM_THREADS','1')
-import sys,json,struct,io,math,hashlib
+import sys,json,struct,io,math,hashlib,subprocess,tempfile
 import numpy as np
 from PIL import Image
-from scipy.spatial import cKDTree
 
 ROOT=Path(__file__).resolve().parents[3]
-try:
-    import fast_simplification
-except ImportError:
-    sys.path.insert(0,str(ROOT.parent/'liberdade-stl/deps'))
-    import fast_simplification
-
 SOURCE=Path(sys.argv[1])
 OUT=ROOT/'frontend/poc-mindar/models/acervo/motherland.glb'
 DURATION=10.
@@ -50,32 +43,25 @@ def orient(values,normal=False):
     if not normal:out=(out-offset)*scale
     return out[:,[2,1,0]]*np.array([1,1,-1])
 
-positions=[];normals=[];uvs=[];faces=[];start=0;source_triangles=0
-for index,mesh in enumerate(source['meshes']):
-    primitive=mesh['primitives'][0];attrs=primitive['attributes'];p=orient(read(attrs['POSITION']));n=orient(read(attrs['NORMAL']),True);uv=read(attrs['TEXCOORD_0']);f=read(primitive['indices']).reshape(-1,3)
-    source_triangles+=len(f)
-    positions.append(p);normals.append(n);uvs.append(uv);faces.append(f.astype(np.int32)+start);start+=len(p)
-original_p=np.concatenate(positions);original_n=np.concatenate(normals);original_uv=np.concatenate(uvs);original_f=np.concatenate(faces)
-print('Welding the 21 source chunks into one surface...',flush=True)
-_,first,inverse=np.unique(np.round(original_p,6),axis=0,return_index=True,return_inverse=True)
-welded=original_p[first];wf=inverse[original_f].astype(np.int32)
-print(f'Simplifying {len(wf)} source triangles...',flush=True)
-p,f=fast_simplification.simplify(welded,wf,target_count=180000,agg=6,preserve_border=True)
-if len(f)>220000:p,f=fast_simplification.simplify(p,f.astype(np.int32),target_count=180000,agg=6,preserve_border=False)
-print(f'Optimized geometry: {len(p)} vertices, {len(f)} triangles',flush=True)
-_,nearest=cKDTree(original_p).query(p);n=original_n[nearest];uv=original_uv[nearest]
-p=p.astype('<f4');f=f.astype('<u4');n=n.astype('<f4')
+source_triangles=sum(source['accessors'][mesh['primitives'][0]['indices']]['count']//3 for mesh in source['meshes'])
+if '--geometry-cache' in sys.argv:
+    geometry_raw=Path(sys.argv[sys.argv.index('--geometry-cache')+1]).read_bytes()
+else:
+    with tempfile.TemporaryDirectory(prefix='anima-motherland-') as folder:
+        geometry_path=Path(folder)/'geometry.glb'
+        subprocess.run(['node',str(Path(__file__).parent/'mesh-tools/reduzir-motherland.mjs'),str(SOURCE),str(geometry_path)],check=True)
+        geometry_raw=geometry_path.read_bytes()
+geometry_length=struct.unpack_from('<I',geometry_raw,12)[0];geometry=json.loads(geometry_raw[20:20+geometry_length]);geometry_bin=memoryview(geometry_raw)[28+geometry_length:]
+def geometry_array(index):
+    a=geometry['accessors'][index];v=geometry['bufferViews'][a['bufferView']];dtype={5126:'<f4',5125:'<u4'}[a['componentType']];width={'SCALAR':1,'VEC2':2,'VEC3':3}[a['type']]
+    return np.frombuffer(geometry_bin,dtype=dtype,count=a['count']*width,offset=v.get('byteOffset',0)+a.get('byteOffset',0)).reshape(-1,width)
+primitive=geometry['meshes'][0]['primitives'][0];attributes=primitive['attributes']
+p=orient(geometry_array(attributes['POSITION'])).astype('<f4');n=orient(geometry_array(attributes['NORMAL']),True).astype('<f4');uv=geometry_array(attributes['TEXCOORD_0']).astype('<f4');f=geometry_array(primitive['indices']).reshape(-1,3).astype('<u4')
 n/=np.maximum(np.linalg.norm(n,axis=1,keepdims=True),1e-8)
 image_view=source['bufferViews'][source['images'][0]['bufferView']]
 texture=Image.open(io.BytesIO(bytes(binary[image_view.get('byteOffset',0):image_view.get('byteOffset',0)+image_view['byteLength']]))).convert('RGB')
-original_texture=list(texture.size);texture.thumbnail((3072,3072),Image.Resampling.LANCZOS)
-# Baking the source's stone colours into vertices removes atlas seams introduced
-# by decimation, and avoids an 8K texture allocation on a phone. Keep the dense
-# original file intact for future full-resolution texture/rig editing.
-pixels=np.asarray(texture);srgb=pixels[np.clip((uv[:,1]*(texture.height-1)).astype(int),0,texture.height-1),np.clip((uv[:,0]*(texture.width-1)).astype(int),0,texture.width-1)]/255.
-linear=np.where(srgb<=.04045,srgb/12.92,((srgb+.055)/1.055)**2.4)
-colors=np.rint(np.clip(linear,0,1)*65535).astype('<u2')
-colors=np.c_[colors,np.full(len(colors),65535,dtype='<u2')].astype('<u2')
+original_texture=list(texture.size);texture.thumbnail((4096,4096),Image.Resampling.LANCZOS)
+image_io=io.BytesIO();texture.save(image_io,format='JPEG',quality=95,subsampling=0,optimize=True);texture_bytes=image_io.getvalue()
 
 # Roots and feet have no moving influence. The blade above the head receives a
 # single arm transform, preserving its straight shape during the gesture.
@@ -109,9 +95,8 @@ def accessor(array,component,kind,target=None,bounds=False):
     a={'bufferView':add_view(array.tobytes(),target),'componentType':component,'count':len(array),'type':kind}
     if bounds:a.update(min=array.min(axis=0).reshape(-1).tolist(),max=array.max(axis=0).reshape(-1).tolist())
     accessors.append(a);return len(accessors)-1
-attrs={'POSITION':accessor(p,5126,'VEC3',34962,True),'NORMAL':accessor(n,5126,'VEC3',34962),'COLOR_0':accessor(colors,5123,'VEC4',34962),
+attrs={'POSITION':accessor(p,5126,'VEC3',34962,True),'NORMAL':accessor(n,5126,'VEC3',34962),'TEXCOORD_0':accessor(uv,5126,'VEC2',34962),
        'JOINTS_0':accessor(joint_indices,5121,'VEC4',34962),'WEIGHTS_0':accessor(joint_weights,5126,'VEC4',34962)}
-accessors[attrs['COLOR_0']]['normalized']=True
 indices=accessor(f.reshape(-1).astype('<u4'),5125,'SCALAR',34963)
 inverse=np.tile(np.eye(4),(len(pivots),1,1));inverse[:,:3,3]=-pivots
 ibm=accessor(inverse.transpose(0,2,1).astype('<f4').reshape(-1,16),5126,'MAT4')
@@ -128,17 +113,20 @@ for j in range(1,len(pivots)):
     if j==1:
         scales=np.array(scales,dtype='<f4');scales[-1]=scales[0]
         samplers.append({'input':ti,'output':accessor(scales,5126,'VEC3'),'interpolation':'LINEAR'});channels.append({'sampler':len(samplers)-1,'target':{'node':j+2,'path':'scale'}})
-doc={'asset':{'version':'2.0','generator':'Anima Art 3D - optimized and animated supplied scan','extras':source['asset'].get('extras',{})},'scene':0,'scenes':[{'name':'Motherland_Calls','nodes':[0,1]}],
+image_view=add_view(texture_bytes)
+doc={'asset':{'version':'2.0','generator':'Anima Art 3D - UV-preserving optimized and animated scan','extras':source['asset'].get('extras',{})},'scene':0,'scenes':[{'name':'Motherland_Calls','nodes':[0,1]}],
      'nodes':nodes,'meshes':[{'name':'Motherland_optimized','primitives':[{'attributes':attrs,'indices':indices,'material':0}]}],
      'skins':[{'name':'Gesto_de_convocacao','inverseBindMatrices':ibm,'skeleton':2,'joints':list(range(2,2+len(pivots)))}],
      'animations':[{'name':'Gesto_de_Convocacao','samplers':samplers,'channels':channels}],
-     'materials':[{'name':'Source_stone_colours','doubleSided':True,'pbrMetallicRoughness':{'baseColorFactor':[1,1,1,1],'metallicFactor':0,'roughnessFactor':1},'extensions':{'KHR_materials_unlit':{}}}],
+     'materials':[{'name':'Original_photographic_texture','doubleSided':True,'pbrMetallicRoughness':{'baseColorTexture':{'index':0},'metallicFactor':0,'roughnessFactor':1},'extensions':{'KHR_materials_unlit':{}}}],
+     'images':[{'bufferView':image_view,'mimeType':'image/jpeg'}],'textures':[{'sampler':0,'source':0}],'samplers':[{'magFilter':9729,'minFilter':9987,'wrapS':10497,'wrapT':10497}],
      'extensionsUsed':['KHR_materials_unlit'],'buffers':[{'byteLength':len(blob)}],'bufferViews':views,'accessors':accessors}
 metadata=json.dumps(doc,separators=(',',':')).encode();metadata+=b' '*((-len(metadata))%4);blob+=b'\0'*((-len(blob))%4)
 glb=struct.pack('<III',0x46546c67,2,28+len(metadata)+len(blob))+struct.pack('<II',len(metadata),0x4e4f534a)+metadata+struct.pack('<II',len(blob),0x004e4942)+blob
 OUT.write_bytes(glb)
 report={'sourceFile':SOURCE.name,'sourceBytes':len(raw),'sourceSha256':hashlib.sha256(raw).hexdigest(),'sourceTriangles':source_triangles,'sourceAttribution':source['asset'].get('extras',{}),
-        'path':str(OUT.relative_to(ROOT)).replace('\\','/'),'bytes':len(glb),'sha256':hashlib.sha256(glb).hexdigest(),'triangles':len(f),'vertices':len(p),'drawCalls':1,'originalTexture':original_texture,'colourMode':'source photograph sampled into linear vertex colours; dense source kept intact',
+        'path':str(OUT.relative_to(ROOT)).replace('\\','/'),'bytes':len(glb),'sha256':hashlib.sha256(glb).hexdigest(),'triangles':len(f),'vertices':len(p),'drawCalls':1,'originalTexture':original_texture,
+        'colourMode':'original photographic texture with original UV charts','textureSize':list(texture.size),'textureBytes':len(texture_bytes),'textureSha256':hashlib.sha256(texture_bytes).hexdigest(),'simplification':geometry['asset']['extras'],
         'animation':'Gesto_de_Convocacao','durationSeconds':DURATION,'fixedFeet':True,'movingJoints':5}
 (Path(__file__).parent/'motherland-modelo.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
 print(json.dumps(report,indent=2),flush=True)

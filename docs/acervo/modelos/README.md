@@ -22,13 +22,16 @@ Prévia: `acervo/novos-monumentos.html`, com arraste da câmera, play/pause, pos
 
 O usuário forneceu `the_motherland_calls.glb`, de 69.554.424 bytes. O arquivo contém o scan de [Neo_minigan](https://sketchfab.com/3d-models/the-motherland-calls-893bf47bc20b4d6d9b88a55c9d40dfe9), com licença CC BY 4.0; os créditos foram mantidos no GLB, na prévia e em `motherland-modelo.json`. O original foi somente lido e permanece intacto em Downloads; não é incorporado ao repositório.
 
-`preparar_motherland.py` reúne os 21 blocos da exportação em uma superfície para decimação, reduzindo 1.870.898 para 180.000 triângulos. O resultado tem 90.693 vértices, uma primitiva de desenho e 6.909.404 bytes. Para retirar o custo de uma textura de 8192 × 8192 e evitar emendas após a simplificação, as cores da fotografia foram amostradas em cores de vértice lineares de 16 bits. Isso preserva a aparência geral da pedra, com menos detalhe fotográfico fino. O original completo continua disponível para futuros trabalhos de textura ou rig mais detalhados. `motherland-inspecao.png` é uma visualização em quatro direções da geometria/fotografia de Neo_minigan, feita durante a inspeção.
+`preparar_motherland.py` reúne os 21 blocos com o auxiliar `mesh-tools/reduzir-motherland.mjs`. A redução com atributos do meshoptimizer 1.3.0 preserva as coordenadas UV e as normais dos vértices originais, incluindo as separações entre regiões da textura. São 179.953 triângulos, 192.814 vértices e uma primitiva de desenho, contra 1.870.898 triângulos no original. O GLB tem 13.457.996 bytes, com orçamento de 14 MB nos testes. A foto de 8192 × 8192 foi reduzida para 4096 × 4096 por Lanczos e embutida como JPEG de qualidade 95, sem subamostragem de cor (1.238.603 bytes). O material mantém a iluminação já registrada na foto, como no arquivo do autor.
+
+A versão anterior substituía a foto por cores de vértice e perdia os detalhes do rosto e das roupas. Essa aproximação foi removida; agora a fotografia usa o mapeamento original, sem transferência por proximidade. O arquivo maior é uma escolha para recuperar o detalhe visual; a contagem de triângulos e o número de desenhos permanecem reduzidos. A textura 4K requer cerca de 85 MiB na GPU com mipmaps, além da geometria. `motherland-inspecao.png` é uma visualização em quatro direções da geometria/fotografia de Neo_minigan, feita durante a inspeção.
 
 O clip `Gesto_de_Convocacao` dura dez segundos. Seis articulações, com pesos graduais e no máximo quatro influências por vértice, permitem gesto curto do braço aberto, braço com espada, cabeça, postura e vestido. Pés e base recebem somente a articulação fixa. A região alta da lâmina acompanha o braço da espada. Todos os canais começam e terminam na transformação neutra, com pequenas pausas nas extremidades. Trata-se de uma interpretação animada da escultura.
 
-Regenerar requer NumPy, SciPy, Pillow e fast-simplification. No ambiente do projeto, a última biblioteca pode ser reutilizada da pasta de dependências do estudo anterior da Liberdade:
+Regenerar requer Python com NumPy e Pillow, Node e a dependência fixada no arquivo de lock. O auxiliar preserva os atributos durante a simplificação e o Python restaura a textura e a animação:
 
 ```powershell
+npm ci --prefix docs/acervo/modelos/mesh-tools
 python docs/acervo/modelos/preparar_motherland.py "C:/caminho/the_motherland_calls.glb"
 ```
 
@@ -36,6 +39,6 @@ O importador foi preparado para a orientação e a organização desse arquivo e
 
 ## Prévia e validação
 
-`acervo/novos-monumentos.html?v=20261205-pisa3` oferece um seletor para os dois modelos, play/pause, pose original, seleção de tempo e download do GLB correspondente. A prévia usa a mesma fábrica de modelos e reprodução de clips do acervo. As obras ainda estão no ateliê de revisão; o catálogo e os alvos da galeria de oito obras permanecem inalterados. A integração da expansão terá imagens de referência, fichas e áudios próprios.
+`acervo/novos-monumentos.html?v=20261205-texture1` oferece um seletor para os dois modelos, play/pause, pose original, seleção de tempo e download do GLB correspondente. A prévia usa a mesma fábrica de modelos e reprodução de clips do acervo. As obras ainda estão no ateliê de revisão; o catálogo e os alvos da galeria de oito obras permanecem inalterados. A integração da expansão terá imagens de referência, fichas e áudios próprios.
 
 A suíte completa passou com 53 testes. As duas animações foram renderizadas no navegador sem erros de console e retornaram à pose original com diferença RGB zero. Os relatórios WebGL incluem o hash do GLB verificado. A branch continua `feature/acervo-3d`, sem alterar `master`.
