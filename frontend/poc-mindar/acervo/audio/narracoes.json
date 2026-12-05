@@ -1,6 +1,6 @@
 {
   "provider": "ElevenLabs",
-  "status": "awaiting_authentication",
+  "status": "ready",
   "preparedOn": "2026-12-04",
   "textPolicy": "Texto integral do contexto histórico exibido na ficha, sem resumo ou alteração de fatos.",
   "entries": [
@@ -12,7 +12,21 @@
       "characters": 774,
       "textSha256": "a0d107e67030fd4ed5bdd7a995ee01b1bc126c5e33afc36f574b0857877f5798",
       "audioPath": "./acervo/audio/campo-pt-BR.mp3",
-      "status": "pending"
+      "status": "ready",
+      "generation": {
+        "provider": "ElevenLabs",
+        "voice": "Brian - Natural, Engaging & Expressive",
+        "model": "Eleven Multilingual v2",
+        "sourceFilename": "ElevenLabs_2026-12-05T00_27_34_Brian - Natural, Engaging & Expressive_pvc_sp98_s50_sb75_se0_b_m2.mp3",
+        "inputFingerprintFNV1a32": "fb74146c",
+        "generatedOn": "2026-12-04",
+        "timeZone": "America/Sao_Paulo"
+      },
+      "provider": "ElevenLabs",
+      "path": "./acervo/audio/campo-pt-BR.mp3",
+      "bytes": 1046788,
+      "durationSeconds": 64.366,
+      "sha256": "b73be03f88e3892ad9c00465bf0f4e2254269611f915f4b098540df98d36a9ab"
     },
     {
       "workId": "campo",
@@ -22,7 +36,21 @@
       "characters": 743,
       "textSha256": "cca0e0b63e7497e9e0bdd90226ecdd9282e5a44622515004598859b3904ba9ea",
       "audioPath": "./acervo/audio/campo-en-US.mp3",
-      "status": "pending"
+      "status": "ready",
+      "generation": {
+        "provider": "ElevenLabs",
+        "voice": "Jarnathan - Confident and Versatile",
+        "model": "Eleven Multilingual v2",
+        "sourceFilename": "ElevenLabs_2026-12-05T00_25_20_Jarnathan - Confident and Versatile_pvc_sp100_s100_sb100_se0_m2.mp3",
+        "inputFingerprintFNV1a32": "12980b3b",
+        "generatedOn": "2026-12-04",
+        "timeZone": "America/Sao_Paulo"
+      },
+      "provider": "ElevenLabs",
+      "path": "./acervo/audio/campo-en-US.mp3",
+      "bytes": 770935,
+      "durationSeconds": 47.125,
+      "sha256": "774a04faf8ca74dfbf33173b4e4daaa34e9eddfa0c303cc01ec02d57159187b2"
     },
     {
       "workId": "onda",
@@ -32,7 +60,21 @@
       "characters": 734,
       "textSha256": "c4a1d2b3097f554abdd2f2519a5f7e319aabf4318b3764235a79b4aea8963f4c",
       "audioPath": "./acervo/audio/onda-pt-BR.mp3",
-      "status": "pending"
+      "status": "ready",
+      "generation": {
+        "provider": "ElevenLabs",
+        "voice": "Brian - Natural, Engaging & Expressive",
+        "model": "Eleven Multilingual v2",
+        "sourceFilename": "ElevenLabs_2026-12-05T00_27_42_Brian - Natural, Engaging & Expressive_pvc_sp98_s50_sb75_se0_b_m2.mp3",
+        "inputFingerprintFNV1a32": "15a210a6",
+        "generatedOn": "2026-12-04",
+        "timeZone": "America/Sao_Paulo"
+      },
+      "provider": "ElevenLabs",
+      "path": "./acervo/audio/onda-pt-BR.mp3",
+      "bytes": 987020,
+      "durationSeconds": 60.63,
+      "sha256": "5503168031930d283b85cd304f54fa3b1608e16a5ad2fa8675915ab14ee06eee"
     },
     {
       "workId": "onda",
@@ -42,7 +84,21 @@
       "characters": 733,
       "textSha256": "29eb3822b149708031cafdf782407e55bb5d75655e57cd95a8c0421f5eb43a21",
       "audioPath": "./acervo/audio/onda-en-US.mp3",
-      "status": "pending"
+      "status": "ready",
+      "generation": {
+        "provider": "ElevenLabs",
+        "voice": "Jarnathan - Confident and Versatile",
+        "model": "Eleven Multilingual v2",
+        "sourceFilename": "ElevenLabs_2026-12-05T00_25_28_Jarnathan - Confident and Versatile_pvc_sp100_s100_sb100_se0_m2.mp3",
+        "inputFingerprintFNV1a32": "73dfe85b",
+        "generatedOn": "2026-12-04",
+        "timeZone": "America/Sao_Paulo"
+      },
+      "provider": "ElevenLabs",
+      "path": "./acervo/audio/onda-en-US.mp3",
+      "bytes": 748783,
+      "durationSeconds": 45.74,
+      "sha256": "6630bd21adf4644057fab1dd04f3ea3c16dc1432265d6e02e476dde31bfd711f"
     },
     {
       "workId": "iris",
@@ -52,7 +108,21 @@
       "characters": 789,
       "textSha256": "f97d0d287accd3317739ad7f639ee6a61e5dbb4782ab3bc752fc8641c0059dc8",
       "audioPath": "./acervo/audio/iris-pt-BR.mp3",
-      "status": "pending"
+      "status": "ready",
+      "generation": {
+        "provider": "ElevenLabs",
+        "voice": "Brian - Natural, Engaging & Expressive",
+        "model": "Eleven Multilingual v2",
+        "sourceFilename": "ElevenLabs_2026-12-05T00_21_52_Brian - Natural, Engaging & Expressive_pvc_sp98_s50_sb75_se0_b_m2.mp3",
+        "inputFingerprintFNV1a32": "687f2dee",
+        "generatedOn": "2026-12-04",
+        "timeZone": "America/Sao_Paulo"
+      },
+      "provider": "ElevenLabs",
+      "path": "./acervo/audio/iris-pt-BR.mp3",
+      "bytes": 1080225,
+      "durationSeconds": 66.456,
+      "sha256": "044a80827b853ed00639ff2f6c8a8b3241aba2eb57575c20297fa3103bbcfbfa"
     },
     {
       "workId": "iris",
@@ -62,7 +132,21 @@
       "characters": 776,
       "textSha256": "1c0391887666acb06a3980b09cb48b473f400d8a938900a8de1de4fab7934f39",
       "audioPath": "./acervo/audio/iris-en-US.mp3",
-      "status": "pending"
+      "status": "ready",
+      "generation": {
+        "provider": "ElevenLabs",
+        "voice": "Jarnathan - Confident and Versatile",
+        "model": "Eleven Multilingual v2",
+        "sourceFilename": "ElevenLabs_2026-12-05T00_23_09_Jarnathan - Confident and Versatile_pvc_sp100_s100_sb100_se0_m2.mp3",
+        "inputFingerprintFNV1a32": "703c5c69",
+        "generatedOn": "2026-12-04",
+        "timeZone": "America/Sao_Paulo"
+      },
+      "provider": "ElevenLabs",
+      "path": "./acervo/audio/iris-en-US.mp3",
+      "bytes": 779294,
+      "durationSeconds": 47.647,
+      "sha256": "544e6d234ec11e28869ab99e555435637001d02b61b133f6d94ff3ce3fc48994"
     },
     {
       "workId": "danca",
@@ -72,7 +156,21 @@
       "characters": 753,
       "textSha256": "41afeb5f2385481108d5b5384a4dbbafb0982e302d06b7d6d248fccdf91db83c",
       "audioPath": "./acervo/audio/danca-pt-BR.mp3",
-      "status": "pending"
+      "status": "ready",
+      "generation": {
+        "provider": "ElevenLabs",
+        "voice": "Brian - Natural, Engaging & Expressive",
+        "model": "Eleven Multilingual v2",
+        "sourceFilename": "ElevenLabs_2026-12-05T00_27_58_Brian - Natural, Engaging & Expressive_pvc_sp98_s50_sb75_se0_b_m2.mp3",
+        "inputFingerprintFNV1a32": "6ff37a65",
+        "generatedOn": "2026-12-04",
+        "timeZone": "America/Sao_Paulo"
+      },
+      "provider": "ElevenLabs",
+      "path": "./acervo/audio/danca-pt-BR.mp3",
+      "bytes": 1059327,
+      "durationSeconds": 65.149,
+      "sha256": "2267dacb399670cd7b6c2ef848ac8a6ad6ffb0411ef34c1886855c2f1438d427"
     },
     {
       "workId": "danca",
@@ -82,7 +180,21 @@
       "characters": 779,
       "textSha256": "c8e5a0739d9285ebef553a4bb0036e6b6e26387a5d006cea99857fd856206124",
       "audioPath": "./acervo/audio/danca-en-US.mp3",
-      "status": "pending"
+      "status": "ready",
+      "generation": {
+        "provider": "ElevenLabs",
+        "voice": "Jarnathan - Confident and Versatile",
+        "model": "Eleven Multilingual v2",
+        "sourceFilename": "ElevenLabs_2026-12-05T00_25_40_Jarnathan - Confident and Versatile_pvc_sp100_s100_sb100_se0_m2.mp3",
+        "inputFingerprintFNV1a32": "c2a93397",
+        "generatedOn": "2026-12-04",
+        "timeZone": "America/Sao_Paulo"
+      },
+      "provider": "ElevenLabs",
+      "path": "./acervo/audio/danca-en-US.mp3",
+      "bytes": 780548,
+      "durationSeconds": 47.726,
+      "sha256": "807eaf87701b523b3d664e4dc3646b703448197cbcaa730258fe2b7ae03702e7"
     },
     {
       "workId": "babel",
@@ -92,7 +204,21 @@
       "characters": 945,
       "textSha256": "da2057edd6621e15565b20ec5e6c8004f3c0669970c5772180bb6ea05cc69917",
       "audioPath": "./acervo/audio/babel-pt-BR.mp3",
-      "status": "pending"
+      "status": "ready",
+      "generation": {
+        "provider": "ElevenLabs",
+        "voice": "Brian - Natural, Engaging & Expressive",
+        "model": "Eleven Multilingual v2",
+        "sourceFilename": "ElevenLabs_2026-12-05T00_28_07_Brian - Natural, Engaging & Expressive_pvc_sp98_s50_sb75_se0_b_m2.mp3",
+        "inputFingerprintFNV1a32": "b280d0f9",
+        "generatedOn": "2026-12-04",
+        "timeZone": "America/Sao_Paulo"
+      },
+      "provider": "ElevenLabs",
+      "path": "./acervo/audio/babel-pt-BR.mp3",
+      "bytes": 1222749,
+      "durationSeconds": 75.363,
+      "sha256": "ca130fdbd9d3cbd9b55ade2f83695d6529e85198ef2569fa7cc4975bf2a1bddb"
     },
     {
       "workId": "babel",
@@ -102,7 +228,21 @@
       "characters": 942,
       "textSha256": "850c907d46186e0d2c491ad7e9e940ced1cce221c6eb649c9616cd209d1783e5",
       "audioPath": "./acervo/audio/babel-en-US.mp3",
-      "status": "pending"
+      "status": "ready",
+      "generation": {
+        "provider": "ElevenLabs",
+        "voice": "Jarnathan - Confident and Versatile",
+        "model": "Eleven Multilingual v2",
+        "sourceFilename": "ElevenLabs_2026-12-05T00_25_50_Jarnathan - Confident and Versatile_pvc_sp100_s100_sb100_se0_m2.mp3",
+        "inputFingerprintFNV1a32": "dd7ab80c",
+        "generatedOn": "2026-12-04",
+        "timeZone": "America/Sao_Paulo"
+      },
+      "provider": "ElevenLabs",
+      "path": "./acervo/audio/babel-en-US.mp3",
+      "bytes": 935193,
+      "durationSeconds": 57.391,
+      "sha256": "99663f8c3d7371250b297e3664d82adc96986fd4c162157a621e591a1bdc17d8"
     },
     {
       "workId": "pensador",
@@ -112,7 +252,21 @@
       "characters": 1025,
       "textSha256": "0d7475a1a9e6a9675545249653b17a8c96018c6f9adf571b83e0402b5cc1f00f",
       "audioPath": "./acervo/audio/pensador-pt-BR.mp3",
-      "status": "pending"
+      "status": "ready",
+      "generation": {
+        "provider": "ElevenLabs",
+        "voice": "Brian - Natural, Engaging & Expressive",
+        "model": "Eleven Multilingual v2",
+        "sourceFilename": "ElevenLabs_2026-12-05T00_28_23_Brian - Natural, Engaging & Expressive_pvc_sp98_s50_sb75_se0_b_m2.mp3",
+        "inputFingerprintFNV1a32": "878ec922",
+        "generatedOn": "2026-12-04",
+        "timeZone": "America/Sao_Paulo"
+      },
+      "provider": "ElevenLabs",
+      "path": "./acervo/audio/pensador-pt-BR.mp3",
+      "bytes": 1505707,
+      "durationSeconds": 93.048,
+      "sha256": "214b3f7196bc91704c914061105d85b165939135b08d3508e8967c4f7682bb48"
     },
     {
       "workId": "pensador",
@@ -122,7 +276,21 @@
       "characters": 1027,
       "textSha256": "8880562d407c96bb9c9a685b273c855c830fd74b99e1546cae74103028c2b0b2",
       "audioPath": "./acervo/audio/pensador-en-US.mp3",
-      "status": "pending"
+      "status": "ready",
+      "generation": {
+        "provider": "ElevenLabs",
+        "voice": "Jarnathan - Confident and Versatile",
+        "model": "Eleven Multilingual v2",
+        "sourceFilename": "ElevenLabs_2026-12-05T00_26_11_Jarnathan - Confident and Versatile_pvc_sp100_s100_sb100_se0_m2.mp3",
+        "inputFingerprintFNV1a32": "69125c3c",
+        "generatedOn": "2026-12-04",
+        "timeZone": "America/Sao_Paulo"
+      },
+      "provider": "ElevenLabs",
+      "path": "./acervo/audio/pensador-en-US.mp3",
+      "bytes": 1117841,
+      "durationSeconds": 68.806,
+      "sha256": "cf1e207c0b6fe71b220c94c6b3c9161bea9e232b0dfaf119a1bba8c198141699"
     },
     {
       "workId": "eiffel",
@@ -132,7 +300,21 @@
       "characters": 755,
       "textSha256": "5c5cb9222493c0799db44a1eea850e5a708998bb760e1e03bacee4ec3e34826b",
       "audioPath": "./acervo/audio/eiffel-pt-BR.mp3",
-      "status": "pending"
+      "status": "ready",
+      "generation": {
+        "provider": "ElevenLabs",
+        "voice": "Brian - Natural, Engaging & Expressive",
+        "model": "Eleven Multilingual v2",
+        "sourceFilename": "ElevenLabs_2026-12-05T00_28_32_Brian - Natural, Engaging & Expressive_pvc_sp98_s50_sb75_se0_b_m2.mp3",
+        "inputFingerprintFNV1a32": "66a2ffce",
+        "generatedOn": "2026-12-04",
+        "timeZone": "America/Sao_Paulo"
+      },
+      "provider": "ElevenLabs",
+      "path": "./acervo/audio/eiffel-pt-BR.mp3",
+      "bytes": 996215,
+      "durationSeconds": 61.205,
+      "sha256": "b80fea2b02e37d575b10d7df9d310f7fff993cd23806b2336a40d90bcc8d56b4"
     },
     {
       "workId": "eiffel",
@@ -142,7 +324,21 @@
       "characters": 759,
       "textSha256": "05220c9dd257f22a7b8cb553986b737715c62ff54316574665afdcf9cbac377d",
       "audioPath": "./acervo/audio/eiffel-en-US.mp3",
-      "status": "pending"
+      "status": "ready",
+      "generation": {
+        "provider": "ElevenLabs",
+        "voice": "Jarnathan - Confident and Versatile",
+        "model": "Eleven Multilingual v2",
+        "sourceFilename": "ElevenLabs_2026-12-05T00_26_21_Jarnathan - Confident and Versatile_pvc_sp100_s100_sb100_se0_m2.mp3",
+        "inputFingerprintFNV1a32": "a5859c6f",
+        "generatedOn": "2026-12-04",
+        "timeZone": "America/Sao_Paulo"
+      },
+      "provider": "ElevenLabs",
+      "path": "./acervo/audio/eiffel-en-US.mp3",
+      "bytes": 788071,
+      "durationSeconds": 48.196,
+      "sha256": "dac2a57c8a2bfedfee2573d718d468e806512ca826fbbeb3492256235cc300f0"
     },
     {
       "workId": "liberdade",
@@ -152,7 +348,21 @@
       "characters": 829,
       "textSha256": "9f808378f130d6edd789bea693c0288a6630c297ea023f300b31221463be96b8",
       "audioPath": "./acervo/audio/liberdade-pt-BR.mp3",
-      "status": "pending"
+      "status": "ready",
+      "generation": {
+        "provider": "ElevenLabs",
+        "voice": "Brian - Natural, Engaging & Expressive",
+        "model": "Eleven Multilingual v2",
+        "sourceFilename": "ElevenLabs_2026-12-05T00_28_45_Brian - Natural, Engaging & Expressive_pvc_sp98_s50_sb75_se0_b_m2.mp3",
+        "inputFingerprintFNV1a32": "665d8e8b",
+        "generatedOn": "2026-12-04",
+        "timeZone": "America/Sao_Paulo"
+      },
+      "provider": "ElevenLabs",
+      "path": "./acervo/audio/liberdade-pt-BR.mp3",
+      "bytes": 1093599,
+      "durationSeconds": 67.291,
+      "sha256": "158afa0305e0e0fa2b0fe7932068016861e6c86a952f3e94466e95be6c6a5f47"
     },
     {
       "workId": "liberdade",
@@ -162,7 +372,30 @@
       "characters": 808,
       "textSha256": "114f8548cabf4cf10356362837f78b0800ba1662d82631ebb01de3011409bd78",
       "audioPath": "./acervo/audio/liberdade-en-US.mp3",
-      "status": "pending"
+      "status": "ready",
+      "generation": {
+        "provider": "ElevenLabs",
+        "voice": "Jarnathan - Confident and Versatile",
+        "model": "Eleven Multilingual v2",
+        "sourceFilename": "ElevenLabs_2026-12-05T00_26_35_Jarnathan - Confident and Versatile_pvc_sp100_s100_sb100_se0_m2.mp3",
+        "inputFingerprintFNV1a32": "24763260",
+        "generatedOn": "2026-12-04",
+        "timeZone": "America/Sao_Paulo"
+      },
+      "provider": "ElevenLabs",
+      "path": "./acervo/audio/liberdade-en-US.mp3",
+      "bytes": 832793,
+      "durationSeconds": 50.991,
+      "sha256": "44e5fd79dc49d9b49a84f9781de49fd7e214207de4456fa6af9bfec1fe348947"
     }
-  ]
+  ],
+  "generationSummary": {
+    "provider": "ElevenLabs",
+    "model": "Eleven Multilingual v2",
+    "files": 16,
+    "characters": 13171,
+    "creditsUsed": 13171,
+    "generatedOn": "2026-12-04",
+    "timeZone": "America/Sao_Paulo"
+  }
 }
