@@ -6,7 +6,7 @@ import {PresentationClock,TrackedArtwork,paintingEnvelope,nativePoseEnvelope} fr
 import {createArtwork} from '../estudos/art-scene.mjs?v=20261201-motion2';
 import {createAnchoredPresentation} from './anchor-placement.mjs';
 import {getPaintingMotion} from './painting-motion.mjs?v=20261201-motion2';
-import {getMetPaintingMotion} from './met-painting-motion.mjs?v=20261205-met3';
+import {getMetPaintingMotion} from './met-painting-motion.mjs?v=20261205-cannon1';
 import {ModelRequest} from './model-request.mjs?v=20261201-monuments3';
 import {animateThinker,addBabelPeople} from './monument-details.mjs?v=20261201-monuments3';
 import {startCameraVideo,TrackingHealth} from './camera-source.mjs?v=20261201-tracking4';

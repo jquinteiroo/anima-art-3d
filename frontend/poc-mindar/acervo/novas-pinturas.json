@@ -35,53 +35,53 @@
         "renderer": "painting",
         "fieldId": "gulf",
         "motionProfile": "met-v1",
+        "fitImage": true,
         "camera": [
           0,
           0.154296875,
           1.65
-        ],
-        "fitImage": true
+        ]
       }
     },
     {
-      "id": "lake",
+      "id": "cannon",
       "titles": {
-        "pt-BR": "Lago George",
-        "en-US": "Lake George"
+        "pt-BR": "Cannon Rock",
+        "en-US": "Cannon Rock"
       },
-      "artist": "John Frederick Kensett",
-      "date": "1869",
-      "note": "Ondulações percorrem o lago e as nuvens deslizam devagar. Montanhas, ilhas e pedras permanecem estáveis.",
-      "context": "Kensett pintou esta vista a partir de Homer Point, voltada para Black Mountain, em 1869. Embora a região recebesse cada vez mais visitantes e ferrovias, a composição privilegia a serenidade da paisagem e uma paleta de cores contida.",
+      "artist": "Winslow Homer",
+      "date": "1895",
+      "note": "As ondas avançam e a espuma sobe e recua entre os rochedos. As pedras permanecem firmes enquanto as nuvens se deslocam lentamente.",
+      "context": "Homer pintou Cannon Rock em 1895. Nas últimas décadas de sua vida, ele viveu em Prouts Neck, no Maine, onde os rochedos e a arrebentação vistos de seu ateliê se tornaram temas centrais de sua pintura. A obra explora o movimento do oceano e a força da natureza com pinceladas marcantes.",
       "image": {
-        "path": "estudos/assets/lake.jpg",
-        "aspect": 0.676171875,
-        "width": 2560,
-        "height": 1731,
-        "bytes": 1658574,
-        "sha256": "1c7d7f5e79ce7c98deb6bb0cf967262ca2f3e339edc002156a4da3601b3f7e1b",
+        "path": "estudos/assets/cannon.jpg",
+        "aspect": 0.9994720168954594,
+        "width": 1894,
+        "height": 1893,
+        "bytes": 1283324,
+        "sha256": "20aa15f753c63ce644493471863d027f04d700807d323381a70acdc249300431",
         "sourceSize": [
-          3811,
-          2577
+          1894,
+          1893
         ],
-        "sourceSha256": "a9c2a6f08d19629035179b79072dcb559a6eb115966b0a9a052ff065e1a0400b",
-        "sourceURL": "https://images.metmuseum.org/CRDImages/ad/original/DT84.jpg",
+        "sourceSha256": "648b718a479d644f178468a9335a1b2adf044ff47cf6e5de5f85f847f36a3287",
+        "sourceURL": "https://images.metmuseum.org/CRDImages/ad/original/ap06.1281.jpg",
         "credit": "The Metropolitan Museum of Art — Public Domain / Open Access"
       },
       "sources": [
-        "https://www.metmuseum.org/art/collection/search/11311",
-        "https://collectionapi.metmuseum.org/public/collection/v1/objects/11311"
+        "https://www.metmuseum.org/art/collection/search/11113",
+        "https://collectionapi.metmuseum.org/public/collection/v1/objects/11113"
       ],
       "model": {
         "renderer": "painting",
-        "fieldId": "lake",
+        "fieldId": "cannon",
         "motionProfile": "met-v1",
+        "fitImage": true,
         "camera": [
           0,
-          0.16904296875,
+          0.24986800422386485,
           1.65
-        ],
-        "fitImage": true
+        ]
       }
     }
   ]

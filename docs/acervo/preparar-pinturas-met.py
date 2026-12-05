@@ -13,9 +13,9 @@ WORKS=[
     ('gulf',11122,'A Corrente do Golfo',
      'O mar e a tempestade se movem ao redor da embarcação. A figura humana e o barco permanecem preservados.',
      'Homer retrata um homem em uma embarcação avariada, cercado por tubarões e ameaçado por uma tromba-d’água. O Met relaciona a corrente oceânica do título às conexões entre Caribe, Estados Unidos e Europa e à história da escravidão e dos impérios.'),
-    ('lake',11311,'Lago George',
-     'Ondulações percorrem o lago e as nuvens deslizam devagar. Montanhas, ilhas e pedras permanecem estáveis.',
-     'Kensett pintou esta vista a partir de Homer Point, voltada para Black Mountain, em 1869. Embora a região recebesse cada vez mais visitantes e ferrovias, a composição privilegia a serenidade da paisagem e uma paleta de cores contida.')
+    ('cannon',11113,'Cannon Rock',
+     'As ondas avançam e a espuma sobe e recua entre os rochedos. As pedras permanecem firmes enquanto as nuvens se deslocam lentamente.',
+     'Homer pintou Cannon Rock em 1895. Nas últimas décadas de sua vida, ele viveu em Prouts Neck, no Maine, onde os rochedos e a arrebentação vistos de seu ateliê se tornaram temas centrais de sua pintura. A obra explora o movimento do oceano e a força da natureza com pinceladas marcantes.')
 ]
 
 def download(url):

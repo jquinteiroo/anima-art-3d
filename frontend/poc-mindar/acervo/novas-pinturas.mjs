@@ -1,7 +1,7 @@
-import {createViewer,createModel} from './runtime.mjs?v=20261205-met3';
-import {protectedRegions} from './met-painting-motion.mjs?v=20261205-met3';
+import {createViewer,createModel} from './runtime.mjs?v=20261205-cannon1';
+import {protectedRegions} from './met-painting-motion.mjs?v=20261205-cannon1';
 import {WebGLRenderer,Scene,Color,PerspectiveCamera,Vector3,SRGBColorSpace,ACESFilmicToneMapping} from 'three';
-const $=id=>document.getElementById(id),manifest=await (await fetch('./novas-pinturas.json?v=20261205-met3')).json(),works=manifest.artworks;
+const $=id=>document.getElementById(id),manifest=await (await fetch('./novas-pinturas.json?v=20261205-cannon1')).json(),works=manifest.artworks;
 let viewer,generation=0,busy=false;
 async function open(){
   const token=++generation,work=works.find(w=>w.id===$('work').value);viewer?.dispose();viewer=null;
