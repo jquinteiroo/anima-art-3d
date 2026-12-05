@@ -1,10 +1,10 @@
 {
-  "checkedOn": "2026-12-05T20:54:56.355Z",
+  "checkedOn": "2026-12-05T21:01:24.527Z",
   "id": "motherland",
-  "glbSha256": "9c0487ce11a983357abf070b8cf7829653de114e905a3a57f68927da83808fa0",
+  "glbSha256": "014ebe8df5eab201ef2f40c6a905e8239c73703e636b03fb9b6d75fe9f8b2299",
   "visible": {"pixels": 14346, "maxRGBDifference": 206},
-  "motion": {"pixels": 7363, "maxRGBDifference": 199},
-  "secondPose": {"pixels": 6582, "maxRGBDifference": 194},
+  "motion": {"pixels": 2049, "maxRGBDifference": 194},
+  "secondPose": {"pixels": 1797, "maxRGBDifference": 180},
   "closure": {"pixels": 0, "maxRGBDifference": 0},
   "duration": 10,
   "passed": true

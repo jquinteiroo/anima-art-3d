@@ -10,8 +10,8 @@
     "title": "The Motherland Calls"
   },
   "path": "frontend/poc-mindar/models/acervo/motherland.glb",
-  "bytes": 13457996,
-  "sha256": "9c0487ce11a983357abf070b8cf7829653de114e905a3a57f68927da83808fa0",
+  "bytes": 13438632,
+  "sha256": "014ebe8df5eab201ef2f40c6a905e8239c73703e636b03fb9b6d75fe9f8b2299",
   "triangles": 179953,
   "vertices": 192814,
   "drawCalls": 1,
@@ -36,13 +36,24 @@
   "animation": "Gesto_de_Convocacao",
   "durationSeconds": 10.0,
   "fixedFeet": true,
-  "movingJoints": 5,
-  "motionProfile": "expressive calling pose with anticipation, counter-movement and delayed cloth",
+  "movingJoints": 2,
+  "motionProfile": "isolated forearm gestures; face, neck, torso and skirt fixed; no animated scale",
   "peakJointDegrees": {
-    "torsoYaw": 7,
-    "freeArmLift": 32,
-    "swordArmSweep": 18,
-    "headTurn": 20,
-    "clothSway": 8
+    "freeForearmLift": 20,
+    "swordForearmSweep": 14
+  },
+  "protectedRegions": {
+    "faceBounds": [
+      -0.8,
+      -0.02,
+      4.55,
+      5.2
+    ],
+    "torsoBounds": [
+      -0.8,
+      0.35,
+      0.55,
+      4.45
+    ]
   }
 }

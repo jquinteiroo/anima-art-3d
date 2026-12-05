@@ -72,24 +72,21 @@ texture=Image.open(io.BytesIO(bytes(binary[image_view.get('byteOffset',0):image_
 original_texture=list(texture.size);texture.thumbnail((4096,4096),Image.Resampling.LANCZOS)
 image_io=io.BytesIO();texture.save(image_io,format='JPEG',quality=95,subsampling=0,optimize=True);texture_bytes=image_io.getvalue()
 
-# Roots and feet have no moving influence. The blade above the head receives a
-# single arm transform, preserving its straight shape during the gesture.
+# Only the distal arms move. The head is offset toward -X in this scan; the
+# former broad height masks mixed its vertices with the sword arm. Explicit
+# arm boundaries now leave the entire face, neck, torso and skirt on the base.
 x,y,z=p.T
-support=smooth(.55,2.7,y)
-head=smooth(4.52,4.82,y)*smooth(-.65,-.25,x)*(1-smooth(.50,.80,x))*(1-smooth(5.15,5.35,y))
-sword=np.maximum(smooth(.25,.80,-x)*smooth(4.10,4.65,y),smooth(5.20,5.30,y))
-arm=smooth(.40,.85,x)*smooth(3.85,4.15,y)*(1-smooth(4.90,5.15,y))
-cloth=smooth(.65,1.3,y)*(1-smooth(3.45,3.95,y))*smooth(.25,.65,np.abs(x))*.75
-limbs=np.c_[arm,sword,head,cloth];limbs/=np.maximum(1,limbs.sum(axis=1,keepdims=True))
-weights=np.c_[1-support,support*(1-limbs.sum(axis=1)),limbs*support[:,None]]
-joint_indices=np.argsort(-weights,axis=1)[:,:4];joint_weights=np.take_along_axis(weights,joint_indices,axis=1);joint_weights/=joint_weights.sum(axis=1,keepdims=True)
+arm=smooth(.40,1.0,x)*smooth(4.15,4.35,y)
+sword=np.maximum(smooth(.85,1.20,-x)*smooth(4.45,4.95,y),smooth(5.22,5.30,y))
+weights=np.c_[1-arm-sword,arm,sword,np.zeros(len(p))]
+joint_indices=np.tile(np.arange(4),(len(p),1));joint_weights=weights
 joint_weights=joint_weights.astype('<f4');joint_indices=joint_indices.astype('u1');joint_indices[joint_weights==0]=0
-pivots=np.array([[0,0,0],[.1,3.2,0],[.35,4.25,.1],[-.25,4.25,.1],[.05,4.65,.15],[.1,2.3,-.1]],float)
-parents=[None,0,1,1,1,1]
+pivots=np.array([[0,0,0],[.60,4.30,.55],[-1.10,4.80,-.85]],float)
+parents=[None,0,0]
 nodes=[{'name':'Motherland_Call','children':[2]}, {'name':'Motherland_mesh','mesh':0,'skin':0}]
 for j,pivot in enumerate(pivots):
     translation=pivot if parents[j] is None else pivot-pivots[parents[j]]
-    node={'name':['Base_fixa','Respiracao','Braco_aberto','Braco_espada','Cabeca','Vestido'][j],'translation':translation.tolist()}
+    node={'name':['Corpo_fixo','Antebraco_aberto','Antebraco_espada'][j],'translation':translation.tolist()}
     children=[2+k for k in range(len(pivots)) if parents[k]==j]
     if children:node['children']=children
     nodes.append(node)
@@ -111,19 +108,13 @@ inverse=np.tile(np.eye(4),(len(pivots),1,1));inverse[:,:3,3]=-pivots
 ibm=accessor(inverse.transpose(0,2,1).astype('<f4').reshape(-1,16),5126,'MAT4')
 times=np.linspace(0,DURATION,301).astype('<f4');ti=accessor(times,5126,'SCALAR',bounds=True);samplers=[];channels=[]
 for j in range(1,len(pivots)):
-    rotations=[];scales=[]
+    rotations=[]
     for t in times:
         reach=gesture(t,[0,0,-.22,1,.86,-.52,.10,0,0])
-        turn=gesture(t,[0,0,-.25,.9,1,-.65,.12,0,0])
-        cloth=gesture(t,[0,0,-.1,.55,1,-.85,.3,0,0])
-        angles={1:(2.5*reach,-7*turn,-2*reach),2:(-10*reach,-15*turn,32*reach),3:(6*reach,-9*turn,18*reach),4:(-4*reach,20*turn,3*reach),5:(5*cloth,0,8*cloth)}
+        angles={1:(0,0,20*reach),2:(-3*reach,0,14*reach)}
         rotations.append(qxyz(*(math.radians(angle) for angle in angles[j])))
-        scales.append([1+.006*reach,1+.003*reach,1+.008*reach])
     rotations=np.array(rotations,dtype='<f4');rotations[-1]=rotations[0]
     samplers.append({'input':ti,'output':accessor(rotations,5126,'VEC4'),'interpolation':'LINEAR'});channels.append({'sampler':len(samplers)-1,'target':{'node':j+2,'path':'rotation'}})
-    if j==1:
-        scales=np.array(scales,dtype='<f4');scales[-1]=scales[0]
-        samplers.append({'input':ti,'output':accessor(scales,5126,'VEC3'),'interpolation':'LINEAR'});channels.append({'sampler':len(samplers)-1,'target':{'node':j+2,'path':'scale'}})
 image_view=add_view(texture_bytes)
 doc={'asset':{'version':'2.0','generator':'Anima Art 3D - UV-preserving optimized and animated scan','extras':source['asset'].get('extras',{})},'scene':0,'scenes':[{'name':'Motherland_Calls','nodes':[0,1]}],
      'nodes':nodes,'meshes':[{'name':'Motherland_optimized','primitives':[{'attributes':attrs,'indices':indices,'material':0}]}],
@@ -138,8 +129,9 @@ OUT.write_bytes(glb)
 report={'sourceFile':SOURCE.name,'sourceBytes':len(raw),'sourceSha256':hashlib.sha256(raw).hexdigest(),'sourceTriangles':source_triangles,'sourceAttribution':source['asset'].get('extras',{}),
         'path':str(OUT.relative_to(ROOT)).replace('\\','/'),'bytes':len(glb),'sha256':hashlib.sha256(glb).hexdigest(),'triangles':len(f),'vertices':len(p),'drawCalls':1,'originalTexture':original_texture,
         'colourMode':'original photographic texture with original UV charts','textureSize':list(texture.size),'textureBytes':len(texture_bytes),'textureSha256':hashlib.sha256(texture_bytes).hexdigest(),'simplification':geometry['asset']['extras'],
-        'animation':'Gesto_de_Convocacao','durationSeconds':DURATION,'fixedFeet':True,'movingJoints':5,
-        'motionProfile':'expressive calling pose with anticipation, counter-movement and delayed cloth',
-        'peakJointDegrees':{'torsoYaw':7,'freeArmLift':32,'swordArmSweep':18,'headTurn':20,'clothSway':8}}
+        'animation':'Gesto_de_Convocacao','durationSeconds':DURATION,'fixedFeet':True,'movingJoints':2,
+        'motionProfile':'isolated forearm gestures; face, neck, torso and skirt fixed; no animated scale',
+        'peakJointDegrees':{'freeForearmLift':20,'swordForearmSweep':14},
+        'protectedRegions':{'faceBounds':[-.80,-.02,4.55,5.20],'torsoBounds':[-.80,.35,.55,4.45]}}
 (Path(__file__).parent/'motherland-modelo.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
 print(json.dumps(report,indent=2),flush=True)
