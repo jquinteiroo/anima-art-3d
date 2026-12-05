@@ -1,0 +1,14 @@
+{
+  "path": "frontend/poc-mindar/models/acervo/pisa.glb",
+  "bytes": 2809700,
+  "triangles": 70434,
+  "vertices": 81724,
+  "sourceVertices": 142788,
+  "sha256": "50652b31f897fcada5ef15328bcd0d6698b4914b12ca623ca50746c2287983b7",
+  "drawCalls": 7,
+  "animation": "Equilibrio_de_Pisa",
+  "durationSeconds": 8.0,
+  "galleryColumns": 180,
+  "bellChamberColumns": 12,
+  "originalLeanDegrees": -4.0
+}

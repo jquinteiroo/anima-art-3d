@@ -1,0 +1,10 @@
+{
+  "checkedOn": "2026-12-05T20:10:07.313Z",
+  "id": "pisa",
+  "visible": {"pixels": 24346, "maxRGBDifference": 214},
+  "motion": {"pixels": 23953, "maxRGBDifference": 206},
+  "upright": {"pixels": 22362, "maxRGBDifference": 214},
+  "closure": {"pixels": 0, "maxRGBDifference": 0},
+  "duration": 8,
+  "passed": true
+}
