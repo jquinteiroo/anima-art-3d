@@ -1,5 +1,12 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Imagens da coleção — Anima Art 3D</title><link rel="stylesheet" href="./acervo.css"></head><body><main class="targets-page"><header><p class="eyebrow">MUSEU AURORA / IMAGENS DE RECONHECIMENTO</p><h1>Uma imagem, uma nova dimensão.</h1><p>Abra esta página em outra tela ou imprima as imagens. No celular, abra a galeria e enquadre uma reprodução completa, com boa iluminação.</p><p class="print-controls"><a class="button green" href="../acervo.html">Voltar à galeria</a><button class="button" id="print">Imprimir imagens</button></p></header><div class="targets-grid" id="targets"></div></main><script type="module">
-const catalog=await (await fetch('./catalogo.json',{cache:'no-store'})).json();
-for(const work of catalog.artworks){const article=document.createElement('article');article.className='target-card';const image=new Image();image.src=new URL(work.image.path,new URL('../',location.href));image.alt=work.titles['pt-BR'];const title=document.createElement('h2');title.textContent=work.titles['pt-BR'];const caption=document.createElement('p');caption.textContent=work.artist+' · '+work.shortDate;article.append(image,title,caption);document.getElementById('targets').append(article);}
-document.getElementById('print').onclick=()=>window.print();
-</script></body></html>
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Imagens para reconhecimento — Museu Aurora</title><link rel="stylesheet" href="./acervo.css?v=20261205-visit1"></head>
+<body class="reference-page"><main class="reference-viewer">
+<header class="reference-header"><a href="../acervo.html">← Galeria</a><p class="eyebrow">MUSEU AURORA / REFERÊNCIAS</p><h1>Uma obra por vez.</h1><p>Abra esta página em outra tela. No celular, enquadre a imagem inteira com a câmera da galeria.</p></header>
+<div class="reference-tools"><label for="reference-choice">Escolha a obra</label><select id="reference-choice" disabled><option>Carregando…</option></select><button id="reference-fullscreen" type="button">Tela cheia ⛶</button><button id="print" type="button">Imprimir esta obra</button><a id="reference-download" download>Baixar imagem ↓</a></div>
+<section id="reference-stage" class="reference-stage" aria-label="Imagem para reconhecimento">
+<figure><div class="reference-image-space"><img id="reference-image" alt="" hidden></div><figcaption><h2 id="reference-title"></h2><p id="reference-credit"></p></figcaption></figure>
+<nav class="reference-navigation" aria-label="Trocar imagem"><button id="reference-previous" type="button" disabled>← Anterior</button><output id="reference-count" aria-live="polite">0 / 8</output><button id="reference-next" type="button" disabled>Próxima →</button><button id="reference-exit-fullscreen" type="button" hidden>Sair da tela cheia ×</button></nav>
+</section><p id="reference-status" class="reference-status" role="status">Preparando as imagens…</p>
+<p class="reference-tip">Mantenha apenas esta referência no enquadramento. Na impressão, use uma obra por folha, de preferência em papel fosco.</p>
+</main><script type="module" src="./reference-viewer.mjs?v=20261205-visit1"></script></body></html>

@@ -9,6 +9,7 @@ import {getPaintingMotion} from './painting-motion.mjs?v=20261201-motion2';
 import {ModelRequest} from './model-request.mjs?v=20261201-monuments3';
 import {animateThinker,addBabelPeople} from './monument-details.mjs?v=20261201-monuments3';
 import {startCameraVideo,TrackingHealth} from './camera-source.mjs?v=20261201-tracking4';
+import {AnchorPoseSmoother} from './pose-smoother.mjs?v=20261205-visit1';
 
 export function disposeObject(object) {
   const geometry=new Set(),materials=new Set(),textures=new Set();
@@ -121,7 +122,7 @@ export async function createViewer(container,work) {
 export class AcervoARSession {
   constructor({container,works,targetPath,onStatus=()=>{},onFound=()=>{},onLost=()=>{},createAR=null}) {
     Object.assign(this,{container,works,targetPath,onStatus,onFound,onLost,createAR});
-    this.cancelled=false;this.tracked=[];this.ar=null;this.paused=false;this.placements=new Map();this.savedSettings=new Map();this.modelRequest=new ModelRequest();
+    this.cancelled=false;this.tracked=[];this.ar=null;this.paused=false;this.suspended=false;this.placements=new Map();this.savedSettings=new Map();this.modelRequest=new ModelRequest();
   }
   async start() {
     const {MindARThree}=await import('mindar-image-three');if(this.cancelled)return;
@@ -129,11 +130,13 @@ export class AcervoARSession {
     class CameraAR extends MindARThree{
       async _startVideo(){this.video=await startCameraVideo(this.container,{isCancelled:()=>session.cancelled});}
     }
-    const options={container:this.container,imageTargetSrc:this.targetPath,maxTrack:1,warmupTolerance:2,missTolerance:8,uiLoading:'no',uiScanning:'no'};
+    const options={container:this.container,imageTargetSrc:this.targetPath,maxTrack:1,filterMinCF:.001,filterBeta:100,warmupTolerance:2,missTolerance:8,uiLoading:'no',uiScanning:'no'};
     const ar=this.ar=this.createAR?await this.createAR(options):new CameraAR(options);
     ar.renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5));ar.renderer.outputColorSpace=THREE.SRGBColorSpace;lights(ar.scene);
     for(const work of this.works){
       const anchor=ar.addAnchor(work.targetIndex);
+      const smoother=new AnchorPoseSmoother();
+      anchor.onTargetUpdate=()=>{if(anchor.visible)anchor.group.matrix.copy(smoother.update(anchor.group.matrix,performance.now()));else smoother.reset();};
       const tracked=new TrackedArtwork(null,{onFound:()=>{
         this.onFound(work,Boolean(tracked.art));
         if(work.model.available&&!tracked.art)void this.loadRecognizedModel(work,anchor,tracked);
@@ -163,8 +166,8 @@ export class AcervoARSession {
     let previous=performance.now();
     ar.renderer.setAnimationLoop(stamp=>{
       if(this.cancelled)return;const dt=Math.min(.08,Math.max(0,(stamp-previous)/1000));previous=stamp;
-      for(const tracked of this.tracked)tracked.update(dt,this.paused||document.hidden);
-      ar.renderer.render(ar.scene,ar.camera);
+      for(const tracked of this.tracked)tracked.update(dt,this.paused||this.suspended||document.hidden);
+      if(!this.suspended)ar.renderer.render(ar.scene,ar.camera);
     });this.onStatus('Iniciando reconhecimento…');
   }
   loadRecognizedModel(work,anchor,tracked){

@@ -1,7 +1,7 @@
 import 'mindar-image-three';
 import {C as Controller} from './vendor/controller-mGt1s8dJ.js';
 import {MindARThree} from 'mindar-image-three';
-import {AcervoARSession} from './runtime.mjs?v=20261201-monuments3';
+import {AcervoARSession} from './runtime.mjs?v=20261205-visit1';
 const $=id=>document.getElementById(id),canvas=$('input'),ctx=canvas.getContext('2d');
 const timeout=(promise,label,ms=30000)=>new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(new Error('Tempo esgotado: '+label)),ms);promise.then(value=>{clearTimeout(timer);resolve(value);},error=>{clearTimeout(timer);reject(error);});});
 $('run').onclick=async()=>{
@@ -38,7 +38,8 @@ $('session-run').onclick=async()=>{
   const source=document.createElement('canvas');source.width=orientation==='portrait'?480:640;source.height=orientation==='portrait'?640:480;report.input=[source.width,source.height];const context=source.getContext('2d');
   let session,stream,ar,found=null;
   const paint=image=>{context.fillStyle='#888';context.fillRect(0,0,source.width,source.height);if(image){const scale=Math.min(420/image.width,360/image.height);context.drawImage(image,(source.width-image.width*scale)/2,(source.height-image.height*scale)/2,image.width*scale,image.height*scale);}};
-  const next=()=>new Promise(resolve=>requestAnimationFrame(resolve));
+  // Timer-based waits keep the diagnostic advancing when a browser throttles rAF.
+  const next=()=>new Promise(resolve=>setTimeout(resolve,30));
   try{
     const catalog=await (await fetch('./catalogo.json',{cache:'no-store'})).json();
     const images=await Promise.all(catalog.artworks.map(async work=>{const image=new Image();image.src=new URL(work.image.path,new URL('../',location.href));await image.decode();return image;}));

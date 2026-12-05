@@ -5,6 +5,7 @@ const escape=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&
 const text=(pt,en)=>lang==='pt-BR'?pt:en;
 let lang=localStorage.getItem('anima-art-language')||'pt-BR',catalog,works=[],current=null,viewer=null,viewerGeneration=0,session=null,sessionGeneration=0,recognized=null,selectedCollection='pinturas';
 let recognizedHasModel=false;
+let storyFromAR=false,storyHistoryKey=null;
 const referenceVideoTest=new URLSearchParams(location.search).get('test-input')==='reference-video';
 if(!['pt-BR','en-US'].includes(lang))lang='pt-BR';
 $('language').value=lang;
@@ -39,6 +40,7 @@ function storyContent(work){
   const dimensions=work.dimensions.displayPt?text(work.dimensions.displayPt,work.dimensions.displayEn):`${work.dimensions.heightCm} × ${work.dimensions.widthCm} cm`;
   $('story-sources').innerHTML=`<dl><dt>${text('Técnica','Medium')}</dt><dd>${escape(work.technique[lang])}</dd><dt>${text('Dimensões','Dimensions')}</dt><dd>${escape(dimensions)}</dd><dt>${text('Acervo de referência','Reference collection')}</dt><dd>${escape(work.collection)}</dd></dl><p class="version-note">${escape(work.referenceVersion)}</p><h3>${text('Fontes históricas','Historical sources')}</h3><ul>${work.sources.map(s=>`<li><a href="${escape(s.url)}" target="_blank" rel="noopener">${escape(s.institution)} — ${escape(s.title)}</a></li>`).join('')}</ul><h3>${text('Imagem de referência','Reference image')}</h3><p>${escape(work.image.credit)}</p><p>${work.image.sourcePage?`<a href="${escape(work.image.sourcePage)}" target="_blank" rel="noopener">${escape(work.image.license)}</a>`:escape(work.image.license||'')}</p><h3>${text('Interpretação em 3D','3D interpretation')}</h3><p>${escape(work.model.credit)}</p><p>${escape(work.model.note[lang])}</p><p><a href="${escape(work.model.source)}" target="_blank" rel="noopener">${escape(work.model.license||text('Origem do modelo','Model source'))} ↗</a></p>`;
   $('tab-history').textContent=text('História','History');$('tab-look').textContent=text('Olhe de perto','Look closer');$('tab-sources').textContent=text('Ficha e fontes','Details & sources');
+  $('work-reference').textContent=text('Ver imagem de reconhecimento ↗','View recognition image ↗');
   $('reset-model').textContent=text('Pose original','Original pose');$('play-model').textContent=text('Reproduzir apresentação','Play presentation');stopSpeech();
 }
 function selectTab(tab){
@@ -49,15 +51,24 @@ for(const key of ['history','look','sources']){
   $('tab-'+key).onkeydown=event=>{if(!['ArrowRight','ArrowLeft','Home','End'].includes(event.key))return;event.preventDefault();const tabs=['history','look','sources'];let next=event.key==='Home'?0:event.key==='End'?2:(tabs.indexOf(key)+(event.key==='ArrowRight'?1:2))%3;selectTab(tabs[next]);$('tab-'+tabs[next]).focus();};
 }
 
-async function openWork(work){
-  if(!work)return;current=work;const generation=++viewerGeneration;viewer?.dispose();viewer=null;
+async function openWork(work,{fromAR=false}={}){
+  if(!work)return;storyFromAR=fromAR;current=work;const generation=++viewerGeneration;viewer?.dispose();viewer=null;
+  if(fromAR&&session)session.suspended=true;
+  $('work-visual').hidden=fromAR;$('work-layout').classList.toggle('story-only',fromAR);
+  $('close-work').classList.toggle('camera-return',fromAR);
+  $('close-work').textContent=fromAR?text('← Voltar à câmera','← Back to camera'):'×';
+  $('close-work').setAttribute('aria-label',fromAR?text('Voltar à câmera','Back to camera'):text('Fechar ficha','Close details'));
   storyContent(work);selectTab('history');$('model-toolbar').hidden=false;$('play-model').hidden=false;
   $('play-model').disabled=true;$('reset-model').disabled=true;$('model-caption').textContent='';
   $('model-view').replaceChildren();$('model-view').textContent=text('Preparando a visualização…','Preparing the view…');
-  if(!$('work-dialog').open)$('work-dialog').showModal();
+  if(!$('work-dialog').open){
+    storyHistoryKey=Date.now()+'-'+generation;history.pushState({...history.state,auroraStory:storyHistoryKey},'', '#historia-'+work.id);$('work-dialog').showModal();
+  }
+  $('work-reference').href='./acervo/alvos.html?obra='+encodeURIComponent(work.id);
+  if(fromAR)return;
   if(!work.model.available){onlineViewer(work);return;}
   try{
-    const {createViewer}=await import('./runtime.mjs?v=20261201-monuments3');if(generation!==viewerGeneration)return;
+    const {createViewer}=await import('./runtime.mjs?v=20261205-visit1');if(generation!==viewerGeneration)return;
     $('model-view').replaceChildren();const created=await createViewer($('model-view'),work);
     if(generation!==viewerGeneration){created.dispose();return;}viewer=created;$('play-model').disabled=false;$('reset-model').disabled=false;
     $('model-caption').textContent=work.model.renderer==='painting'?text('Arraste para observar o relevo. A apresentação começa e termina na imagem original.','Drag to explore depth. The presentation starts and ends with the original image.'):work.model.limitedView?text('Arraste para observar a profundidade. O ângulo é limitado para preservar o cenário.','Drag to explore depth. The viewing angle is limited to preserve the scene.'):text('Arraste para observar. A apresentação começa na pose original.','Drag to explore. The presentation starts from the original pose.');
@@ -69,7 +80,13 @@ function onlineViewer(work,failed=false){
   iframe.title=text('Modelo 3D de ','3D model of ')+work.titles[lang];iframe.allow='autoplay; fullscreen';iframe.allowFullscreen=true;$('model-view').append(iframe);
   $('play-model').hidden=true;$('reset-model').disabled=false;$('model-caption').textContent=failed?text('A versão local não carregou. Esta é a visualização online oficial do autor.','The local version did not load. This is the author’s official online viewer.'):text('Visualização online do autor. O arquivo local para a câmera ainda está em preparação.','The author’s online viewer. The local camera asset is still being prepared.');
 }
-function closeWork(){viewerGeneration++;viewer?.dispose();viewer=null;stopSpeech();$('model-view').replaceChildren();current=null;}
+function closeWork(){
+  viewerGeneration++;viewer?.dispose();viewer=null;stopSpeech();$('model-view').replaceChildren();current=null;
+  if(storyFromAR&&session){session.suspended=false;if(recognized){arNarration.found(recognized);renderRecognizedWork();$('ar-story').focus();}else $('exit-ar').focus();}
+  storyFromAR=false;
+  const key=storyHistoryKey;storyHistoryKey=null;if(key&&history.state?.auroraStory===key)history.back();
+}
+window.addEventListener('popstate',()=>{if($('work-dialog').open&&history.state?.auroraStory!==storyHistoryKey)$('work-dialog').close();});
 $('close-work').onclick=()=>$('work-dialog').close();$('work-dialog').addEventListener('close',closeWork);
 $('play-model').onclick=()=>{if(!viewer)return;const playing=!viewer.art.clock.playing;viewer.art.setPlaying(playing);$('play-model').textContent=playing?text('Pausar','Pause'):text('Reproduzir apresentação','Play presentation');};
 $('reset-model').onclick=()=>{if(viewer){viewer.reset();$('play-model').textContent=text('Reproduzir apresentação','Play presentation');}else{const iframe=$('model-view').querySelector('iframe');if(iframe)iframe.src=iframe.src;}};
@@ -93,14 +110,14 @@ async function startAR(){
   stopSpeech();$('ar-pause').textContent=text('Pausar animação','Pause animation');
   const generation=++sessionGeneration;$('ar-view').hidden=false;document.body.classList.add('camera-open');$('ar-info').hidden=true;
   try{
-    const {AcervoARSession}=await import('./runtime.mjs?v=20261201-monuments3');if(generation!==sessionGeneration)return;
+    const {AcervoARSession}=await import('./runtime.mjs?v=20261205-visit1');if(generation!==sessionGeneration)return;
     const createAR=referenceVideoTest?await (await import('./reference-video-test.mjs?v=20261204-ar-audio1')).referenceVideoFactory(works):undefined;
     if(generation!==sessionGeneration)return;
     const created=new AcervoARSession({container:$('camera'),works,targetPath:catalog.targetPath,
       ...(createAR?{createAR}:{}),
       onStatus:message=>{if(generation===sessionGeneration)$('ar-status').textContent=message;},
-      onFound:(work,hasModel)=>{if(generation!==sessionGeneration)return;recognized=work;recognizedHasModel=hasModel;arNarration.found(work);$('ar-info').hidden=false;renderRecognizedWork();},
-      onLost:work=>{if(generation===sessionGeneration&&recognized?.id===work.id){arNarration.lost(work);recognized=null;$('ar-info').hidden=true;$('ar-status').textContent=text('Enquadre uma das imagens da coleção.','Frame one of the collection images.');}}});
+      onFound:(work,hasModel)=>{if(generation!==sessionGeneration)return;recognized=work;recognizedHasModel=hasModel;if(!$('work-dialog').open)arNarration.found(work);$('ar-info').hidden=false;renderRecognizedWork();},
+      onLost:work=>{if(generation===sessionGeneration&&recognized?.id===work.id){if(!$('work-dialog').open)arNarration.lost(work);recognized=null;$('ar-info').hidden=true;$('ar-status').textContent=text('Enquadre uma das imagens da coleção.','Frame one of the collection images.');}}});
     session=created;await created.start();if(generation!==sessionGeneration)await created.stop();
   }catch(error){if(generation!==sessionGeneration)return;console.warn(error);await stopAR();notice(text('Não foi possível abrir a câmera','Could not open the camera'),String(error.message||error));}
 }
@@ -114,7 +131,7 @@ async function stopAR(){sessionGeneration++;const old=session;session=null;recog
 $('ar-collapse').onclick=()=>{const compact=$('ar-info').classList.toggle('compact');$('ar-collapse').textContent=compact?text('Controles','Controls'):text('Recolher','Collapse');$('ar-collapse').setAttribute('aria-expanded',String(!compact));};
 $('start-ar').onclick=()=>void startAR();$('exit-ar').onclick=()=>void stopAR();
 $('ar-restart').onclick=()=>session?.restart();$('ar-pause').onclick=()=>{if(session){session.paused=!session.paused;syncARLabels();}};
-$('ar-story').onclick=async()=>{const work=recognized;await stopAR();if(work)await openWork(work);};
+$('ar-story').onclick=()=>{if(recognized){arNarration.lost(recognized);void openWork(recognized,{fromAR:true});}};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)narrationPlayer.pause();else session?.restart();});
 window.addEventListener('pagehide',()=>{stopSpeech();viewer?.dispose();void stopAR();});
 function syncARLabels(){

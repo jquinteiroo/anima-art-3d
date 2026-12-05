@@ -224,3 +224,27 @@ Execute `node --test tests/acervo.test.mjs tests/anchor-placement.test.mjs tests
 As oito obras têm narrações MP3 locais em português brasileiro e inglês, geradas no ElevenLabs com o texto integral de suas fichas. Vozes: Brian - Natural, Engaging & Expressive (PT-BR) e Jarnathan - Confident and Versatile (inglês), ambas com Eleven Multilingual v2. Os 16 arquivos estão em `frontend/poc-mindar/acervo/audio`; hashes, durações e origem estão no manifesto e no catálogo. A geração consumiu 13.171 créditos. A reprodução usa os arquivos prontos e não consome novos créditos.
 
 O botão Ouvir narração seleciona a obra e o idioma atuais, permite interromper e encerra a reprodução ao trocar a ficha ou idioma. Falhas de rede são informadas sem trocar silenciosamente para outra voz. Os áudios só são requisitados após o toque em ouvir. Todos os MP3s passaram na decodificação completa e os 37 testes passaram. Reprodução PT/EN e parada foram verificadas no navegador do computador; a confirmação física no iPhone permanece pendente. Consulte `docs/acervo/AUDIOS.md` para o inventário, roteiro e procedimento de importação/regeneração.
+
+## Retorno à câmera, estabilidade e referências individuais — 5 de dezembro de 2026
+
+### Leitura durante a visita em RA
+
+“Ler história” abre a ficha sobre a sessão de câmera existente, com o comando “Voltar à câmera”. A ficha nesse contexto apresenta o texto e o audioguia, sem carregar outra cópia 3D. A atualização da animação e a renderização da cena são suspensas durante a leitura; o vídeo e o rastreamento permanecem ativos para o retorno imediato. Os callbacks de reconhecimento não interrompem o áudio da ficha. Fechar pelo botão, Escape ou Voltar do navegador retorna à sessão; abrir uma ficha a partir dos cartões mantém o visualizador 3D da galeria. Verificados no navegador: botão de retorno, Voltar do navegador, câmera ainda ativa e ficha normal com canvas 3D.
+
+### Suavização do posicionamento
+
+O MindAR recebe `filterMinCF: .001` e `filterBeta: 100`, preservando as tolerâncias de reconhecimento já aprovadas (`warmupTolerance: 2`, `missTolerance: 8`, `maxTrack: 1`). Depois do filtro nativo, `AnchorPoseSmoother` filtra a translação, rotação com quaternion e escala do anchor; não altera a animação nem a colocação dos modelos. As distâncias são normalizadas pela largura do marcador. O corte adaptativo de 1,4 a 12 Hz suaviza tremores pequenos e responde mais rapidamente a movimentos deliberados. O estado é reiniciado após perda do alvo, lacuna longa entre quadros ou mudança grande de pose, evitando interpolação a partir de outra referência. Matrizes não finitas ou degeneradas não substituem a última pose válida.
+
+Os testes sintéticos exigem ruído RMS de translação abaixo de 40% da entrada para um alvo parado, sem alterar a escala; movimento deliberado fica a menos de 15 unidades de atraso para um marcador de 500 unidades, com quaternion normalizado. Também verificam reaquisição e matrizes inválidas. Esses resultados não medem a câmera do iPhone: o ganho físico ainda precisa ser conferido no aparelho, inclusive atraso ao mover o celular.
+
+### Referências sem disputa visual
+
+`acervo/alvos.html` apresenta somente uma imagem por vez, inteira e sem recorte, com margem neutra, seletor, Anterior/Próxima, setas do teclado e contador. Não há miniaturas de outras obras. “Tela cheia” usa a API do navegador quando permitida e oferece um modo ampliado na própria página como alternativa. A impressão e o download se referem à obra selecionada. O parâmetro `?obra=iris`, por exemplo, abre uma referência diretamente; cada ficha oferece esse link. Os mesmos arquivos usados na compilação continuam sendo exibidos, sem alteração das imagens ou do arquivo `.mind`.
+
+Verificadas as oito opções, sempre com uma única imagem no DOM, o modo ampliado, navegação por teclado e Escape; referência vertical conferida em 390 × 844. Para apresentação presencial, imprimir uma obra por folha e evitar que outras referências apareçam na câmera.
+
+### Validação
+
+A suíte passou com 47 testes. O diagnóstico da sessão real, alimentada por vídeo de referências em retrato (480 × 640), reconheceu as oito obras e carregou os oito modelos, mantendo um modelo residente por vez. Relatório: `validacao-sessao-2026-12-05.json`. O diagnóstico usa temporizadores para avançar entre referências mesmo quando o navegador limita requestAnimationFrame; o rastreador e a sessão são os mesmos da galeria. Não houve erros de console. O aviso preexistente de outputEncoding do Three.js continua presente. A confirmação física da suavização e do fluxo de retorno no Safari do iPhone permanece pendente.
+
+Branch: `feature/acervo-3d`; a branch original `master` permanece preservada. Cache da aplicação: `20261205-visit1`.
