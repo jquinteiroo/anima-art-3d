@@ -1,4 +1,4 @@
-"""Optimize the supplied textured scan and add a restrained calling gesture.
+"""Optimize the supplied textured scan and add an expressive calling gesture.
 
 Requires NumPy, Pillow, Node and mesh-tools (npm ci). The source stays intact.
 python docs/acervo/modelos/preparar_motherland.py path/to/the_motherland_calls.glb
@@ -14,6 +14,15 @@ ROOT=Path(__file__).resolve().parents[3]
 SOURCE=Path(sys.argv[1])
 OUT=ROOT/'frontend/poc-mindar/models/acervo/motherland.glb'
 DURATION=10.
+
+
+def gesture(t,values):
+    # Anticipation, broad calling pose, counter-movement and a quiet return.
+    stops=[0.,.6,1.5,3.2,4.2,6.6,8.6,9.4,DURATION]
+    i=min(int(np.searchsorted(stops,t,side='right'))-1,len(stops)-2)
+    amount=float(np.clip((t-stops[i])/(stops[i+1]-stops[i]),0,1))
+    amount=amount*amount*(3-2*amount)
+    return values[i]+(values[i+1]-values[i])*amount
 
 
 def smooth(a,b,x):
@@ -104,10 +113,12 @@ times=np.linspace(0,DURATION,301).astype('<f4');ti=accessor(times,5126,'SCALAR',
 for j in range(1,len(pivots)):
     rotations=[];scales=[]
     for t in times:
-        u=float(np.clip((t-.6)/(DURATION-1.2),0,1));edge=min(1,u/.15,(1-u)/.15);envelope=edge*edge*(3-2*edge);phase=2*math.pi*u
-        wave=math.sin(phase)*envelope
-        angles={1:(0,.012*wave,0),2:(.025*wave,-.05*wave,.15*wave),3:(.02*wave,.035*wave,-.065*wave),4:(0,.12*wave,0),5:(.035*math.sin(phase*2)*envelope,0,.06*math.sin(phase*2+.4)*envelope)}
-        rotations.append(qxyz(*angles[j]));scales.append([1+.008*wave,1+.003*wave,1+.012*wave])
+        reach=gesture(t,[0,0,-.22,1,.86,-.52,.10,0,0])
+        turn=gesture(t,[0,0,-.25,.9,1,-.65,.12,0,0])
+        cloth=gesture(t,[0,0,-.1,.55,1,-.85,.3,0,0])
+        angles={1:(2.5*reach,-7*turn,-2*reach),2:(-10*reach,-15*turn,32*reach),3:(6*reach,-9*turn,18*reach),4:(-4*reach,20*turn,3*reach),5:(5*cloth,0,8*cloth)}
+        rotations.append(qxyz(*(math.radians(angle) for angle in angles[j])))
+        scales.append([1+.006*reach,1+.003*reach,1+.008*reach])
     rotations=np.array(rotations,dtype='<f4');rotations[-1]=rotations[0]
     samplers.append({'input':ti,'output':accessor(rotations,5126,'VEC4'),'interpolation':'LINEAR'});channels.append({'sampler':len(samplers)-1,'target':{'node':j+2,'path':'rotation'}})
     if j==1:
@@ -127,6 +138,8 @@ OUT.write_bytes(glb)
 report={'sourceFile':SOURCE.name,'sourceBytes':len(raw),'sourceSha256':hashlib.sha256(raw).hexdigest(),'sourceTriangles':source_triangles,'sourceAttribution':source['asset'].get('extras',{}),
         'path':str(OUT.relative_to(ROOT)).replace('\\','/'),'bytes':len(glb),'sha256':hashlib.sha256(glb).hexdigest(),'triangles':len(f),'vertices':len(p),'drawCalls':1,'originalTexture':original_texture,
         'colourMode':'original photographic texture with original UV charts','textureSize':list(texture.size),'textureBytes':len(texture_bytes),'textureSha256':hashlib.sha256(texture_bytes).hexdigest(),'simplification':geometry['asset']['extras'],
-        'animation':'Gesto_de_Convocacao','durationSeconds':DURATION,'fixedFeet':True,'movingJoints':5}
+        'animation':'Gesto_de_Convocacao','durationSeconds':DURATION,'fixedFeet':True,'movingJoints':5,
+        'motionProfile':'expressive calling pose with anticipation, counter-movement and delayed cloth',
+        'peakJointDegrees':{'torsoYaw':7,'freeArmLift':32,'swordArmSweep':18,'headTurn':20,'clothSway':8}}
 (Path(__file__).parent/'motherland-modelo.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
 print(json.dumps(report,indent=2),flush=True)

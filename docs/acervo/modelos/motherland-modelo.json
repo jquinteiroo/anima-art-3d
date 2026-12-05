@@ -11,7 +11,7 @@
   },
   "path": "frontend/poc-mindar/models/acervo/motherland.glb",
   "bytes": 13457996,
-  "sha256": "1c7ab74a60f307c60e123fd60d6d4d5bea4ae1cb5b0836d5428e6455dbd06494",
+  "sha256": "9c0487ce11a983357abf070b8cf7829653de114e905a3a57f68927da83808fa0",
   "triangles": 179953,
   "vertices": 192814,
   "drawCalls": 1,
@@ -36,5 +36,13 @@
   "animation": "Gesto_de_Convocacao",
   "durationSeconds": 10.0,
   "fixedFeet": true,
-  "movingJoints": 5
+  "movingJoints": 5,
+  "motionProfile": "expressive calling pose with anticipation, counter-movement and delayed cloth",
+  "peakJointDegrees": {
+    "torsoYaw": 7,
+    "freeArmLift": 32,
+    "swordArmSweep": 18,
+    "headTurn": 20,
+    "clothSway": 8
+  }
 }

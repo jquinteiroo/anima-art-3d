@@ -3,7 +3,7 @@ import {WebGLRenderer,Scene,Color,HemisphereLight,DirectionalLight,PerspectiveCa
 const $=id=>document.getElementById(id);
 const works={
   pisa:{id:'pisa',titles:{'pt-BR':'Torre de Pisa'},image:{aspect:1.5},model:{renderer:'gltf',localPath:new URL('../models/acervo/pisa.glb?v=20261205-pisa2',location.href).href,clip:'Balanco_Elastico_Pisa',motion:'none',initialYaw:0,camera:[.95,.47,1.85],previewShadows:true}},
-  motherland:{id:'motherland',titles:{'pt-BR':'Motherland Calls'},image:{aspect:1.5},model:{renderer:'gltf',localPath:new URL('../models/acervo/motherland.glb?v=20261205-texture1',location.href).href,clip:'Gesto_de_Convocacao',motion:'none',initialYaw:0,camera:[.65,.35,1.75]}}
+  motherland:{id:'motherland',titles:{'pt-BR':'Motherland Calls'},image:{aspect:1.5},model:{renderer:'gltf',localPath:new URL('../models/acervo/motherland.glb?v=20261205-gesture1',location.href).href,clip:'Gesto_de_Convocacao',motion:'none',initialYaw:0,camera:[.65,.35,1.75]}}
 };
 let viewer,work,generation=0;
 async function open(){
@@ -11,7 +11,7 @@ async function open(){
   for(const id of ['play','original','time'])$(id).disabled=true;
   $('preview').replaceChildren();$('status').textContent='Preparando '+work.titles['pt-BR']+'…';$('play').textContent='Reproduzir';$('time').value='0';$('verification').textContent='';
   $('studio-title').textContent=work.id==='pisa'?'Pisa com balanço elástico.':'Motherland Calls em movimento.';
-  $('studio-description').textContent=work.id==='pisa'?'Arraste para observar. A base fica firme enquanto a estrutura balança e o topo acompanha com atraso. O ciclo retorna à inclinação original.':'Arraste para observar. Um gesto curto dos braços e da espada acompanha o movimento da cabeça e do vestido, com os pés apoiados.';
+  $('studio-description').textContent=work.id==='pisa'?'Arraste para observar. A base fica firme enquanto a estrutura balança e o topo acompanha com atraso. O ciclo retorna à inclinação original.':'Arraste para observar. Ela ergue o braço aberto, movimenta a espada e vira a cabeça em um gesto de convocação. O vestido acompanha com atraso, os pés ficam apoiados e o ciclo retorna à pose original.';
   $('model-download').href=work.model.localPath;$('model-download').download=work.id+'.glb';
   try{
     const next=await createViewer($('preview'),work);if(current!==generation){next.dispose();return;}viewer=next;
