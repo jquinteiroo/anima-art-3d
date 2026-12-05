@@ -1,7 +1,8 @@
+import {NarrationPlayer,recordedNarrationSource} from './narration-player.mjs?v=20261204-audio1';
 const $=id=>document.getElementById(id);
 const escape=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const text=(pt,en)=>lang==='pt-BR'?pt:en;
-let lang=localStorage.getItem('anima-art-language')||'pt-BR',catalog,works=[],current=null,viewer=null,viewerGeneration=0,session=null,sessionGeneration=0,recognized=null,speaking=false,selectedCollection='pinturas';
+let lang=localStorage.getItem('anima-art-language')||'pt-BR',catalog,works=[],current=null,viewer=null,viewerGeneration=0,session=null,sessionGeneration=0,recognized=null,selectedCollection='pinturas';
 if(!['pt-BR','en-US'].includes(lang))lang='pt-BR';
 $('language').value=lang;
 async function exists(path){try{const r=await fetch(path,{method:'HEAD',cache:'no-store'});return r.ok&&!(r.headers.get('content-type')||'').includes('text/html');}catch{return false;}}
@@ -19,7 +20,12 @@ function renderCards(){
   exists(catalog.targetPath).then(ready=>{$('target-status').textContent=ready?text('Alvos preparados','Targets ready'):text('Compilar em “Preparar reconhecimento”','Compile in “Prepare tracking”');$('target-status').className=ready?'ready':'pending';});
 }
 
-function stopSpeech(){window.speechSynthesis?.cancel();speaking=false;$('speak').textContent=text('Ouvir no aparelho','Listen on this device');}
+function narrationLabel(){return current&&recordedNarrationSource(current,lang)?text('Ouvir narração','Listen to narration'):text('Ouvir no aparelho','Listen on this device');}
+const narrationPlayer=new NarrationPlayer({onState:state=>{
+  $('speak').textContent=state==='loading'?text('Carregando áudio… · Cancelar','Loading audio… · Cancel'):state==='playing'?text('Parar narração','Stop narration'):narrationLabel();
+  $('narration-status').textContent=state==='error'?text('O áudio não pôde ser reproduzido. Toque novamente para tentar.','The audio could not be played. Tap again to retry.'):'';
+}});
+function stopSpeech(){narrationPlayer.stop();}
 function storyContent(work){
   $('dialog-kicker').textContent=work.category[lang];$('work-meta').textContent=work.artist+' · '+work.shortDate;
   $('work-title').textContent=work.titles[lang];$('work-summary').textContent=work.shortDescription[lang];
@@ -63,7 +69,7 @@ function closeWork(){viewerGeneration++;viewer?.dispose();viewer=null;stopSpeech
 $('close-work').onclick=()=>$('work-dialog').close();$('work-dialog').addEventListener('close',closeWork);
 $('play-model').onclick=()=>{if(!viewer)return;const playing=!viewer.art.clock.playing;viewer.art.setPlaying(playing);$('play-model').textContent=playing?text('Pausar','Pause'):text('Reproduzir apresentação','Play presentation');};
 $('reset-model').onclick=()=>{if(viewer){viewer.reset();$('play-model').textContent=text('Reproduzir apresentação','Play presentation');}else{const iframe=$('model-view').querySelector('iframe');if(iframe)iframe.src=iframe.src;}};
-$('speak').onclick=()=>{if(!current||!('speechSynthesis' in window))return;if(speaking){stopSpeech();return;}const utterance=new SpeechSynthesisUtterance(current.context[lang]);utterance.lang=lang;utterance.rate=.95;utterance.onend=utterance.onerror=stopSpeech;speaking=true;$('speak').textContent=text('Parar leitura','Stop reading');speechSynthesis.speak(utterance);};
+$('speak').onclick=()=>{if(!current)return;if(['playing','loading'].includes(narrationPlayer.state)){stopSpeech();return;}void narrationPlayer.play(current,lang);};
 
 function syncPlacementControls(work,hasModel){
   const enabled=hasModel&&work.model.renderer!=='painting';$('ar-placement-controls').hidden=!enabled;
