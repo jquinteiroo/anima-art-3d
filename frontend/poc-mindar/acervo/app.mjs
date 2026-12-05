@@ -1,5 +1,5 @@
 import {NarrationPlayer,recordedNarrationSource} from './narration-player.mjs?v=20261204-ar-audio1';
-import {ARNarrationControls} from './ar-narration.mjs?v=20261204-ar-audio1';
+import {ARNarrationControls} from './ar-narration.mjs?v=20261204-hud2';
 const $=id=>document.getElementById(id);
 const escape=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const text=(pt,en)=>lang==='pt-BR'?pt:en;

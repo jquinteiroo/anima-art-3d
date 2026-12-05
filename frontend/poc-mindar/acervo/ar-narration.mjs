@@ -29,7 +29,9 @@ export class ARNarrationControls{
     this.progress.setAttribute('aria-label',text('Tempo da narração','Narration time'));
     this.root.querySelector('#ar-narration-label').textContent=text('Narração','Narration');
     this.button.disabled=!this.work||!this.visible;
-    this.button.textContent=state==='playing'?text('Ⅱ Pausar narração','Ⅱ Pause narration'):state==='loading'?text('Ⅱ Pausar carregamento','Ⅱ Pause loading'):state==='paused'?text('▶ Continuar narração','▶ Resume narration'):text('▶ Ouvir narração','▶ Play narration');
+    const label=state==='playing'?text('Pausar narração','Pause narration'):state==='loading'?text('Pausar carregamento','Pause loading'):state==='paused'?text('Continuar narração','Resume narration'):text('Ouvir narração','Play narration');
+    this.button.textContent=['playing','loading'].includes(state)?'Ⅱ':'▶';
+    this.button.setAttribute('aria-label',label);this.button.title=label;
     this.button.setAttribute('aria-pressed',String(state==='playing'||state==='loading'));
     this.status.textContent=state==='error'?text('Não foi possível tocar o áudio. Toque para tentar novamente.','Could not play audio. Tap to retry.'):state==='paused'?text('Pausado','Paused'):state==='loading'?text('Carregando áudio…','Loading audio…'):'';
     this.progress.textContent=time(this.player.matches(this.work,this.locale)?this.player.audio?.currentTime:0);
