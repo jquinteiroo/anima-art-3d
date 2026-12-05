@@ -1,0 +1,88 @@
+{
+  "status": "studio-preview",
+  "durationSeconds": 16,
+  "artworks": [
+    {
+      "id": "gulf",
+      "titles": {
+        "pt-BR": "A Corrente do Golfo",
+        "en-US": "The Gulf Stream"
+      },
+      "artist": "Winslow Homer",
+      "date": "1899; reworked by 1906",
+      "note": "O mar e a tempestade se movem ao redor da embarcação. A figura humana e o barco permanecem preservados.",
+      "context": "Homer retrata um homem em uma embarcação avariada, cercado por tubarões e ameaçado por uma tromba-d’água. O Met relaciona a corrente oceânica do título às conexões entre Caribe, Estados Unidos e Europa e à história da escravidão e dos impérios.",
+      "image": {
+        "path": "estudos/assets/gulf.jpg",
+        "aspect": 0.6171875,
+        "width": 2560,
+        "height": 1580,
+        "bytes": 1856939,
+        "sha256": "8f24bf3842de747e03c7c18c1a9643195b3c2e98cb310c0a7b8c9852105411d9",
+        "sourceSize": [
+          4000,
+          2468
+        ],
+        "sourceSha256": "67fd3b2bb4e07f41dc1991c0e538981ba187ab6e3c08722636f6c347f0611b70",
+        "sourceURL": "https://images.metmuseum.org/CRDImages/ad/original/DP-20821-001.jpg",
+        "credit": "The Metropolitan Museum of Art — Public Domain / Open Access"
+      },
+      "sources": [
+        "https://www.metmuseum.org/art/collection/search/11122",
+        "https://collectionapi.metmuseum.org/public/collection/v1/objects/11122"
+      ],
+      "model": {
+        "renderer": "painting",
+        "fieldId": "gulf",
+        "motionProfile": "met-v1",
+        "camera": [
+          0,
+          0.154296875,
+          1.65
+        ],
+        "fitImage": true
+      }
+    },
+    {
+      "id": "lake",
+      "titles": {
+        "pt-BR": "Lago George",
+        "en-US": "Lake George"
+      },
+      "artist": "John Frederick Kensett",
+      "date": "1869",
+      "note": "Ondulações percorrem o lago e as nuvens deslizam devagar. Montanhas, ilhas e pedras permanecem estáveis.",
+      "context": "Kensett pintou esta vista a partir de Homer Point, voltada para Black Mountain, em 1869. Embora a região recebesse cada vez mais visitantes e ferrovias, a composição privilegia a serenidade da paisagem e uma paleta de cores contida.",
+      "image": {
+        "path": "estudos/assets/lake.jpg",
+        "aspect": 0.676171875,
+        "width": 2560,
+        "height": 1731,
+        "bytes": 1658574,
+        "sha256": "1c7d7f5e79ce7c98deb6bb0cf967262ca2f3e339edc002156a4da3601b3f7e1b",
+        "sourceSize": [
+          3811,
+          2577
+        ],
+        "sourceSha256": "a9c2a6f08d19629035179b79072dcb559a6eb115966b0a9a052ff065e1a0400b",
+        "sourceURL": "https://images.metmuseum.org/CRDImages/ad/original/DT84.jpg",
+        "credit": "The Metropolitan Museum of Art — Public Domain / Open Access"
+      },
+      "sources": [
+        "https://www.metmuseum.org/art/collection/search/11311",
+        "https://collectionapi.metmuseum.org/public/collection/v1/objects/11311"
+      ],
+      "model": {
+        "renderer": "painting",
+        "fieldId": "lake",
+        "motionProfile": "met-v1",
+        "camera": [
+          0,
+          0.16904296875,
+          1.65
+        ],
+        "fitImage": true
+      }
+    }
+  ]
+}

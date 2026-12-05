@@ -1,0 +1,96 @@
+{
+  "checkedOn": "2026-12-05T21:26:27.384Z",
+  "renderSize": [
+    640,
+    460
+  ],
+  "cameraTest": false,
+  "works": [
+    {
+      "id": "gulf",
+      "motion": {
+        "pixels": 34757,
+        "maxRGBDifference": 135
+      },
+      "secondMotion": {
+        "pixels": 26067,
+        "maxRGBDifference": 157
+      },
+      "closure": {
+        "pixels": 0,
+        "maxRGBDifference": 0
+      },
+      "fixedRegions": {
+        "person": {
+          "pixels": 0,
+          "maxRGBDifference": 0
+        },
+        "boat": {
+          "pixels": 0,
+          "maxRGBDifference": 0
+        },
+        "horizon": {
+          "pixels": 0,
+          "maxRGBDifference": 0
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "lake",
+      "motion": {
+        "pixels": 3288,
+        "maxRGBDifference": 73
+      },
+      "secondMotion": {
+        "pixels": 5977,
+        "maxRGBDifference": 54
+      },
+      "closure": {
+        "pixels": 0,
+        "maxRGBDifference": 0
+      },
+      "fixedRegions": {
+        "mountain": {
+          "pixels": 0,
+          "maxRGBDifference": 0
+        },
+        "island": {
+          "pixels": 0,
+          "maxRGBDifference": 0
+        },
+        "rocks": {
+          "pixels": 0,
+          "maxRGBDifference": 0
+        }
+      },
+      "passed": true
+    }
+  ],
+  "passed": true,
+  "visualInspection": {
+    "preview": "acervo/novas-pinturas.html?v=20261205-met3",
+    "mobileViewport": [
+      390,
+      844
+    ],
+    "checked": [
+      "original image",
+      "4 and 8 second poses",
+      "play and pause",
+      "original-image reset",
+      "work switching",
+      "mobile image framing"
+    ],
+    "physicalPhoneTest": false
+  },
+  "sourceSha256": {
+    "acervo/met-painting-motion.mjs": "67d24195e75bf16520825ed9e3914faeafb2bf8f72c7e16cccf3d6bb8b9c4566",
+    "acervo/runtime.mjs": "1dcab5bb3df433995242240349c332ea77cdf8862847a4be5ccb4aefc776d1d3",
+    "estudos/art-scene.mjs": "987b3c87422b4491a9c40be6803d129ce5935ca9c687a862903f771f1a280f92",
+    "estudos/fields.mjs": "da5b85aa1b980bf6920f7148c2379d581fefacbd5785cb2b184b11781b1ae38a",
+    "acervo/presentation.mjs": "126b38898c115cf43082758a6b8ae845af832bb02d6bb7b388a58d5918ce69e7",
+    "acervo/novas-pinturas.mjs": "11e6d890ed29fcd59833066c050325c9bead9304a5d07b8c2b212c5d8790c03c",
+    "acervo/novas-pinturas.json": "a4848dd9590d9598013e0e1ee403cb523ff04619fd68009422e7d5e2d4f392c9"
+  }
+}

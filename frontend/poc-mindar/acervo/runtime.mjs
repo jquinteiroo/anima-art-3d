@@ -6,6 +6,7 @@ import {PresentationClock,TrackedArtwork,paintingEnvelope,nativePoseEnvelope} fr
 import {createArtwork} from '../estudos/art-scene.mjs?v=20261201-motion2';
 import {createAnchoredPresentation} from './anchor-placement.mjs';
 import {getPaintingMotion} from './painting-motion.mjs?v=20261201-motion2';
+import {getMetPaintingMotion} from './met-painting-motion.mjs?v=20261205-met3';
 import {ModelRequest} from './model-request.mjs?v=20261201-monuments3';
 import {animateThinker,addBabelPeople} from './monument-details.mjs?v=20261201-monuments3';
 import {startCameraVideo,TrackingHealth} from './camera-source.mjs?v=20261201-tracking4';
@@ -24,7 +25,9 @@ export function disposeObject(object) {
 }
 
 async function createPainting(work) {
-  const painting=await createArtwork({id:work.model.fieldId,file:work.model.fieldId+'.jpg'},{segments:120,motionDefinition:getPaintingMotion(work.model.fieldId,work.model.motionProfile)});
+  const motionDefinition=getMetPaintingMotion(work.model.fieldId,work.model.motionProfile)||getPaintingMotion(work.model.fieldId,work.model.motionProfile);
+  const painting=await createArtwork({id:work.model.fieldId,file:work.model.fieldId+'.jpg'},{segments:120,motionDefinition});
+  if(motionDefinition?.id==='met-v1')painting.mesh.material.toneMapped=false;
   const group=new THREE.Group();painting.group.position.y=painting.height*.5;group.add(painting.group);
   const clock=new PresentationClock({duration:16,motion:'none'});
   let disposed=false;
@@ -32,6 +35,7 @@ async function createPainting(work) {
   const art={group,height:painting.height,depth:.1,clock,
     reset(playing=false){clock.reset(playing);apply();},
     setPlaying(value){clock.playing=value;},
+    seek(time){clock.time=Math.max(0,Math.min(clock.duration,Number(time)||0));apply();},
     update(delta){if(disposed)return;clock.update(delta);apply();},
     dispose(){if(disposed)return;disposed=true;painting.dispose();group.removeFromParent();}
   };
@@ -101,6 +105,11 @@ export async function createViewer(container,work) {
   camera.position.set(position[0],position[1]+art.height*.25,position[2]);camera.lookAt(target);
   const controls=new OrbitControls(camera,renderer.domElement);controls.target.copy(target);
   controls.enableDamping=true;controls.enablePan=false;controls.minDistance=.65;controls.maxDistance=4;controls.update();
+  function fitImage(){
+    if(!work.model.fitImage)return;
+    const distance=1.04*Math.max(art.height,1/camera.aspect)/(2*Math.tan(THREE.MathUtils.degToRad(camera.fov*.5)));
+    camera.position.set(0,art.height*.5,distance);controls.target.copy(target);controls.update();
+  }
   if(work.model.limitedView){
     const azimuth=controls.getAzimuthalAngle(),polar=controls.getPolarAngle();
     controls.minAzimuthAngle=azimuth-.25;controls.maxAzimuthAngle=azimuth+.25;
@@ -108,14 +117,14 @@ export async function createViewer(container,work) {
   }
   const observer=new ResizeObserver(()=>{
     const w=container.clientWidth,h=container.clientHeight;if(!w||!h)return;
-    renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();
+    renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();fitImage();
   });observer.observe(container);
   let previous=performance.now(),disposed=false;
   renderer.setAnimationLoop(stamp=>{
     if(disposed)return;const dt=Math.min(.08,Math.max(0,(stamp-previous)/1000));previous=stamp;
     if(!document.hidden)art.update(dt);controls.update();renderer.render(scene,camera);
   });
-  return {art,reset(){art.reset(false);camera.position.set(position[0],position[1]+art.height*.25,position[2]);controls.target.copy(target);controls.update();},
+  return {art,reset(){art.reset(false);camera.position.set(position[0],position[1]+art.height*.25,position[2]);controls.target.copy(target);controls.update();fitImage();},
     dispose(){if(disposed)return;disposed=true;observer.disconnect();renderer.setAnimationLoop(null);controls.dispose();art.dispose();renderer.dispose();renderer.domElement.remove();}};
 }
 
